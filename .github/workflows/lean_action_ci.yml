@@ -1,0 +1,32 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# Pages access lets docgen-action publish the documentation of every declaration.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Builds every proof (WeaklyModularCurvature/Axioms.lean guards the axiom report of each
+      # result), audits the axioms of every declaration in the namespace, and replays the
+      # whole environment in two kernels: Lean's own (leanchecker) and the independent
+      # nanoda checker.
+      - uses: leanprover/lean-action@v1
+        with:
+          axiom-audit: true
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
+          leanchecker: true
+          nanoda: true
+          nanoda-allow-sorry: false
+        env:
+          LEAN_NUM_THREADS: "1"
+      - uses: leanprover-community/docgen-action@v1
