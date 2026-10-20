@@ -25,19 +25,44 @@ jobs:
       - uses: actions/checkout@v7
       # Builds every proof (WeaklyModularCurvature/Axioms.lean guards the axiom report of each
       # result), audits the axioms of every declaration in the namespace, and replays the
-      # whole environment in two kernels: Lean's own (leanchecker) and the independent
-      # nanoda checker. The GitHub cache stays off: saving the compiled Mathlib to it ran the
-      # runner out of disk, and `lake exe cache get` downloads Mathlib quickly anyway.
+      # environment in Lean's own kernel (leanchecker). The GitHub cache stays off: saving the
+      # compiled Mathlib to it ran the runner out of disk, and `lake exe cache get` downloads
+      # Mathlib quickly anyway.
       - uses: leanprover/lean-action@v1
         with:
           use-github-cache: false
           axiom-audit: true
           axiom-audit-allow: "propext,Classical.choice,Quot.sound"
           leanchecker: true
-          nanoda: true
-          nanoda-allow-sorry: false
         env:
           LEAN_NUM_THREADS: "1"
+      # Replays the environment in the independent nanoda checker. This is the nanoda check of
+      # lean-action (scripts/run_nanoda.sh, same settings), run as its own step because that
+      # script reads the package name only from a [package] table, which a standard
+      # lakefile.toml does not have.
+      - name: Check the environment in nanoda
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: |
+          git clone --depth 1 https://github.com/leanprover/lean4export.git _lean4export
+          cp lean-toolchain _lean4export/
+          (cd _lean4export && lake build)
+          git clone --depth 1 --branch debug https://github.com/ammkrn/nanoda_lib.git _nanoda_lib
+          (cd _nanoda_lib && cargo build --release)
+          lake env _lean4export/.lake/build/bin/lean4export WeaklyModularCurvature > _nanoda_export.txt
+          echo "export file: $(wc -c < _nanoda_export.txt) bytes"
+          cat > _nanoda_config.json <<'EOF'
+          {
+            "export_file_path": "_nanoda_export.txt",
+            "use_stdin": false,
+            "permitted_axioms": ["propext", "Classical.choice", "Quot.sound", "Lean.trustCompiler"],
+            "unpermitted_axiom_hard_error": false,
+            "nat_extension": true,
+            "string_extension": true,
+            "print_success_message": true
+          }
+          EOF
+          _nanoda_lib/target/release/nanoda_bin _nanoda_config.json
       # GitHub Pages needs a public repository on the free plan, so the documentation is built
       # only once the repository is public.
       - uses: leanprover-community/docgen-action@v1
