@@ -36,8 +36,8 @@ confirms that these are the sources the paper describes. After adding a result, 
 `python scripts/make_axiom_guard.py` to regenerate the guard file.
 
 The CI workflow (`.github/workflows/lean_action_ci.yml`) does more than the local build. It
-audits the axioms of every declaration in the namespace and replays the environment in two
-kernels, the `leanchecker` of Lean and the independent `nanoda` checker.
+audits the axioms of every declaration in the namespace and replays the environment in the
+kernel of Lean with `leanchecker`.
 
 ## Paper statements and Lean declarations
 
@@ -108,5 +108,5 @@ function.
   exponential form, not by repeating the original proofs.
 - Algorithm 1 itself is not executed. Lean takes a run as given by its batches, with the
   property that defines the greedy choice.
-- The full kernel replays (`leanchecker` and `nanoda`) run in CI. A local `leanchecker`
-  replay rechecks all of Mathlib and is slow.
+- No second, independent kernel (such as `nanoda`) checks the proofs. Its export contains all
+  of Mathlib, and checking that takes longer than the 6-hour limit of a CI job.
