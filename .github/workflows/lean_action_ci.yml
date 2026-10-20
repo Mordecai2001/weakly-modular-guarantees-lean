@@ -27,8 +27,9 @@ jobs:
       # result), audits the axioms of every declaration in the namespace, and replays the
       # environment in Lean's own kernel (leanchecker). The GitHub cache stays off: saving the
       # compiled Mathlib to it ran the runner out of disk, and `lake exe cache get` downloads
-      # Mathlib quickly anyway. The independent nanoda checker is not run here: its export
-      # contains all of Mathlib, and checking that takes longer than the 6-hour job limit.
+      # Mathlib quickly anyway. The independent nanoda checker is not run here: the nanoda
+      # option of lean-action builds a branch that cannot read the current export format.
+      # scripts/nanoda_check.sh runs it by hand (see the README).
       - uses: leanprover/lean-action@v1
         with:
           use-github-cache: false

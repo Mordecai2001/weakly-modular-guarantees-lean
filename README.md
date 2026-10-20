@@ -39,6 +39,18 @@ The CI workflow (`.github/workflows/lean_action_ci.yml`) does more than the loca
 audits the axioms of every declaration in the namespace and replays the environment in the
 kernel of Lean with `leanchecker`.
 
+The proofs also pass [nanoda](https://github.com/ammkrn/nanoda_lib), a type checker for Lean
+written independently of the Lean kernel. `scripts/nanoda_check.sh` exports every declaration
+of the namespace together with every declaration it depends on, down to the definitions of
+Lean itself, and checks the export in nanoda. Only `propext`, `Classical.choice` and
+`Quot.sound` are permitted, and any other axiom in the export is an error. On the sources with
+digest `785095b6a033` it checked 15,465 declarations with no error (2026-10-20, nanoda
+`9d6964f`, lean4export `df81913`, pinned in the script). It needs `git` and `cargo`:
+
+```bash
+bash scripts/nanoda_check.sh    # after lake build, about a minute
+```
+
 ## Paper statements and Lean declarations
 
 All names are in the namespace `WeaklyModularCurvature`. Table 2 of the paper lists the
@@ -108,5 +120,5 @@ function.
   exponential form, not by repeating the original proofs.
 - Algorithm 1 itself is not executed. Lean takes a run as given by its batches, with the
   property that defines the greedy choice.
-- No second, independent kernel (such as `nanoda`) checks the proofs. Its export contains all
-  of Mathlib, and checking that takes longer than the 6-hour limit of a CI job.
+- CI does not run nanoda. The `nanoda` option of lean-action builds an older branch of nanoda
+  that cannot read the current export format, so the check above is run by hand.
