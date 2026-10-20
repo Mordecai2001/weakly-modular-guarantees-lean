@@ -2,15 +2,15 @@ import WeaklyModularCurvature.Steps
 import WeaklyModularCurvature.Classes
 
 /-!
-# The known results K1 to K6 and Example 3
+# The known results [K1] to [K6] and the three-item function
 
-Each known result of Section 4 of the note is proved here from the definitions, as a special
+Each known result of Section 3 of the paper is proved here from the definitions, as a special
 case of Theorem 1 or of its exponential form.
 
 * `known_nwf` is K1, `known_cc` is K2, `known_dk` is K3, `known_bian` is K4,
   `known_bogunovic` is K5, and `known_sakaue` with `known_sakaue_submodular` is K6.
-* `trapF`, `trap_greedy`, `trap_batch` and `trap_parameters` are Example 3: `η = 1` and
-  `α = 0` give no guarantee, and the function has `γ = 0` and `β = 1`.
+* `trapF`, `trap_greedy`, `trap_batch` and `trap_parameters` are the three-item function:
+  `η = 1` and `α = 0` give no guarantee, and the function has `γ = 0` and `β = 1`.
 
 Greedy is batch greedy with batches of one item, so its runs have `(Q i).card = 1`.
 -/
@@ -71,7 +71,7 @@ theorem known_cc [Fintype V] (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : 
     hF0 hmono hγ (eta_one_of_q1 F) hcurv hQcard hQdisj hgreedy hO
   rwa [mul_one] at h
 
-/-- **K3 (Das and Kempe).** Under [D3], greedy attains
+/-- **K3 (Das and Kempe).** Under Definition 1, greedy attains
 `[1 - (1 - γ/k)^k] F(O) ≥ (1 - e^{-γ}) F(O)`. -/
 theorem known_dk (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (k : ℕ)
     (γ : ℝ) (hk : 0 < k) (hγ : 0 < γ) (hγ1 : γ ≤ 1)
@@ -94,7 +94,7 @@ theorem known_dk (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (k
     hF0 hmono hγrat (eta_one_of_q1 F) hcurv1 hQcard hQdisj hgreedy hO
   simpa using h2
 
-/-- **K4 (Bian et al.).** Under [D3] and [D5], greedy attains
+/-- **K4 (Bian et al.).** Under Definitions 1 and 3, greedy attains
 `(1/α)[1 - (1 - αγ/k)^k] F(O) ≥ (1/α)(1 - e^{-αγ}) F(O)`, read as their limit `γ F(O)` for
 `α = 0`. -/
 theorem known_bian (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (k : ℕ)
@@ -114,8 +114,8 @@ theorem known_bian (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) 
     hγrat (eta_one_of_q1 F) hcurv hQcard hQdisj hgreedy hO
   rwa [mul_one] at h
 
-/-- **K5 (Bogunovic et al. with Das and Kempe).** Under [D6] with `β < 1`, greedy attains
-`(1 - e^{-(1-β)}) F(O)`, because [P1] gives [D3] with `γ = 1 - β`. -/
+/-- **K5 (Bogunovic et al. with Das and Kempe).** Under Definition 4 with `β < 1`, greedy attains
+`(1 - e^{-(1-β)}) F(O)`, because `γ ≥ 1 - β` (Section 2.2) gives Definition 1 with `γ = 1 - β`. -/
 theorem known_bogunovic (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (k : ℕ)
     (β : ℝ) (hk : 0 < k) (hβ0 : 0 ≤ β) (hβ1 : β < 1)
     (hF0 : F ∅ = 0) (hmono : ∀ S T, S ⊆ T → F S ≤ F T)
@@ -128,7 +128,7 @@ theorem known_bogunovic (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finse
   (known_dk F Q O k (1 - β) hk (by linarith) (by linarith) hF0 hmono
     (fun S T hST _ => gamma_of_beta F β hinv S T hST) hQcard hQdisj hgreedy hO).2
 
-/-- **K6 (Sakaue; Jagalur-Mohan and Marzouk).** Under [D3] and [D4], batch greedy attains
+/-- **K6 (Sakaue; Jagalur-Mohan and Marzouk).** Under Definitions 1 and 2, batch greedy attains
 `[1 - (1 - qγη_q/k)^l] F(O) ≥ (1 - e^{-γη_q}) F(O)`, written with `k = q l`. -/
 theorem known_sakaue (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (q l : ℕ)
     (γ η : ℝ) (hq : 0 < q) (hl : 0 < l) (hγ : 0 < γ) (hγ1 : γ ≤ 1) (hη : 0 ≤ η) (hη1 : η ≤ 1)
@@ -168,7 +168,7 @@ theorem known_sakaue_submodular (F : Finset V → ℝ) (Q : ℕ → Finset V) (O
     hQcard hQdisj hgreedy hO).2
   simpa using h
 
-/-! ### Example 3: no guarantee from `η` and `α` alone -/
+/-! ### The three-item function: no guarantee from `η` and `α` alone -/
 
 /-- The indicator of `{0, 1} ⊆ S` plus `ε` times the indicator of `2 ∈ S`, on three items. -/
 noncomputable def trapF (ε : ℝ) (S : Finset (Fin 3)) : ℝ :=
@@ -194,7 +194,7 @@ lemma trapF_gain (ε : ℝ) (S : Finset (Fin 3)) (j : Fin 3) (hj : j ∉ S) :
     simp only [this, h2, ↓reduceIte]
     ring
 
-/-- `trapF` is DR-supermodular, that is, [D5] holds with `α = 0`. -/
+/-- `trapF` is DR-supermodular, that is, Definition 3 holds with `α = 0`. -/
 lemma trapF_alpha_zero (ε : ℝ) :
     ∀ S U j, S ⊆ U → j ∉ U → (1 - 0) * gain (trapF ε) S j ≤ gain (trapF ε) U j := by
   intro S U j hSU hjU
@@ -328,8 +328,9 @@ theorem trap_batch (c : ℝ) (hc : 0 < c) :
   · simp [runA, trapF, Finset.subset_iff]
     linarith
 
-/-- **Example 3, the parameters.** `trapF` satisfies [D5] with `α = 0` and [D4] with `η = 1`
-for batches of every size. No `γ > 0` satisfies [D3], and no `β < 1` satisfies [D6]. -/
+/-- **The three-item function, the parameters.** `trapF` satisfies Definition 3 with `α = 0`
+and Definition 2 with `η = 1` for batches of every size. No `γ > 0` satisfies Definition 1,
+and no `β < 1` satisfies Definition 4. -/
 theorem trap_parameters (ε : ℝ) :
     (∀ S U j, S ⊆ U → j ∉ U → (1 - 0) * gain (trapF ε) S j ≤ gain (trapF ε) U j) ∧
     (∀ q, SupermodRatio (trapF ε) 1 q) ∧

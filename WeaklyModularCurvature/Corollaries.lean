@@ -1,11 +1,12 @@
 import WeaklyModularCurvature.Theorem2
 
 /-!
-# [P1], `η_1 = 1`, the bounds of Bian et al. and of Sakaue, and Theorem 2
+# `γ ≥ 1 - β` (Section 2.2), `η_1 = 1`, the bounds of Bian et al. and of Sakaue, and Theorem 2
 
-`gamma_of_beta` is [P1] and `eta_one_of_q1` is the remark of [D4] that every function has
-`η_1 = 1`. `recover_bian` and `recover_jmm` are the finite bounds of K4 and K6 as special
-cases of Theorem 1, and `theorem2` is Lemma A.1 for the second pair (Theorem 2 for every run).
+`gamma_of_beta` is `γ ≥ 1 - β` (Section 2.2) and `eta_one_of_q1` is the remark after
+Definition 2 that every function has `η_1 = 1`. `recover_bian` and `recover_jmm` are the finite
+bounds of K4 and K6 as special cases of Theorem 1, and `theorem2` is Lemma 6 for the second pair
+(Theorem 2 for every run).
 -/
 
 noncomputable section
@@ -16,16 +17,17 @@ namespace WeaklyModularCurvature
 
 variable {V : Type*} [DecidableEq V]
 
-/-! ### [P1] and `η_1 = 1` -/
+/-! ### `γ ≥ 1 - β` (Section 2.2) and `η_1 = 1` -/
 
-/-- **[P1].** [D6] gives the ratio [D3] with `γ = 1 - β`, for sets of every size. -/
+/-- **`γ ≥ 1 - β` (Section 2.2).** Definition 4 gives the ratio of Definition 1 with
+`γ = 1 - β`, for sets of every size. -/
 lemma gamma_of_beta (F : Finset V → ℝ) (β : ℝ)
     (hinv : ∀ S U j, S ⊆ U → j ∉ U → (1 - β) * gain F U j ≤ gain F S j)
     (S T : Finset V) (hST : Disjoint S T) :
     (1 - β) * (F (S ∪ T) - F S) ≤ ∑ j ∈ T, gain F S j :=
   set_inv_curv_gen F β hinv T S (fun _ => S) hST.symm (fun _ _ => le_rfl)
 
-/-- **[D4], `η_1 = 1`.** For batches of one item, [D4] holds with `η = 1`. -/
+/-- **Definition 2, `η_1 = 1`.** For batches of one item, Definition 2 holds with `η = 1`. -/
 lemma eta_one_of_q1 (F : Finset V → ℝ) (S T : Finset V) (_hST : Disjoint S T)
     (hT : T.card ≤ 1) : 1 * ∑ j ∈ T, gain F S j ≤ F (S ∪ T) - F S := by
   rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hT with h0 | h1
@@ -44,7 +46,7 @@ lemma phi_alpha_one (x : ℝ) (r : ℕ) : phi 1 x r = 1 - (1 - x) ^ r := by
 /-! ### Recovered bounds -/
 
 /-- **Recovered bound of Bian et al.** Greedy (`q = 1`) needs no `η`: Theorem 1 then gives
-`(1/α)[1 - (1 - αγ/k)^k]` with the ratio `γ` of [D3]. -/
+`(1/α)[1 - (1 - αγ/k)^k]` with the ratio `γ` of Definition 1. -/
 theorem recover_bian (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (k : ℕ)
     (γ α : ℝ) (hγ : 0 < γ) (hγ1 : γ ≤ 1) (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
     (hF0 : F ∅ = 0) (hmono : ∀ S T, S ⊆ T → F S ≤ F T)
@@ -83,8 +85,8 @@ theorem recover_jmm (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V)
 
 /-- **Theorem 2, along the run.** With `η` the ratio for batches and `ηs` the superadditivity
 ratio, batch greedy secures `F(A_l) ≥ (γ ηs/c)[1 - (1 - cγη/l)^l] F(O)` with
-`c = 1 - ηs(1-β)`, and `γ ηs γη F(O)` when `c = 0`, whenever the constants satisfy [D3],
-[D4], [D6] and [B1] at the sets that the run visits ([D7]). Here
+`c = 1 - ηs(1-β)`, and `γ ηs γη F(O)` when `c = 0`, whenever the constants satisfy Definitions 1,
+2 and 4 and the superadditivity ratio at the sets that the run visits (Definition 5). Here
 `φ_l(c, x) = (1/c)[1 - (1 - c x)^l]`. -/
 theorem theorem2_run (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (q l : ℕ)
     (γ η ηs β : ℝ) (hq : 0 < q) (hγ : 0 < γ) (hγ1 : γ ≤ 1) (hη : 0 ≤ η)

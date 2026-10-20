@@ -3,8 +3,9 @@ import Mathlib
 /-!
 # The function `Φ_c(t) = (1 - e^{-ct})/c`
 
-The exponential bounds of the note are `Φ_α(γη_q)`, `γη_∅ Φ_c(γη_q)` and their special
-cases, with `Φ_0(t) = t`.
+The exponential bounds of Theorems 1 and 2 are `Φ_α(γη)` and `γη Φ_c(γη)` with
+`c = 1 - η(1-β)`, and their special cases, with `Φ_0(t) = t`. The two-ratio forms read
+`Φ_α(γη_q)` and `γη_∅ Φ_c(γη_q)`.
 -/
 
 noncomputable section
@@ -55,7 +56,7 @@ lemma Phi_nonneg (c t : ℝ) (hc : 0 ≤ c) (ht : 0 ≤ t) : 0 ≤ Phi c t := by
 lemma exp_neg_le_one (c t : ℝ) (hc : 0 ≤ c) (ht : 0 ≤ t) : Real.exp (-(c * t)) ≤ 1 := by
   rw [Real.exp_le_one_iff]; nlinarith
 
-/-- [F6] concavity bound: `Φ(a) - Φ(b) ≤ e^{-cb} (a - b)` and `Φ(b) ≤ Φ(a)` for `a ≥ b`. -/
+/-- Concavity bound: `Φ(a) - Φ(b) ≤ e^{-cb} (a - b)` and `Φ(b) ≤ Φ(a)` for `a ≥ b`. -/
 lemma Phi_sub_le (c a b : ℝ) (hc : 0 ≤ c) :
     Phi c a - Phi c b ≤ Real.exp (-(c * b)) * (a - b) := by
   have h := Phi_add c b (a - b)

@@ -1,9 +1,9 @@
 import Mathlib
 
 /-!
-# The facts F1 to F3 of the note
+# The facts F1 to F3 used in the proofs
 
-F1 to F3 are Mathlib theorems, restated here in the form in which the note uses them.
+F1 to F3 are Mathlib theorems, restated here in the form in which the proofs use them.
 -/
 
 noncomputable section

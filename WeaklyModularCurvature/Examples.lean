@@ -1,13 +1,14 @@
 import WeaklyModularCurvature.Classes
 
 /-!
-# Examples 1 and 2 of Section 3
+# The functions `F_1` and `F_2` of Section 2.2
 
-The ground set is `{a, b}` with `a = false` and `b = true`. The redundant pair of Example 2
-has `F({a}) = F({b}) = F({a, b}) = 1`. The complementary pair of Example 1 has
-`F({a}) = F({b}) = ε` and `F({a, b}) = 1` for `0 < ε ≤ 1/2`. Every value that the note states
-is the best constant: the ratios are the largest values that satisfy [D3], [D4] and [B1],
-and the curvatures are the smallest values that satisfy [D5] and [D6]. Example 3 is in
+The ground set is `{a, b}` with `a = false` and `b = true`. The redundant pair `F_2`
+has `F({a}) = F({b}) = F({a, b}) = 1`. The complementary pair `F_1` has
+`F({a}) = F({b}) = ε` and `F({a, b}) = 1` for `0 < ε ≤ 1/2`. Every value that the paper states
+is the best constant: the ratios are the largest values that satisfy Definitions 1 and 2 and its
+restriction to `S = ∅`, and the curvatures are the smallest values that satisfy Definitions 3
+and 4. The three-item function is in
 `Known.lean`.
 -/
 
@@ -55,7 +56,7 @@ lemma red_mono : ∀ S T : Finset Bool, S ⊆ T → redF S ≤ redF T := by
   split_ifs with h1 h2 h2 <;> norm_num
   exact absurd (Finset.subset_empty.1 (h2 ▸ hST)) h1
 
-/-- **Section 1, the redundant pair.** `γ = 1` and `η = 1/2` are the largest ratios, and
+/-- **Section 2, the redundant pair.** `γ = 1` and `η = 1/2` are the largest ratios, and
 `α = 1` and `β = 0` are the smallest curvatures. -/
 theorem redundant_pair :
     IsGreatest {g : ℝ | SubmodRatio redF g 2} 1 ∧
@@ -73,7 +74,7 @@ theorem redundant_pair :
   · have h := hb ∅ ∅ false le_rfl (by simp)
     simp [redF, gain] at h; linarith
 
-/-- **Example 2, total curvature.** For the redundant pair the least `c` with
+/-- **`F_2`, total curvature.** For the redundant pair the least `c` with
 `(1-c) ρ_j(∅) ≤ ρ_j(V \ {j})` for both items is `1`, the total curvature of Conforti and
 Cornuéjols. -/
 theorem redundant_total_curvature :
@@ -123,7 +124,7 @@ lemma comp_drsub (ε x : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (hx1 : x ≤ 
   rcases bool_subsets U with rfl | rfl | rfl | rfl <;>
   cases j <;> simp [compF, gain] at hSU hjU ⊢ <;> first | nlinarith | exact absurd hSU (by decide)
 
-/-- **Section 1, the complementary pair.** For `0 < ε ≤ 1/2`, `γ = 2ε` and `η = 1` are the
+/-- **Section 2, the complementary pair.** For `0 < ε ≤ 1/2`, `γ = 2ε` and `η = 1` are the
 largest ratios, and `α = 0` and `β = (1-2ε)/(1-ε)` are the smallest curvatures. -/
 theorem complementary_pair (ε : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) :
     IsGreatest {g : ℝ | SubmodRatio (compF ε) g 2} (2 * ε) ∧
@@ -151,15 +152,15 @@ theorem complementary_pair (ε : ℝ) (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) :
     rw [div_le_iff₀ h1e]
     nlinarith
 
-/-! ### The two supermodularity ratios of [D4] are different
+/-! ### The two supermodularity ratios of Definition 2 are different
 
-The ratio `η_q` asks for the inequality of [D4] at every base set but only for sets of at most
-`q` items. The superadditivity ratio `η_∅` asks for it only at the empty base but for sets of
-every size. Neither bounds the other. Every `F` has `η_1 = 1` ([K5], `eta_one_of_q1`), while
-the redundant pair has `η_∅ = 1/2`. The function `sepF` on three items has `η_∅ = 1` but
-`η_2 ≤ 1/2`. -/
+The ratio `η_q` asks for the inequality of Definition 2 at every base set but only for sets of
+at most `q` items. The superadditivity ratio `η_∅` asks for it only at the empty base but for
+sets of every size. Neither bounds the other. Every `F` has `η_1 = 1` (the remark after
+Definition 2, `eta_one_of_q1`), while the redundant pair has `η_∅ = 1/2`. The function `sepF`
+on three items has `η_∅ = 1` but `η_2 ≤ 1/2`. -/
 
-/-- **Section 3, the redundant pair at the empty base.** `η_∅ = 1/2` is the largest constant
+/-- **Section 2.2, the redundant pair at the empty base.** `η_∅ = 1/2` is the largest constant
 with `η_∅ Σ_{j ∈ T} F({j}) ≤ F(T)` for every `T`. -/
 theorem redundant_superadd :
     IsGreatest {e : ℝ | ∀ T : Finset Bool, e * ∑ j ∈ T, gain redF ∅ j ≤ redF (∅ ∪ T) - redF ∅}
@@ -187,7 +188,7 @@ lemma sep_mono : ∀ S T : Finset (Fin 3), S ⊆ T → sepF S ≤ sepF T := by
   rcases fin3_subsets T with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
   first | (simp [sepF]; done) | exact absurd hST (by decide)
 
-/-- **Section 3, `η_∅ = 1` for `sepF`.** `F(T) ≥ Σ_{j ∈ T} F({j})` for every `T`, and no
+/-- **Section 2.2, `η_∅ = 1` for `sepF`.** `F(T) ≥ Σ_{j ∈ T} F({j})` for every `T`, and no
 larger constant works. -/
 theorem sep_superadd :
     IsGreatest {e : ℝ | ∀ T : Finset (Fin 3),
@@ -199,7 +200,7 @@ theorem sep_superadd :
     simp [sepF, gain] at h
     linarith
 
-/-- **Section 3, `η_2 ≤ 1/2` for `sepF`.** At the base `{c}` the items `a` and `b` gain `1`
+/-- **Section 2.2, `η_2 ≤ 1/2` for `sepF`.** At the base `{c}` the items `a` and `b` gain `1`
 each alone and `1` together. -/
 theorem sep_batch (e : ℝ) (he : SupermodRatio sepF e 2) : e ≤ 1 / 2 := by
   have h := he {2} {0, 1} (by decide) (by decide)

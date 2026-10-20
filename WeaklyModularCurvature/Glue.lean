@@ -1,10 +1,10 @@
 import WeaklyModularCurvature.Cardinality
 
 /-!
-# From the round inequalities to Lemma A.1 (Appendix A)
+# From the round inequalities to Lemma 6 (Appendix B)
 
-Rounds are indexed `i = 0, …, l-1` (round `i+1` of the note). For every round the
-hypotheses are the round inequalities (a) to (d) of Lemma A.3, stated for real numbers:
+Rounds are indexed `i = 0, …, l-1` (round `i+1` of the paper). For every round the
+hypotheses are the round inequalities (a) to (d) of Lemma B.3, stated for real numbers:
 `P = P^in`, `Po = P^out`, `m`, the credited gains `u`, `v`, the number `s` of optimal items
 chosen and the number `Kc` of optimal items still missing.
 -/

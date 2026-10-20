@@ -1,14 +1,14 @@
 import WeaklyModularCurvature.TwoBounds
 
 /-!
-# The steps of the framework (Sections 1 and 4)
+# The steps of the framework (Sections 2 and 3)
 
-* `chain_rule` and `telescoping` are [G2] and [G3].
+* `chain_rule` is the chain rule of gains and `telescoping` is Eq. (1).
 * `gap_recursion_gap` is Lemma 1.
-* `curvature_step` is Lemma 2, `averaging_step` is Lemma 3 and `superadd_step` is Lemma 5.
-  Lemma 4 is `batch_step` in `TwoBounds.lean`.
+* `curvature_step` is Lemma 4, `averaging_step` is Lemma 2 and `superadd_step` is Lemma 5.
+  Lemma 3 is `batch_step` in `TwoBounds.lean`.
 * `total_curvature_dr` is the first step of the proof of K2: on a submodular function the
-  total curvature of Conforti and Cornuéjols satisfies [D5].
+  total curvature of Conforti and Cornuéjols satisfies Definition 3.
 -/
 
 noncomputable section
@@ -19,14 +19,14 @@ namespace WeaklyModularCurvature
 
 variable {V : Type*} [DecidableEq V]
 
-/-! ### [G2] and [G3] -/
+/-! ### The chain rule and Eq. (1) -/
 
-/-- **[G2], the chain rule.** `ρ_{T ∪ T'}(S) = ρ_T(S) + ρ_{T'}(S ∪ T)`. -/
+/-- **The chain rule.** `ρ_{T ∪ T'}(S) = ρ_T(S) + ρ_{T'}(S ∪ T)`. -/
 theorem chain_rule (F : Finset V → ℝ) (S T T' : Finset V) :
     F (S ∪ (T ∪ T')) - F S = (F (S ∪ T) - F S) + (F (S ∪ T ∪ T') - F (S ∪ T)) := by
   rw [Finset.union_assoc]; ring
 
-/-- **[G3], telescoping.** Adding the items `t 0, …, t (m-1)` one at a time gives
+/-- **Eq. (1), telescoping.** Adding the items `t 0, …, t (m-1)` one at a time gives
 `ρ_T(S) = Σ_i ρ_{t_i}(S ∪ T_i)` with `T = {t_0, …, t_{m-1}}` and `T_i = {t_0, …, t_{i-1}}`. -/
 theorem telescoping (F : Finset V → ℝ) (S : Finset V) (t : ℕ → V) (m : ℕ) :
     F (S ∪ (range m).image t) - F S
@@ -43,7 +43,7 @@ theorem telescoping (F : Finset V → ℝ) (S : Finset V) (t : ℕ → V) (m : �
 
 /-- **Lemma 1, the gap recursion.** If `θ D_i ≤ R_i` and `D_{i+1} = D_i - c R_i` in every
 round, with `c ≥ 0` and `c θ ≤ 1`, then `D_l ≤ (1 - cθ)^l D_0`. The rounds are numbered from
-`0` here, so `D 0` is the gap `D_1` of the note. -/
+`0` here, so `D 0` is the gap `D_1` of the paper. -/
 theorem gap_recursion_gap (D R : ℕ → ℝ) (θ c : ℝ) (l : ℕ) (hc : 0 ≤ c) (hcθ : c * θ ≤ 1)
     (hgap : ∀ i < l, θ * D i ≤ R i) (hrec : ∀ i < l, D (i + 1) = D i - c * R i) :
     D l ≤ (1 - c * θ) ^ l * D 0 := by
@@ -62,9 +62,9 @@ theorem gap_recursion_gap (D R : ℕ → ℝ) (θ c : ℝ) (l : ℕ) (hc : 0 ≤
       _ ≤ (1 - c * θ) * ((1 - c * θ) ^ n * D 0) := mul_le_mul_of_nonneg_left ih' h1
       _ = (1 - c * θ) ^ (n + 1) * D 0 := by ring
 
-/-! ### Lemmas 2, 3 and 5 -/
+/-! ### Lemmas 2, 4 and 5 -/
 
-/-- **Lemma 2, the curvature step.** Under [D5], every set `A` disjoint from `O` satisfies
+/-- **Lemma 4, the curvature step.** Under Definition 3, every set `A` disjoint from `O` satisfies
 `F(O) + (1-α) F(A) ≤ F(A ∪ O)`. -/
 theorem curvature_step (F : Finset V → ℝ) (α : ℝ) (hF0 : F ∅ = 0)
     (hcurv : ∀ S U j, S ⊆ U → j ∉ U → (1 - α) * gain F S j ≤ gain F U j)
@@ -74,7 +74,7 @@ theorem curvature_step (F : Finset V → ℝ) (α : ℝ) (hF0 : F ∅ = 0)
   rw [Finset.empty_union, hF0, sub_zero, Finset.union_comm] at h
   linarith
 
-/-- **Lemma 3, the averaging step.** `(1/k) Σ_{o ∈ O \ A_i} ρ_o(A_i) ≤ P_i/q`, written as
+/-- **Lemma 2, the averaging step.** `(1/k) Σ_{o ∈ O \ A_i} ρ_o(A_i) ≤ P_i/q`, written as
 `q Σ_{o ∈ O \ A_i} ρ_o(A_i) ≤ k P_i` with `k = q l` and `P_i = Σ_{a ∈ Q_i} ρ_a(A_i)`. -/
 theorem averaging_step (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (q l : ℕ)
     (hmono : ∀ S T, S ⊆ T → F S ≤ F T)
@@ -122,8 +122,9 @@ theorem averaging_step (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset
   have := mul_le_mul_of_nonneg_left hgs hq0
   linarith
 
-/-- **Lemma 5, the superadditivity step.** Under [B1], [D3] and [D6], every set `A` disjoint
-from `O` satisfies `F(A ∪ O) ≥ η_∅(1-β) F(A) + γ η_∅ F(O)`. Here `ηs` is `η_∅`. -/
+/-- **Lemma 5, the superadditivity step.** Under Definitions 1 and 4 and Definition 2 at
+`S = ∅`, every set `A` disjoint from `O` satisfies `F(A ∪ O) ≥ η_∅(1-β) F(A) + γ η_∅ F(O)`.
+Here `ηs` is `η_∅`. -/
 theorem superadd_step (F : Finset V → ℝ) (k : ℕ) (γ ηs β : ℝ) (hηs : 0 ≤ ηs)
     (hF0 : F ∅ = 0)
     (hγrat : ∀ S T, Disjoint S T → T.card ≤ k →
@@ -145,7 +146,7 @@ theorem superadd_step (F : Finset V → ℝ) (k : ℕ) (γ ηs β : ℝ) (hηs :
 /-! ### Total curvature -/
 
 /-- **K2, first step.** For a submodular `F` on a finite ground set, the total curvature `c`,
-given by `(1-c) ρ_j(∅) ≤ ρ_j(V \ {j})` for every `j`, satisfies [D5] with `α = c`. -/
+given by `(1-c) ρ_j(∅) ≤ ρ_j(V \ {j})` for every `j`, satisfies Definition 3 with `α = c`. -/
 theorem total_curvature_dr [Fintype V] (F : Finset V → ℝ) (c : ℝ) (hc1 : c ≤ 1)
     (hsub : ∀ S U j, S ⊆ U → j ∉ U → gain F U j ≤ gain F S j)
     (htot : ∀ j, (1 - c) * gain F ∅ j ≤ gain F (Finset.univ.erase j) j) :

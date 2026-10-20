@@ -7,12 +7,12 @@ import WeaklyModularCurvature.OneEta
 # Sanity check: the hypotheses of every theorem can hold
 
 A theorem with contradictory hypotheses would be vacuously true. This file applies every
-theorem, lemma and known result of the note to concrete instances and discharges all
+theorem, lemma and known result of the paper to concrete instances and discharges all
 hypotheses. The function is `F(S) = |S|` (so `γ = η = 1` and `α = β = 0`, or any
 `α, β ∈ [0, 1]`). The runs are:
 
 * greedy with one item per round, `{0}, {1}, {2}` on `ℕ`, which never picks an item of
-  `O = {10, 11, 12}`, so the arguments of Sections 4 and 5 apply,
+  `O = {10, 11, 12}`, so the arguments of Sections 3 and 4 apply,
 * a single round of three items, `{0, 1, 2}`,
 * greedy with one item on the finite ground set `Bool`, for K2, whose total curvature needs a
   finite ground set.
@@ -122,7 +122,7 @@ lemma Qs_greedy (l : ℕ) : ∀ i < l, ∀ a ∈ Qs i, ∀ b, b ∉ runA Qs i �
 
 lemma Os_card : Os.card = 1 * 3 := by decide
 
-/-- The greedy run never picks an item of `Os`, so the argument of Section 5 applies. -/
+/-- The greedy run never picks an item of `Os`, so the argument of Section 4 applies. -/
 lemma Qs_avoid : ∀ i < 3, Disjoint (Qs i) Os := by
   intro i hi
   change Disjoint ({i} : Finset ℕ) Os
@@ -172,7 +172,7 @@ lemma QB_greedy : ∀ i < 1, ∀ a ∈ QB i, ∀ b, b ∉ runA QB i → b ∉ QB
 
 lemma OB_card : OB.card = 1 * 1 := by decide
 
-/-! ### Section 1 -/
+/-! ### Section 2 -/
 
 example := chain_rule (cardF (V := ℕ)) {0} {1} {2}
 
@@ -281,7 +281,7 @@ example := four_parameter_exp cardF Qs Os 1 3 1 1 1 0 0 one_pos (by norm_num) on
   cardF_superadd (cardF_curv 0 le_rfl) (cardF_inv 0 le_rfl) (Qs_card 3) (Qs_disj 3)
   (Qs_greedy 3) Os_card
 
-/-! ### The same results with the parameter inequalities along the run ([D7]) -/
+/-! ### The same results with the parameter inequalities along the run (Definition 5) -/
 
 lemma Qs_runSub : RunSubmodRatio cardF Qs (1 * 3) 3 1 :=
   runSubmodRatio_of cardF Qs _ 3 1 (fun S T h _ => cardF_ratio S T h)
@@ -383,7 +383,7 @@ example := four_parameter_one_eta_exp cardF Qs Os 1 3 1 1 0 0 one_pos (by norm_n
   (fun S T h _ => cardF_ratio S T h) cardF_all (cardF_curv 0 le_rfl) (cardF_inv 0 le_rfl)
   (Qs_card 3) (Qs_disj 3) (Qs_greedy 3) Os_card
 
-/-! ### Example 3 and the classes -/
+/-! ### The three-item function and the classes -/
 
 example := trap_greedy 1 one_pos
 

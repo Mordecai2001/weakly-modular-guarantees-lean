@@ -1,7 +1,7 @@
 import WeaklyModularCurvature.Corollaries
 
 /-!
-# Weakly modular and weakly DR-modular functions (Section 1 of the note)
+# Weakly modular and weakly DR-modular functions (Section 2 of the paper)
 
 The two set-level ratios give the weakly modular functions of Sakaue (AISTATS 2020). The
 two item-level conditions give the weakly DR-modular functions of El Halabi and Jegelka
@@ -10,8 +10,8 @@ two item-level conditions give the weakly DR-modular functions of El Halabi and 
 * `a`-weakly DR-submodular: `F(j | S) ≥ a · F(j | U)`,
 * `b`-weakly DR-supermodular: `F(j | U) ≥ b · F(j | S)`.
 
-The inverse generalized curvature `β` [D6] is `a = 1 - β`, and the generalized curvature
-`α` [D5] is `b = 1 - α`. This file proves the facts that Section 1 states:
+The inverse generalized curvature `β` (Definition 4) is `a = 1 - β`, and the generalized curvature
+`α` (Definition 3) is `b = 1 - α`. This file proves the facts that Section 2 states:
 
 * the curvature hypotheses of the main theorems are exactly the DR conditions,
 * the DR conditions imply the ratios with the same constants, so weakly DR-modular
@@ -31,16 +31,16 @@ variable {V : Type*} [DecidableEq V]
 
 /-! ### The classes -/
 
-/-- The submodularity ratio `γ` for sets of at most `k` items [D3], the set form. -/
+/-- The submodularity ratio `γ` for sets of at most `k` items (Definition 1), the set form. -/
 def SubmodRatio (F : Finset V → ℝ) (γ : ℝ) (k : ℕ) : Prop :=
   ∀ S T, Disjoint S T → T.card ≤ k → γ * (F (S ∪ T) - F S) ≤ ∑ j ∈ T, gain F S j
 
-/-- The supermodularity ratio `η` for sets of at most `q` items [D4]. -/
+/-- The supermodularity ratio `η` for sets of at most `q` items (Definition 2). -/
 def SupermodRatio (F : Finset V → ℝ) (η : ℝ) (q : ℕ) : Prop :=
   ∀ S T, Disjoint S T → T.card ≤ q → η * ∑ j ∈ T, gain F S j ≤ F (S ∪ T) - F S
 
-/-- The superadditivity ratio `η_∅` [B1]: `η_∅ Σ_{j ∈ T} F({j}) ≤ F(T)` for every `T`, written
-with the gains at `∅`. -/
+/-- The superadditivity ratio `η_∅` (`η_{∅,|V|}` in Section 2.2 of the paper):
+`η_∅ Σ_{j ∈ T} F({j}) ≤ F(T)` for every `T`, written with the gains at `∅`. -/
 def SuperaddRatio (F : Finset V → ℝ) (e : ℝ) : Prop :=
   ∀ T : Finset V, e * ∑ j ∈ T, gain F ∅ j ≤ F (∅ ∪ T) - F ∅
 
@@ -66,12 +66,12 @@ def Modular (F : Finset V → ℝ) : Prop :=
 
 /-! ### Curvature is the DR condition -/
 
-/-- The generalized curvature `α` [D5] is `(1 - α)`-weak DR-supermodularity. -/
+/-- The generalized curvature `α` (Definition 3) is `(1 - α)`-weak DR-supermodularity. -/
 theorem generalized_curvature_iff (F : Finset V → ℝ) (α : ℝ) :
     (∀ S U j, S ⊆ U → j ∉ U → (1 - α) * gain F S j ≤ gain F U j)
       ↔ WeaklyDRSupermodular F (1 - α) := Iff.rfl
 
-/-- The inverse generalized curvature `β` [D6] is `(1 - β)`-weak DR-submodularity. -/
+/-- The inverse generalized curvature `β` (Definition 4) is `(1 - β)`-weak DR-submodularity. -/
 theorem inverse_curvature_iff (F : Finset V → ℝ) (β : ℝ) :
     (∀ S U j, S ⊆ U → j ∉ U → (1 - β) * gain F U j ≤ gain F S j)
       ↔ WeaklyDRSubmodular F (1 - β) := Iff.rfl
@@ -115,8 +115,8 @@ theorem weaklyModular_of_DR (F : Finset V → ℝ) (a b : ℝ) (h : WeaklyDRModu
     (k q : ℕ) : WeaklyModular F a b k q :=
   ⟨h.1, h.2.1, submodRatio_of_DR F a h.2.2.1 k, supermodRatio_of_DR F b h.2.2.2 q⟩
 
-/-- The statement of Section 1: curvatures `α, β < 1` give a weakly modular function with
-`γ = 1 - β` and `η = 1 - α`. -/
+/-- Proposition 1 of Bogunovic et al., which Section 2.2 cites: curvatures `α, β < 1` give a
+weakly modular function with `γ = 1 - β` and `η = 1 - α`. -/
 theorem weaklyModular_of_curvature (F : Finset V → ℝ) (α β : ℝ) (hα : α < 1) (hβ : β < 1)
     (hcurv : ∀ S U j, S ⊆ U → j ∉ U → (1 - α) * gain F S j ≤ gain F U j)
     (hinv : ∀ S U j, S ⊆ U → j ∉ U → (1 - β) * gain F U j ≤ gain F S j) (k q : ℕ) :
@@ -226,18 +226,18 @@ theorem modular_iff (F : Finset V → ℝ) :
     rw [one_mul] at a b
     linarith
 
-/-! ### Further facts stated in Sections 1 and 3 -/
+/-! ### Further facts stated in Section 2 -/
 
-/-- [D1]: `F` is normalized and monotone. -/
+/-- Section 2: `F` is normalized and monotone. -/
 def NormalizedMonotone (F : Finset V → ℝ) : Prop :=
   F ∅ = 0 ∧ ∀ S T, S ⊆ T → F S ≤ F T
 
-/-- [D3]: a ratio for sets of at most `k` items is also one for fewer items. -/
+/-- Definition 1: a ratio for sets of at most `k` items is also one for fewer items. -/
 theorem SubmodRatio.mono {F : Finset V → ℝ} {γ : ℝ} {k k' : ℕ} (h : SubmodRatio F γ k)
     (hk : k' ≤ k) : SubmodRatio F γ k' :=
   fun S T hST hT => h S T hST (hT.trans hk)
 
-/-- [D3]: a constant valid for sets of every size (the ratio of Bian et al. and of
+/-- Definition 1: a constant valid for sets of every size (the ratio of Bian et al. and of
 Bogunovic et al.) is valid for sets of at most `k` items, so that ratio is no larger than
 `γ_{V,k}`. -/
 theorem submodRatio_of_all {F : Finset V → ℝ} {γ : ℝ}
@@ -245,21 +245,21 @@ theorem submodRatio_of_all {F : Finset V → ℝ} {γ : ℝ}
     SubmodRatio F γ k :=
   fun S T hST _ => h S T hST
 
-/-- [D4]: the global supermodularity ratio `η` is valid for batches of at most `q` items
+/-- Definition 2: the global supermodularity ratio `η` is valid for batches of at most `q` items
 and for `S = ∅`, so both restricted constants are at least `η`. -/
 theorem supermod_global_restrict {F : Finset V → ℝ} {η : ℝ}
     (h : ∀ S T, Disjoint S T → η * ∑ j ∈ T, gain F S j ≤ F (S ∪ T) - F S) (q : ℕ) :
     SupermodRatio F η q ∧ ∀ T : Finset V, η * ∑ j ∈ T, gain F ∅ j ≤ F (∅ ∪ T) - F ∅ :=
   ⟨fun S T hST _ => h S T hST, fun T => h ∅ T (Finset.disjoint_empty_left T)⟩
 
-/-- Section 1: every monotone function satisfies [D5] with `α = 1`. -/
+/-- Section 2: every monotone function satisfies Definition 3 with `α = 1`. -/
 theorem monotone_alpha_one {F : Finset V → ℝ} (hmono : ∀ S T, S ⊆ T → F S ≤ F T) :
     WeaklyDRSupermodular F (1 - 1) := by
   intro S U j _ _
   rw [sub_self, zero_mul]; exact gain_nonneg F hmono U j
 
-/-- Section 1: the band has width zero exactly when `γ = η = 1`, which is the modular
-case. -/
+/-- A function is modular exactly when `γ = η = 1` (for `k, q ≥ 2`). Section 2.2 states the
+same for `α = β = 0`. -/
 theorem modular_iff_ratios (F : Finset V → ℝ) (k q : ℕ) (hk : 2 ≤ k) (hq : 2 ≤ q) :
     Modular F ↔ SubmodRatio F 1 k ∧ SupermodRatio F 1 q := by
   rw [modular_iff, submod_set_iff_DR F k hk, supermod_set_iff_DR F q hq]

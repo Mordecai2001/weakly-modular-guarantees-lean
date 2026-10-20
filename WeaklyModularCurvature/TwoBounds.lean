@@ -2,12 +2,12 @@ import WeaklyModularCurvature.Corollaries
 import WeaklyModularCurvature.Phi
 
 /-!
-# The batch step, the proofs of Section 5 and Corollary 3
+# The batch step, the proofs of Section 4 and Corollary 3
 
-Section 5 of the note proves Theorems 1 and 2 with a gap recursion, for runs in which no
+Section 4 of the paper proves Theorems 1 and 2 with a gap recursion, for runs in which no
 round chooses an item of `O`. This file checks that argument.
 
-* `batch_step` is Lemma 4.
+* `batch_step` is Lemma 3.
 * `gap_recursion` is the recursion `F(A_{i+1}) ≥ x τ F(O) + (1 - c x) F(A_i)` in the form
   that the proofs use. Lemma 1 itself is `gap_recursion_gap` in `Steps.lean`.
 * `no_overlap` combines them for every pair `(τ, c)` with `F(A_i ∪ O) ≥ τ F(O) + (1 - c) Out_i`,
@@ -15,7 +15,7 @@ round chooses an item of `O`. This file checks that argument.
 
 `Phi_le_phi` turns the finite bounds into exponential ones. `four_parameter` and
 `four_parameter_exp` are Corollary 3, the larger of the two bounds. The general case, where
-rounds may choose items of `O`, is `theorem1` and `theorem2` (Lemma A.1).
+rounds may choose items of `O`, is `theorem1` and `theorem2` (Lemma 6).
 -/
 
 noncomputable section
@@ -29,7 +29,7 @@ variable {V : Type*} [DecidableEq V]
 /-! ### The batch step -/
 
 /-- **Inequality (c), the batch step, along the run.** `q γ η (F(A_i ∪ O) - F(A_i)) ≤ k R_i`
-with `k = q l` and `R_i = F(A_{i+1}) - F(A_i)`, from [D3] and [D4] at the sets of the run. -/
+with `k = q l` and `R_i = F(A_{i+1}) - F(A_i)`, from Definitions 1 and 2 at the sets of the run. -/
 theorem batch_step_run (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (q l : ℕ)
     (γ η : ℝ) (hγ : 0 < γ) (hη : 0 ≤ η)
     (hF0 : F ∅ = 0) (hmono : ∀ S T, S ⊆ T → F S ≤ F T)
@@ -133,9 +133,9 @@ lemma gap_recursion (τX c x : ℝ) (f : ℕ → ℝ) (l : ℕ) (hc0 : 0 ≤ c) 
     have := mul_le_mul_of_nonneg_left ih' hcx
     nlinarith
 
-/-- **The argument of Section 5.** Let the rounds of a run choose no item of `O`, and let
+/-- **The argument of Section 4.** Let the rounds of a run choose no item of `O`, and let
 `(τ, c)` satisfy `F(A_i ∪ O) ≥ τ F(O) + (1 - c) Out_i` in every round. Then batch greedy
-secures `F(A_l) ≥ (τ/c)[1 - (1 - cγη/l)^l] F(O)`, with [D3] and [D4] at the sets of the
+secures `F(A_l) ≥ (τ/c)[1 - (1 - cγη/l)^l] F(O)`, with Definitions 1 and 2 at the sets of the
 run. -/
 theorem no_overlap_run (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (q l : ℕ)
     (γ η τ c : ℝ) (hq : 0 < q) (hγ : 0 < γ) (hγ1 : γ ≤ 1) (hη : 0 ≤ η) (hη1 : η ≤ 1)
@@ -221,7 +221,7 @@ theorem theorem2_no_overlap_run (F : Finset V → ℝ) (Q : ℕ → Finset V) (O
       linarith)
   linarith
 
-/-- **The argument of Section 5**, from the parameters of the whole function. -/
+/-- **The argument of Section 4**, from the parameters of the whole function. -/
 theorem no_overlap (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (q l : ℕ)
     (γ η τ c : ℝ) (hq : 0 < q) (hγ : 0 < γ) (hγ1 : γ ≤ 1) (hη : 0 ≤ η) (hη1 : η ≤ 1)
     (hc0 : 0 ≤ c) (hc1 : c ≤ 1)

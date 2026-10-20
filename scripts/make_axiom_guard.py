@@ -70,7 +70,7 @@ lines = [
     "/-!",
     "# Axiom guard",
     "",
-    "Every result marked in the note has its axiom report checked here with `#guard_msgs`.",
+    "Every result marked in the paper has its axiom report checked here with `#guard_msgs`.",
     "`lake build` fails if any of them comes to depend on `sorryAx` or on an axiom beyond",
     "`propext`, `Classical.choice` and `Quot.sound`. Regenerate with",
     "`python scripts/make_axiom_guard.py` after adding results.",

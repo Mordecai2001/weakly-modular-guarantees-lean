@@ -3,15 +3,16 @@ import WeaklyModularCurvature.Glue
 /-!
 # Theorem 1 end to end: from the set function to the guarantee
 
-This file models a set function `F` on finite sets of a type `V`, the parameters
-[D3] (`γ`), [D4] (`η`, for batches of at most `q` items) and [D5] (`α`), and a run of
-batch greedy [D2], given by its batches `Q 0, Q 1, …`. It proves the round inequalities
-of Appendix A from these definitions and then Theorem 1 from `theorem1_scalar`.
+This file models a set function `F` on finite sets of a type `V`, the parameters of
+Definition 1 (`γ`), Definition 2 (`η`, for batches of at most `q` items) and Definition 3
+(`α`), and a run of batch greedy (Algorithm 1), given by its batches `Q 0, Q 1, …`. It proves
+the round inequalities of Appendix B from these definitions and then Theorem 1 from
+`theorem1_scalar`.
 
-The credited gains of the note are taken in the inside-first listing [N3]: the items of
+The credited gains of Appendix B are taken in the inside-first listing: the items of
 `Q i ∩ O` are credited first, so their total credit is
 `v i = F (A i ∪ (Q i ∩ O)) - F (A i)`, and the items of `Q i \ O` receive the rest,
-`u i = F (A (i+1)) - F (A i ∪ (Q i ∩ O))`. These are the sums of the `δ_a` of the note.
+`u i = F (A (i+1)) - F (A i ∪ (Q i ∩ O))`. These are the sums of the `δ_a` of Appendix B.
 -/
 
 noncomputable section
@@ -32,33 +33,33 @@ def runA (Q : ℕ → Finset V) : ℕ → Finset V
 
 /-! ### The parameter inequalities along a run
 
-The proofs of Theorems 1 and 2 use [D3] to [D6] and [B1] only at sets that the run visits,
-for every possible `O`. The predicates below state exactly those instances ([D7] of the
-note), so constants computed from the run alone suffice. The parameters of the whole
-function satisfy them (`runSubmodRatio_of` and the lemmas after it). -/
+The proofs of Theorems 1 and 2 use Definitions 1 to 4 and Definition 2 at `S = ∅` only at
+sets that the run visits, for every possible `O`. The predicates below state exactly those
+instances (Definition 5), so constants computed from the run alone suffice. The parameters of
+the whole function satisfy them (`runSubmodRatio_of` and the lemmas after it). -/
 
-/-- [D3] at the sets `A_i` of the run, for every `T` of at most `k` items. -/
+/-- Definition 1 at the sets `A_i` of the run, for every `T` of at most `k` items. -/
 def RunSubmodRatio (F : Finset V → ℝ) (Q : ℕ → Finset V) (k l : ℕ) (γ : ℝ) : Prop :=
   ∀ i < l, ∀ T, Disjoint (runA Q i) T → T.card ≤ k →
     γ * (F (runA Q i ∪ T) - F (runA Q i)) ≤ ∑ j ∈ T, gain F (runA Q i) j
 
-/-- [D4] at the batches: `η Σ_{a ∈ Q_i} ρ_a(A_i) ≤ ρ_{Q_i}(A_i)`. -/
+/-- Definition 2 at the batches: `η Σ_{a ∈ Q_i} ρ_a(A_i) ≤ ρ_{Q_i}(A_i)`. -/
 def RunSupermodRatio (F : Finset V → ℝ) (Q : ℕ → Finset V) (l : ℕ) (η : ℝ) : Prop :=
   ∀ i < l, η * ∑ j ∈ Q i, gain F (runA Q i) j ≤ F (runA Q i ∪ Q i) - F (runA Q i)
 
-/-- [D5] for an item `t` of `Q_i`, between every `S` with `A_i ⊆ S ⊆ A_i ∪ Q_i` and every
+/-- Definition 3 for an item `t` of `Q_i`, between every `S` with `A_i ⊆ S ⊆ A_i ∪ Q_i` and every
 `U ⊇ S` with at most `k` more items. -/
 def RunCurvature (F : Finset V → ℝ) (Q : ℕ → Finset V) (k l : ℕ) (α : ℝ) : Prop :=
   ∀ i < l, ∀ t ∈ Q i, ∀ S U, runA Q i ⊆ S → S ⊆ runA Q i ∪ Q i → S ⊆ U → t ∉ U →
     (U \ S).card ≤ k → (1 - α) * gain F S t ≤ gain F U t
 
-/-- [D6] with the empty base, for an item `t` of `Q_i` and every `S` with
+/-- Definition 4 with the empty base, for an item `t` of `Q_i` and every `S` with
 `A_i ⊆ S ⊆ A_i ∪ Q_i`. -/
 def RunInvCurvature (F : Finset V → ℝ) (Q : ℕ → Finset V) (l : ℕ) (β : ℝ) : Prop :=
   ∀ i < l, ∀ t ∈ Q i, ∀ S, runA Q i ⊆ S → S ⊆ runA Q i ∪ Q i → t ∉ S →
     (1 - β) * gain F S t ≤ gain F ∅ t
 
-/-- [B1] at every `T ⊇ A_i` with at most `k` more items. -/
+/-- Definition 2 at `S = ∅` at every `T ⊇ A_i` with at most `k` more items. -/
 def RunSuperadd (F : Finset V → ℝ) (Q : ℕ → Finset V) (k l : ℕ) (ηs : ℝ) : Prop :=
   ∀ i < l, ∀ T, runA Q i ⊆ T → (T \ runA Q i).card ≤ k →
     ηs * ∑ j ∈ T, gain F ∅ j ≤ F (∅ ∪ T) - F ∅
@@ -92,7 +93,7 @@ lemma runSuperadd_of (F : Finset V → ℝ) (Q : ℕ → Finset V) (k l : ℕ) (
 
 /-! ### Curvature for a set, from curvature for single items -/
 
-/-- [D5] item by item along `T`, needed only between `S ∪ T'` and `U ∪ T'` for `T' ⊆ T`:
+/-- Definition 3 item by item along `T`, needed only between `S ∪ T'` and `U ∪ T'` for `T' ⊆ T`:
 then `F(U ∪ T) - F(U) ≥ (1-α)(F(S ∪ T) - F(S))`. -/
 lemma set_curv_gen (F : Finset V → ℝ) (α : ℝ) (S U : Finset V) :
     ∀ T : Finset V,
@@ -112,7 +113,7 @@ lemma set_curv_gen (F : Finset V → ℝ) (α : ℝ) (S U : Finset V) :
         = (1 - α) * (F (insert t (S ∪ T)) - F (S ∪ T)) + (1 - α) * (F (S ∪ T) - F S) := by ring
     linarith
 
-/-- [D5] applied item by item gives `F(U ∪ T) - F(U) ≥ (1-α)(F(S ∪ T) - F(S))` for
+/-- Definition 3 applied item by item gives `F(U ∪ T) - F(U) ≥ (1-α)(F(S ∪ T) - F(S))` for
 `S ⊆ U` and `T` disjoint from `U`. -/
 lemma set_curv (F : Finset V → ℝ) (α : ℝ)
     (hcurv : ∀ S U j, S ⊆ U → j ∉ U → (1 - α) * gain F S j ≤ gain F U j) :
@@ -161,7 +162,7 @@ lemma gain_nonneg (hmono : ∀ S T, S ⊆ T → F S ≤ F T) (S : Finset V) (j :
     0 ≤ gain F S j := by
   unfold gain; have := hmono S (insert j S) (Finset.subset_insert _ _); linarith
 
-/-- [N1]: `F(A_i) = Out_i + In_i`. -/
+/-- Appendix B: `F(A_i) = Out_i + In_i`. -/
 lemma F_runA (hF0 : F ∅ = 0) (i : ℕ) : F (runA Q i) = Out F Q O i + In F Q O i := by
   induction i with
   | zero => simp [runA, Out, In, hF0]
@@ -251,7 +252,7 @@ section Lemma6
 
 variable (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V)
 
-/-- The curvature part of (a), from [D5] along the run: `F(A_i ∪ O) - F(O) ≥ (1-α) Out_i`
+/-- The curvature part of (a), from Definition 3 along the run: `F(A_i ∪ O) - F(O) ≥ (1-α) Out_i`
 for every `O` of at most `k` items. -/
 lemma curv_accum_run (α : ℝ) (k l : ℕ) (hcurv : RunCurvature F Q k l α)
     (hQdisj : ∀ i < l, Disjoint (Q i) (runA Q i)) (hO : O.card ≤ k) :
@@ -440,8 +441,8 @@ end Lemma6
 
 /-- **Theorem 1, along the run.** Batch greedy with `l` rounds of `q` items secures
 `F(A_l) ≥ φ_l · F(O)` with `φ_l = (1/α)[1 - (1 - α γ η / l)^l]` (and `l · γη/l` for
-`α = 0`), for every set `O` of `k = q l` items, whenever `γ`, `η` and `α` satisfy [D3], [D4]
-and [D5] at the sets that the run visits ([D7]). -/
+`α = 0`), for every set `O` of `k = q l` items, whenever `γ`, `η` and `α` satisfy Definitions 1, 2
+and 3 at the sets that the run visits (Definition 5). -/
 theorem theorem1_run (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (q l : ℕ)
     (γ η α : ℝ) (hq : 0 < q) (hγ : 0 < γ) (hγ1 : γ ≤ 1) (hη : 0 ≤ η) (hη1 : η ≤ 1)
     (hα0 : 0 ≤ α) (hα1 : α ≤ 1)

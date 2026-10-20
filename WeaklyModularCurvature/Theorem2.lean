@@ -3,9 +3,9 @@ import WeaklyModularCurvature.SetFunction
 /-!
 # The second pair: inverse curvature and superadditivity
 
-Round inequality (a) of Lemma A.3 for the pair `(γ η_∅, 1 - η_∅(1-β))` of Theorem 2, from the
-inverse curvature [D6], the superadditivity ratio [B1] and [D3]. Here `ηs` is `η_∅` and `η`
-is `η_q`.
+Round inequality (a) of Lemma B.3 for the pair `(γ η_∅, 1 - η_∅(1-β))` of Theorem 2, from the
+inverse curvature (Definition 4), the superadditivity ratio (Definition 2 at `S = ∅`) and
+Definition 1. Here `ηs` is `η_∅` and `η` is `η_q`.
 -/
 
 noncomputable section
@@ -16,7 +16,7 @@ namespace WeaklyModularCurvature
 
 variable {V : Type*} [DecidableEq V]
 
-/-- [D6] item by item: `(1-β)(F(S ∪ T) - F(S)) ≤ Σ_{j ∈ T} ρ_j(R_j)` for `T` disjoint from
+/-- Definition 4 item by item: `(1-β)(F(S ∪ T) - F(S)) ≤ Σ_{j ∈ T} ρ_j(R_j)` for `T` disjoint from
 `S` and bases `R_j ⊆ S`. -/
 lemma set_inv_curv_gen (F : Finset V → ℝ) (β : ℝ)
     (hinv : ∀ S U j, S ⊆ U → j ∉ U → (1 - β) * gain F U j ≤ gain F S j) :
@@ -41,14 +41,14 @@ lemma set_inv_curv_gen (F : Finset V → ℝ) (β : ℝ)
         = (1 - β) * (F (insert t (S ∪ T)) - F (S ∪ T)) + (1 - β) * (F (S ∪ T) - F S) := by ring
     linarith
 
-/-- The case of [D6] with every base empty. -/
+/-- The case of Definition 4 with every base empty. -/
 lemma set_inv_curv (F : Finset V → ℝ) (β : ℝ)
     (hinv : ∀ S U j, S ⊆ U → j ∉ U → (1 - β) * gain F U j ≤ gain F S j)
     (T S : Finset V) (hdisj : Disjoint T S) :
     (1 - β) * (F (S ∪ T) - F S) ≤ ∑ j ∈ T, gain F ∅ j :=
   set_inv_curv_gen F β hinv T S (fun _ => ∅) hdisj (fun _ _ => Finset.empty_subset _)
 
-/-- [D6] with the empty base, needed only at the sets `S ∪ T'` for `T' ⊆ T`:
+/-- Definition 4 with the empty base, needed only at the sets `S ∪ T'` for `T' ⊆ T`:
 then `(1-β)(F(S ∪ T) - F(S)) ≤ Σ_{j ∈ T} ρ_j(∅)`. -/
 lemma set_inv_curv_run (F : Finset V → ℝ) (β : ℝ) (S : Finset V) :
     ∀ T : Finset V,
@@ -70,7 +70,7 @@ lemma set_inv_curv_run (F : Finset V → ℝ) (β : ℝ) (S : Finset V) :
         = (1 - β) * (F (insert t (S ∪ T)) - F (S ∪ T)) + (1 - β) * (F (S ∪ T) - F S) := by ring
     linarith
 
-/-- `(1-β) Out_i ≤ Σ_{a ∈ A_i \ O} ρ_a(∅)`, from [D6] along the run. -/
+/-- `(1-β) Out_i ≤ Σ_{a ∈ A_i \ O} ρ_a(∅)`, from Definition 4 along the run. -/
 lemma inv_accum_run (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (β : ℝ) (l : ℕ)
     (hinv : RunInvCurvature F Q l β) (hQdisj : ∀ i < l, Disjoint (Q i) (runA Q i)) :
     ∀ i ≤ l, (1 - β) * Out F Q O i ≤ ∑ a ∈ runA Q i \ O, gain F ∅ a := by
@@ -143,8 +143,8 @@ lemma superadd_bound (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V
     mul_le_mul_of_nonneg_left hinvA hηs
   nlinarith
 
-/-- The lower bound on `F(A ∪ O)` in the proof of (a'), from [D3], [D6] and [B1] along the
-run: `F(A_i ∪ O) ≥ γ ηs F(O) + ηs (1-β) Out_i`. -/
+/-- The lower bound on `F(A ∪ O)` in the proof of (a'), from Definitions 1 and 4 and from
+Definition 2 at `S = ∅` along the run: `F(A_i ∪ O) ≥ γ ηs F(O) + ηs (1-β) Out_i`. -/
 lemma superadd_bound_run (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (k l : ℕ)
     (γ ηs β : ℝ) (hηs : 0 ≤ ηs) (hF0 : F ∅ = 0)
     (hγrat : RunSubmodRatio F Q k l γ) (hηempty : RunSuperadd F Q k l ηs)

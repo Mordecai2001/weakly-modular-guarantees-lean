@@ -43,7 +43,7 @@ kernels, the `leanchecker` of Lean and the independent `nanoda` checker.
 
 All names are in the namespace `WeaklyModularCurvature`. Table 2 of the paper lists the
 declarations behind each marked statement. The table below also covers the statements that
-carry no marker.
+carry no marker. The comments in the sources cite the statements by these same numbers.
 
 | Paper | Lean file | Declarations |
 |---|---|---|
@@ -101,33 +101,6 @@ other. The function there is `F(S) = |S|`. The runs are greedy with one item per
 single round of three items, and greedy on the ground set `Bool` for [K2]. The `_run`
 theorems are applied there too, with the run inequalities derived from those of the whole
 function.
-
-## Labels in the source comments
-
-The comments in the `.lean` files follow the numbering of a longer version of the paper.
-They translate as follows.
-
-| Comments | Paper |
-|---|---|
-| Section 1 | Section 2 |
-| Section 2, [D2] | Section 2.1 and Algorithm 1 |
-| Section 3 | Section 2.2 |
-| Section 4 | Section 3 and Appendix A |
-| Section 5 | Section 4 |
-| Appendix A | Section 4.4 and Appendix B |
-| [D1] | the setting of Section 2 |
-| [D3], [D4], [D5], [D6] | Definitions 1, 2, 3 and 4 |
-| [D7] | Definition 5 |
-| [P1] | `γ ≥ 1 - β` in Section 2.2 |
-| [B1] | the superadditivity ratio `η_{∅,\|V\|}` of Section 2.2 |
-| [G2], [G3] | Eq. (1) |
-| Lemmas 1, 2, 3, 4, 5 | Lemmas 1, 4, 2, 3, 5 |
-| Lemma A.1 | Lemma 6 and Lemma B.1 |
-| Lemmas A.2 to A.6 | Lemmas B.2 to B.6 |
-| Examples 1, 2, 3 | `F_1`, `F_2` and the three-item function of Section 2 |
-| [N1], [N3] | the notation of Appendix B |
-| F1 to F3, [F6] | elementary facts used in the proofs (F2 and F3 restate Mathlib theorems) |
-| Theorems 1 and 2, Corollary 3, [K1] to [K6] | the same numbers |
 
 ## What is not checked
 
