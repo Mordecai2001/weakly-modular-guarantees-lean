@@ -31,6 +31,16 @@ four_parameter_run four_parameter_run_exp
 theorem1_one_eta theorem1_one_eta_exp theorem2_one_eta_run theorem2_one_eta_run_Phi theorem2_one_eta
 theorem2_one_eta_Phi four_parameter_one_eta_run four_parameter_one_eta_run_exp four_parameter_one_eta
 four_parameter_one_eta_exp
+gap_recursion_credit one_round_credit suffix_credit gap_credit_scalar phi_anti_c phi_mono_x
+Phi_anti_c chain_sum_le curvature_step_credit_run curvature_step_credit_disjoint_run
+inv_accum_start superadd_step_credit_run round_basic_run gap_upper_run round_ineqs_credit_run
+gap_bound_credit_run credit_a_facts theorem1_credit_run theorem1_credit_run_Phi theorem1_credit
+theorem1_credit_Phi supermod_floor_run theorem1_credit_max_run theorem1_credit_max
+theorem1_credit_floor_run theorem2_credit_run theorem2_credit_run_Phi theorem2_credit
+theorem2_credit_Phi credit_a_le_alpha theorem1_credit_ge_old theorem1_credit_Phi_ge_old
+beta_le_old_c theorem2_credit_ge_old theorem2_credit_Phi_ge_old theorem1_credit_max_ge_old
+jointY_ge_max jointY_ge_max_Phi joint_step joint_scalar joint_bound_run joint_bound
+joint_bound_ge_credit
 """.split()
 
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
@@ -66,6 +76,7 @@ lines = [
     "import WeaklyModularCurvature.Examples",
     "import WeaklyModularCurvature.Known",
     "import WeaklyModularCurvature.OneEta",
+    "import WeaklyModularCurvature.Joint",
     "",
     "/-!",
     "# Axiom guard",

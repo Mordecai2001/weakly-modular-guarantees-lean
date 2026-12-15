@@ -3,6 +3,7 @@ import WeaklyModularCurvature.Classes
 import WeaklyModularCurvature.Examples
 import WeaklyModularCurvature.Known
 import WeaklyModularCurvature.OneEta
+import WeaklyModularCurvature.Joint
 
 /-!
 # Axiom guard
@@ -440,3 +441,175 @@ Every result marked in the paper has its axiom report checked here with `#guard_
 /-- info: 'WeaklyModularCurvature.four_parameter_one_eta_exp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms WeaklyModularCurvature.four_parameter_one_eta_exp
+
+/-- info: 'WeaklyModularCurvature.gap_recursion_credit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.gap_recursion_credit
+
+/-- info: 'WeaklyModularCurvature.one_round_credit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.one_round_credit
+
+/-- info: 'WeaklyModularCurvature.suffix_credit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.suffix_credit
+
+/-- info: 'WeaklyModularCurvature.gap_credit_scalar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.gap_credit_scalar
+
+/-- info: 'WeaklyModularCurvature.phi_anti_c' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.phi_anti_c
+
+/-- info: 'WeaklyModularCurvature.phi_mono_x' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.phi_mono_x
+
+/-- info: 'WeaklyModularCurvature.Phi_anti_c' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Phi_anti_c
+
+/-- info: 'WeaklyModularCurvature.chain_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.chain_sum_le
+
+/-- info: 'WeaklyModularCurvature.curvature_step_credit_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.curvature_step_credit_run
+
+/-- info: 'WeaklyModularCurvature.curvature_step_credit_disjoint_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.curvature_step_credit_disjoint_run
+
+/-- info: 'WeaklyModularCurvature.inv_accum_start' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.inv_accum_start
+
+/-- info: 'WeaklyModularCurvature.superadd_step_credit_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.superadd_step_credit_run
+
+/-- info: 'WeaklyModularCurvature.round_basic_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.round_basic_run
+
+/-- info: 'WeaklyModularCurvature.gap_upper_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.gap_upper_run
+
+/-- info: 'WeaklyModularCurvature.round_ineqs_credit_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.round_ineqs_credit_run
+
+/-- info: 'WeaklyModularCurvature.gap_bound_credit_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.gap_bound_credit_run
+
+/-- info: 'WeaklyModularCurvature.credit_a_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.credit_a_facts
+
+/-- info: 'WeaklyModularCurvature.theorem1_credit_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem1_credit_run
+
+/-- info: 'WeaklyModularCurvature.theorem1_credit_run_Phi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem1_credit_run_Phi
+
+/-- info: 'WeaklyModularCurvature.theorem1_credit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem1_credit
+
+/-- info: 'WeaklyModularCurvature.theorem1_credit_Phi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem1_credit_Phi
+
+/-- info: 'WeaklyModularCurvature.supermod_floor_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.supermod_floor_run
+
+/-- info: 'WeaklyModularCurvature.theorem1_credit_max_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem1_credit_max_run
+
+/-- info: 'WeaklyModularCurvature.theorem1_credit_max' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem1_credit_max
+
+/-- info: 'WeaklyModularCurvature.theorem1_credit_floor_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem1_credit_floor_run
+
+/-- info: 'WeaklyModularCurvature.theorem2_credit_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem2_credit_run
+
+/-- info: 'WeaklyModularCurvature.theorem2_credit_run_Phi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem2_credit_run_Phi
+
+/-- info: 'WeaklyModularCurvature.theorem2_credit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem2_credit
+
+/-- info: 'WeaklyModularCurvature.theorem2_credit_Phi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem2_credit_Phi
+
+/-- info: 'WeaklyModularCurvature.credit_a_le_alpha' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.credit_a_le_alpha
+
+/-- info: 'WeaklyModularCurvature.theorem1_credit_ge_old' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem1_credit_ge_old
+
+/-- info: 'WeaklyModularCurvature.theorem1_credit_Phi_ge_old' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem1_credit_Phi_ge_old
+
+/-- info: 'WeaklyModularCurvature.beta_le_old_c' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.beta_le_old_c
+
+/-- info: 'WeaklyModularCurvature.theorem2_credit_ge_old' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem2_credit_ge_old
+
+/-- info: 'WeaklyModularCurvature.theorem2_credit_Phi_ge_old' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem2_credit_Phi_ge_old
+
+/-- info: 'WeaklyModularCurvature.theorem1_credit_max_ge_old' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.theorem1_credit_max_ge_old
+
+/-- info: 'WeaklyModularCurvature.jointY_ge_max' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.jointY_ge_max
+
+/-- info: 'WeaklyModularCurvature.jointY_ge_max_Phi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.jointY_ge_max_Phi
+
+/-- info: 'WeaklyModularCurvature.joint_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.joint_step
+
+/-- info: 'WeaklyModularCurvature.joint_scalar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.joint_scalar
+
+/-- info: 'WeaklyModularCurvature.joint_bound_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.joint_bound_run
+
+/-- info: 'WeaklyModularCurvature.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.joint_bound
+
+/-- info: 'WeaklyModularCurvature.joint_bound_ge_credit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.joint_bound_ge_credit

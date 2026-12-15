@@ -12,4 +12,7 @@ import WeaklyModularCurvature.Classes
 import WeaklyModularCurvature.Examples
 import WeaklyModularCurvature.Known
 import WeaklyModularCurvature.Sanity
+import WeaklyModularCurvature.CreditScalar
+import WeaklyModularCurvature.Credit
+import WeaklyModularCurvature.Joint
 import WeaklyModularCurvature.Axioms
