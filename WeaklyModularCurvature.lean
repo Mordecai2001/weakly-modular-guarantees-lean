@@ -97,4 +97,8 @@ import WeaklyModularCurvature.UseMiddle
 import WeaklyModularCurvature.UseOne
 import WeaklyModularCurvature.Value
 import WeaklyModularCurvature.Witness
+import WeaklyModularCurvature.Blocks
+import WeaklyModularCurvature.Oracle
+import WeaklyModularCurvature.Ratio
+import WeaklyModularCurvature.Spectral
 import WeaklyModularCurvature.Axioms

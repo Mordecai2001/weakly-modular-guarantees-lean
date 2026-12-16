@@ -5,13 +5,38 @@
 ![axioms](https://img.shields.io/badge/axioms-propext_%7C_Classical.choice_%7C_Quot.sound-1CAC78)
 
 This project formalizes the results marked ✓ Lean in the paper and its appendix.
-The links for Propositions 5–7 now point to the minimum and sharpness theorems.
+Proposition D.1 gives a randomized query lower bound for each global parameter.
 Each theorem states its hypotheses explicitly. No proof uses
 `sorry`, `admit` or `native_decide`, and the sources declare no `axiom`. Every result
 depends only on the three standard axioms of Lean (`propext`, `Classical.choice` and
 `Quot.sound`), and the build enforces this. `WeaklyModularCurvature/Axioms.lean` checks the
-axiom report of 707 declarations with `#guard_msgs`, so `lake build` fails when any report
+axiom report of 744 declarations with `#guard_msgs`, so `lake build` fails when any report
 changes.
+
+## Value queries and greedy separation
+
+[Oracle.lean](WeaklyModularCurvature/Oracle.lean) proves Proposition D.1 for any one of the four best global parameters.
+For a fixed random tape, the algorithm records a finite set of distinct queries.
+Its answer must be unchanged on any oracle agreeing there. This includes adaptive
+algorithms. Oracle.randomized assumes success probability at least 2/3 on every
+normalized monotone input, with strict absolute error below 1/10. The expectation
+is over the algorithm's randomness on the cardinality function alone. The proof
+assumes integrable success indicators and distinct-query count. Oracle.run_cost
+also bounds the exact deterministic decision tests for three run parameters.
+
+[Blocks.lean](WeaklyModularCurvature/Blocks.lean) models Example 1 by its coverage count. It verifies the first choice,
+the optimum, parameters, values on all final sets containing that choice, both
+limits and the two eight-item budget comparisons.
+
+[Ratio.lean](WeaklyModularCurvature/Ratio.lean) proves the recorded-gain tests, the empty-base reduction and the
+leave-one-out curvature test. With positive singleton weights after discarding
+zero-weight items, Ratio.compute gives an exact sequence of at most n + 1
+minimizations. Ratio.nested proves strict descent of the selected sets while
+the minimum remains negative. Ratio.cut proves the cost identity for feasible
+cuts of the coverage network. [Spectral.lean](WeaklyModularCurvature/Spectral.lean) restricts the normalized matrix
+upper bound to each principal submatrix and proves the inverse-trace inequality.
+The implementation of a submodular minimization oracle, flow solver or eigensolver
+and the application-specific numerical code are outside these proofs.
 
 ## Exact worst case for three run parameters
 
@@ -103,10 +128,10 @@ Lean itself, and checks the export in nanoda. Only `propext`, `Classical.choice`
 with `leanchecker --from-export`. This covers the transitive dependencies of the exported
 declarations. The `--kernel` run above additionally checks the rest of Mathlib.
 
-For source digest `5bb13e033eb4`, both the project and full replays passed.
+For source digest `6e2013826a41`, both the project and full replays passed.
 The [verification report](verification/report.txt) records the complete hash.
-The export contains 1,732
-project declarations and their dependencies. Nanoda checked 22,811 declarations with
+The export contains 1,875
+project declarations and their dependencies. Nanoda checked 59,395 declarations with
 zero type-checking errors. Its pretty printer reported “Unable to print axioms”.
 Lean accepted the export on two machines. The script pins nanoda at `9d6964f` and
 lean4export at `df81913`. It needs Git and Cargo.
@@ -143,6 +168,11 @@ carry no marker. Some older modules retain the numbering of the earlier manuscri
 | Theorem 2 | `Credit` | `theorem2_credit`, `theorem2_credit_Phi`, `theorem2_credit_run`, `theorem2_credit_run_Phi` |
 | Theorem 3 and finite comparisons | `First`, Joint | first_bound, first_bound_run, first_dominates, first_strict, first_example, joint_bound_ge_credit, jointY_ge_max_Phi |
 | Batch ratio floor | `Credit` | `supermod_floor_run`, `theorem1_credit_max` |
+| Example 1 | Blocks | Blocks.sharp, Blocks.limits, Blocks.comparisons |
+| Proposition D.1 | Oracle | Oracle.randomized, Oracle.deterministic, Oracle.hidden_bounds |
+| Appendix D.3 | Oracle | Oracle.same_run, Oracle.run_cost |
+| Appendix D.3 | Ratio | Ratio.recorded, Ratio.common, Ratio.curvature, Ratio.subproblem, Ratio.nested, Ratio.compute, Ratio.cut |
+| Appendix D.3 | Spectral | Spectral.restrict_upper, Spectral.ratio |
 | Proposition 2 | RunExact, Credit | RunExact.attained, RunExact.best_constants, supermod_floor_run, theorem1_credit_run |
 | Proposition 3 and Appendix E.4 | Clipped, JointTight | Clipped.clipped_attained, joint_attained |
 | Lemma 6 and Appendix B | Credit, CreditScalar, Joint, First | `gap_bound_credit_run`, `curvature_step_credit_run`, `superadd_step_credit_run`, `round_ineqs_credit_run`, `one_round_credit`, `suffix_credit`, `joint_step`, `first_bound_run` |

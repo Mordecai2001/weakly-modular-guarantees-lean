@@ -28,6 +28,10 @@ import WeaklyModularCurvature.SeedMiddle1
 import WeaklyModularCurvature.SeedMiddle2
 import WeaklyModularCurvature.SeedMiddle3
 import WeaklyModularCurvature.Separation
+import WeaklyModularCurvature.Blocks
+import WeaklyModularCurvature.Oracle
+import WeaklyModularCurvature.Ratio
+import WeaklyModularCurvature.Spectral
 import WeaklyModularCurvature.Assemble
 import WeaklyModularCurvature.Attainment
 import WeaklyModularCurvature.Bounds
@@ -2922,3 +2926,151 @@ Every result marked in the paper has its axiom report checked here with `#guard_
 /-- info: 'WeaklyModularCurvature.Interaction.witness5_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms WeaklyModularCurvature.Interaction.witness5_run
+
+/-- info: 'WeaklyModularCurvature.Blocks.marginal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Blocks.marginal
+
+/-- info: 'WeaklyModularCurvature.Blocks.dr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Blocks.dr
+
+/-- info: 'WeaklyModularCurvature.Blocks.total' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Blocks.total
+
+/-- info: 'WeaklyModularCurvature.Blocks.normalized' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Blocks.normalized
+
+/-- info: 'WeaklyModularCurvature.Blocks.eta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Blocks.eta
+
+/-- info: 'WeaklyModularCurvature.Blocks.sharp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Blocks.sharp
+
+/-- info: 'WeaklyModularCurvature.Blocks.joint_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Blocks.joint_sandwich
+
+/-- info: 'WeaklyModularCurvature.Blocks.limits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Blocks.limits
+
+/-- info: 'WeaklyModularCurvature.Blocks.comparisons' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Blocks.comparisons
+
+/-- info: 'WeaklyModularCurvature.Oracle.base_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Oracle.base_ok
+
+/-- info: 'WeaklyModularCurvature.Oracle.bump_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Oracle.bump_ok
+
+/-- info: 'WeaklyModularCurvature.Oracle.base_gain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Oracle.base_gain
+
+/-- info: 'WeaklyModularCurvature.Oracle.spike_gain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Oracle.spike_gain
+
+/-- info: 'WeaklyModularCurvature.Oracle.base_score' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Oracle.base_score
+
+/-- info: 'WeaklyModularCurvature.Oracle.hidden_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Oracle.hidden_bounds
+
+/-- info: 'WeaklyModularCurvature.Oracle.separated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Oracle.separated
+
+/-- info: 'WeaklyModularCurvature.Oracle.hit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Oracle.hit
+
+/-- info: 'WeaklyModularCurvature.Oracle.deterministic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Oracle.deterministic
+
+/-- info: 'WeaklyModularCurvature.Oracle.randomized' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Oracle.randomized
+
+/-- info: 'WeaklyModularCurvature.Oracle.passes_base' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Oracle.passes_base
+
+/-- info: 'WeaklyModularCurvature.Oracle.fails_bump' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Oracle.fails_bump
+
+/-- info: 'WeaklyModularCurvature.Oracle.same_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Oracle.same_run
+
+/-- info: 'WeaklyModularCurvature.Oracle.run_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Oracle.run_cost
+
+/-- info: 'WeaklyModularCurvature.Ratio.weight_union' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Ratio.weight_union
+
+/-- info: 'WeaklyModularCurvature.Ratio.subproblem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Ratio.subproblem
+
+/-- info: 'WeaklyModularCurvature.Ratio.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Ratio.weight_pos
+
+/-- info: 'WeaklyModularCurvature.Ratio.nested' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Ratio.nested
+
+/-- info: 'WeaklyModularCurvature.Ratio.solve' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Ratio.solve
+
+/-- info: 'WeaklyModularCurvature.Ratio.compute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Ratio.compute
+
+/-- info: 'WeaklyModularCurvature.Ratio.cut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Ratio.cut
+
+/-- info: 'WeaklyModularCurvature.Ratio.curvature' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Ratio.curvature
+
+/-- info: 'WeaklyModularCurvature.Ratio.recorded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Ratio.recorded
+
+/-- info: 'WeaklyModularCurvature.Ratio.common' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Ratio.common
+
+/-- info: 'WeaklyModularCurvature.Spectral.reverse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Spectral.reverse
+
+/-- info: 'WeaklyModularCurvature.Spectral.trace_positive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Spectral.trace_positive
+
+/-- info: 'WeaklyModularCurvature.Spectral.ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Spectral.ratio
+
+/-- info: 'WeaklyModularCurvature.Spectral.restrict_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Spectral.restrict_upper

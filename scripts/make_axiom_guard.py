@@ -578,6 +578,43 @@ Interaction.prefix_path
 Interaction.realize
 Interaction.witness4_run
 Interaction.witness5_run
+Blocks.marginal
+Blocks.dr
+Blocks.total
+Blocks.normalized
+Blocks.eta
+Blocks.sharp
+Blocks.joint_sandwich
+Blocks.limits
+Blocks.comparisons
+Oracle.base_ok
+Oracle.bump_ok
+Oracle.base_gain
+Oracle.spike_gain
+Oracle.base_score
+Oracle.hidden_bounds
+Oracle.separated
+Oracle.hit
+Oracle.deterministic
+Oracle.randomized
+Oracle.passes_base
+Oracle.fails_bump
+Oracle.same_run
+Oracle.run_cost
+Ratio.weight_union
+Ratio.subproblem
+Ratio.weight_pos
+Ratio.nested
+Ratio.solve
+Ratio.compute
+Ratio.cut
+Ratio.curvature
+Ratio.recorded
+Ratio.common
+Spectral.reverse
+Spectral.trace_positive
+Spectral.ratio
+Spectral.restrict_upper
 """.split()
 
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
@@ -638,6 +675,10 @@ lines = [
     "import WeaklyModularCurvature.SeedMiddle2",
     "import WeaklyModularCurvature.SeedMiddle3",
     "import WeaklyModularCurvature.Separation",
+    "import WeaklyModularCurvature.Blocks",
+    "import WeaklyModularCurvature.Oracle",
+    "import WeaklyModularCurvature.Ratio",
+    "import WeaklyModularCurvature.Spectral",
     "import WeaklyModularCurvature.Assemble",
     "import WeaklyModularCurvature.Attainment",
     "import WeaklyModularCurvature.Bounds",
