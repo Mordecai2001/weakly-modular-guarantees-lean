@@ -9,6 +9,25 @@ import WeaklyModularCurvature.Clipped
 import WeaklyModularCurvature.RunExact
 import WeaklyModularCurvature.Sharp
 import WeaklyModularCurvature.Orbit
+import WeaklyModularCurvature.Prefix
+import WeaklyModularCurvature.Suffix
+import WeaklyModularCurvature.Lottery
+import WeaklyModularCurvature.Lift
+import WeaklyModularCurvature.Local
+import WeaklyModularCurvature.Interaction
+import WeaklyModularCurvature.Order4
+import WeaklyModularCurvature.Order5
+import WeaklyModularCurvature.Seeds
+import WeaklyModularCurvature.SeedBox1
+import WeaklyModularCurvature.SeedBox2
+import WeaklyModularCurvature.SeedBox3
+import WeaklyModularCurvature.SeedLower1
+import WeaklyModularCurvature.SeedLower2
+import WeaklyModularCurvature.SeedLower3
+import WeaklyModularCurvature.SeedMiddle1
+import WeaklyModularCurvature.SeedMiddle2
+import WeaklyModularCurvature.SeedMiddle3
+import WeaklyModularCurvature.Separation
 
 /-!
 # Axiom guard
@@ -718,3 +737,635 @@ Every result marked in the paper has its axiom report checked here with `#guard_
 /-- info: 'WeaklyModularCurvature.Completion.extend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms WeaklyModularCurvature.Completion.extend
+
+/-- info: 'WeaklyModularCurvature.Prefix.excess' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Prefix.excess
+
+/-- info: 'WeaklyModularCurvature.Prefix.mean_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Prefix.mean_le
+
+/-- info: 'WeaklyModularCurvature.Prefix.repair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Prefix.repair
+
+/-- info: 'WeaklyModularCurvature.Prefix.exact_projection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Prefix.exact_projection
+
+/-- info: 'WeaklyModularCurvature.Prefix.add_blocks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Prefix.add_blocks
+
+/-- info: 'WeaklyModularCurvature.Prefix.suffix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Prefix.suffix
+
+/-- info: 'WeaklyModularCurvature.Triples.move' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Triples.move
+
+/-- info: 'WeaklyModularCurvature.Triples.lottery' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Triples.lottery
+
+/-- info: 'WeaklyModularCurvature.Triples.mix_valid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Triples.mix_valid
+
+/-- info: 'WeaklyModularCurvature.Triples.combine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Triples.combine
+
+/-- info: 'WeaklyModularCurvature.Triples.telescope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Triples.telescope
+
+/-- info: 'WeaklyModularCurvature.Triples.attain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Triples.attain
+
+/-- info: 'WeaklyModularCurvature.Triples.mixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Triples.mixed
+
+/-- info: 'WeaklyModularCurvature.Triples.triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Triples.triangle
+
+/-- info: 'WeaklyModularCurvature.Triples.corners' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Triples.corners
+
+/-- info: 'WeaklyModularCurvature.Triples.long_capacity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Triples.long_capacity
+
+/-- info: 'WeaklyModularCurvature.Triples.short_capacity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Triples.short_capacity
+
+/-- info: 'WeaklyModularCurvature.Triples.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Triples.endpoint
+
+/-- info: 'WeaklyModularCurvature.Triples.one_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Triples.one_scale
+
+/-- info: 'WeaklyModularCurvature.Interaction.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Interaction.cancellation
+
+/-- info: 'WeaklyModularCurvature.Interaction.diff_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Interaction.diff_sum
+
+/-- info: 'WeaklyModularCurvature.Interaction.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Interaction.obstruction
+
+/-- info: 'WeaklyModularCurvature.Interaction.sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Interaction.sound
+
+/-- info: 'WeaklyModularCurvature.Interaction.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Interaction.lower
+
+/-- info: 'WeaklyModularCurvature.Interaction.free4_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Interaction.free4_lower
+
+/-- info: 'WeaklyModularCurvature.Interaction.free5_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Interaction.free5_lower
+
+/-- info: 'WeaklyModularCurvature.Interaction.restricted4_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Interaction.restricted4_lower
+
+/-- info: 'WeaklyModularCurvature.Interaction.restricted5_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Interaction.restricted5_lower
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxPaths1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxPaths1
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice1_0' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice1_0
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice1_1' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice1_1
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice1_2' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice1_2
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxPaths2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxPaths2
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice2_0' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice2_0
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice2_1' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice2_1
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice2_2' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice2_2
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice2_3' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice2_3
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice2_4' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice2_4
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice2_5' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice2_5
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice2_6' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice2_6
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice2_7' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice2_7
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice2_8' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice2_8
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxPaths3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxPaths3
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_0' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_0
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_1' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_1
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_2' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_2
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_3' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_3
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_4' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_4
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_5' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_5
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_6' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_6
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_7' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_7
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_8' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_8
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_9' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_9
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_10' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_10
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_11' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_11
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_12' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_12
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_13' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_13
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_14' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_14
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_15' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_15
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_16' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_16
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_17' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_17
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_18' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_18
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_19' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_19
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_20' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_20
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_21' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_21
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_22' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_22
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_23' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_23
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_24' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_24
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_25' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_25
+
+/-- info: 'WeaklyModularCurvature.Seeds.boxSlice3_26' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.boxSlice3_26
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerPaths1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerPaths1
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice1_0' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice1_0
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice1_1' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice1_1
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice1_2' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice1_2
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerPaths2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerPaths2
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice2_0' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice2_0
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice2_1' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice2_1
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice2_2' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice2_2
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice2_3' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice2_3
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice2_4' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice2_4
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice2_5' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice2_5
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice2_6' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice2_6
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice2_7' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice2_7
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice2_8' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice2_8
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerPaths3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerPaths3
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_0' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_0
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_1' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_1
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_2' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_2
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_3' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_3
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_4' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_4
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_5' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_5
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_6' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_6
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_7' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_7
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_8' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_8
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_9' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_9
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_10' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_10
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_11' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_11
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_12' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_12
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_13' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_13
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_14' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_14
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_15' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_15
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_16' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_16
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_17' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_17
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_18' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_18
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_19' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_19
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_20' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_20
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_21' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_21
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_22' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_22
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_23' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_23
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_24' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_24
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_25' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_25
+
+/-- info: 'WeaklyModularCurvature.Seeds.lowerSlice3_26' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.lowerSlice3_26
+
+/-- info: 'WeaklyModularCurvature.Seeds.middlePaths1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middlePaths1
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice1_0' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice1_0
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice1_1' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice1_1
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice1_2' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice1_2
+
+/-- info: 'WeaklyModularCurvature.Seeds.middlePaths2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middlePaths2
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice2_0' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice2_0
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice2_1' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice2_1
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice2_2' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice2_2
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice2_3' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice2_3
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice2_4' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice2_4
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice2_5' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice2_5
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice2_6' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice2_6
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice2_7' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice2_7
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice2_8' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice2_8
+
+/-- info: 'WeaklyModularCurvature.Seeds.middlePaths3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middlePaths3
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_0' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_0
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_1' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_1
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_2' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_2
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_3' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_3
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_4' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_4
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_5' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_5
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_6' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_6
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_7' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_7
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_8' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_8
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_9' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_9
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_10' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_10
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_11' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_11
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_12' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_12
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_13' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_13
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_14' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_14
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_15' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_15
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_16' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_16
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_17' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_17
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_18' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_18
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_19' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_19
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_20' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_20
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_21' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_21
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_22' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_22
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_23' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_23
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_24' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_24
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_25' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_25
+
+/-- info: 'WeaklyModularCurvature.Seeds.middleSlice3_26' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Seeds.middleSlice3_26
+
+/-- info: 'WeaklyModularCurvature.Interaction.free4_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Interaction.free4_ratio
+
+/-- info: 'WeaklyModularCurvature.Interaction.free5_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Interaction.free5_ratio
+
+/-- info: 'WeaklyModularCurvature.Interaction.restricted4_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Interaction.restricted4_ratio
+
+/-- info: 'WeaklyModularCurvature.Interaction.restricted5_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Interaction.restricted5_ratio

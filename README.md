@@ -4,13 +4,13 @@
 ![proofs](https://img.shields.io/badge/proofs-0_sorry-1CAC78)
 ![axioms](https://img.shields.io/badge/axioms-propext_%7C_Classical.choice_%7C_Quot.sound-1CAC78)
 
-This project proves in Lean 4 with Mathlib every statement that the paper marks with
-✓ Lean, together with the other results that Appendix C of the paper lists. The proofs
-start from the definitions of the paper and from no other assumption. No proof uses
+This project formalizes the results marked ✓ Lean in Appendix C and the main text.
+For Propositions 5–7 the marks identify the individual lemmas in the table below.
+Each theorem states its hypotheses explicitly. No proof uses
 `sorry`, `admit` or `native_decide`, and the sources declare no `axiom`. Every result
 depends only on the three standard axioms of Lean (`propext`, `Classical.choice` and
 `Quot.sound`), and the build enforces this. `WeaklyModularCurvature/Axioms.lean` checks the
-axiom report of 175 declarations with `#guard_msgs`, so `lake build` fails when any report
+axiom report of 333 declarations with `#guard_msgs`, so `lake build` fails when any report
 changes.
 
 ## Exact worst case for three run parameters
@@ -81,8 +81,8 @@ Lean itself, and checks the export in nanoda. Only `propext`, `Classical.choice`
 with `leanchecker --from-export`. This covers the transitive dependencies of the exported
 declarations. The optional `--kernel` run above additionally checks the rest of Mathlib.
 
-For source digest `543c1f11b4a7`, the project replay passed. The export contains 577
-project declarations and their dependencies. Nanoda checked 17,767 declarations with
+For source digest `4b77506fc9ec`, the project replay passed. The export contains 914
+project declarations and their dependencies. Nanoda checked 18,610 declarations with
 zero type-checking errors. Its pretty printer reported “Unable to print axioms”.
 Lean accepted the export on two machines. The script pins nanoda at `9d6964f` and
 lean4export at `df81913`. It needs Git and Cargo.
@@ -123,6 +123,9 @@ carry no marker. Some older modules retain the numbering of the earlier manuscri
 | Proposition 3 and Appendix G.4 | Clipped, JointTight | Clipped.clipped_attained, joint_attained |
 | Lemma 6 and Appendix B | Credit, CreditScalar, Joint, First | `gap_bound_credit_run`, `curvature_step_credit_run`, `superadd_step_credit_run`, `round_ineqs_credit_run`, `one_round_credit`, `suffix_credit`, `joint_step`, `first_bound_run` |
 | Appendix G.5 | First, Sharp, Orbit | first_facts, baseline_cut, inverse_floor, pair_backward, sharp_cuts, interior_infeasible, Orbit.counts_iff, Orbit.equal_counts_perm, Completion.extend, completion_optimal |
+| Proposition 5, Appendix G.6 | Prefix, Suffix | Prefix.excess, Prefix.mean_le, Prefix.repair, Prefix.suffix, Prefix.exact_projection |
+| Proposition 6, Appendix G.7 | Local, Lottery, Lift, Seeds, SeedBox1–3, SeedLower1–3, SeedMiddle1–3 | Triples.mixed, Triples.triangle, Triples.corners, Triples.long_capacity, Triples.lottery, Triples.attain |
+| Proposition 7, Appendix G.8 | Interaction, Order4, Order5, Separation | Interaction.obstruction, Interaction.free4_ratio, Interaction.restricted4_ratio, Interaction.free5_ratio, Interaction.restricted5_ratio |
 
 The run versions require the parameter inequalities only at the bases used by the proof.
 For Theorem 1 the batch ratio suffices. Theorems 2 and 3 use a common ratio for the
@@ -149,8 +152,22 @@ equality conditions used in the sharpness test. The orbit theorem assumes
 invariance of the linear system and transitivity on each count class.
 The extension lemma assumes a lifted feasible prefix with unused final labels.
 Lean also checks the equal-count permutation lemma and the arithmetic contradiction
-for the three-round example. The translation of the specific optimization problem
-into matrix rows, the solver and numerical certificates, continuous limit, coverage
-interpretation, switching formulas and Appendix G.6 remain outside Lean.
+for the three-round example. The solver and determinant formula remain outside Lean.
+
+For Appendix G.6, Prefix and Suffix prove the excess estimate, strict suffix
+repair and completion with fresh labels. The projection theorem assumes the
+restriction and completion maps. Appendix G.7 uses exact array tests (Seeds and
+the nine Seed modules), interpolation (Local), a finite distribution (Lottery)
+and an attainment theorem for copies satisfying the stated conditions (Lift).
+Appendix G.8 uses mixed differences (Interaction), four exact weighted row sums
+(Order4 and Order5) and strict comparisons (Separation).
+
+The paper supplies the link from count tables to labeled functions, the case
+split and the sharpness argument. The supplementary programs check the row
+encoding, rational witnesses and overlap enumeration. The Lean results for
+Propositions 5–7 cover these components with their stated hypotheses. The
+continuous limit, coverage interpretation and switching formulas are also
+outside Lean.
+
 CI runs the build, axiom audit and project replay. Run the independent checker
 separately with the command above.

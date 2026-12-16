@@ -46,6 +46,164 @@ first_beta_zero first_example first_cut baseline_cut Clipped.attained_of_steps C
 inverse_floor pair_backward interior_infeasible sharp_cuts completion_optimal
 RunExact.best_constants RunExact.attained
 Orbit.counts_iff Orbit.equal_counts_perm Completion.last_block Completion.extend
+Prefix.excess
+Prefix.mean_le
+Prefix.repair
+Prefix.exact_projection
+Prefix.add_blocks
+Prefix.suffix
+Triples.move
+Triples.lottery
+Triples.mix_valid
+Triples.combine
+Triples.telescope
+Triples.attain
+Triples.mixed
+Triples.triangle
+Triples.corners
+Triples.long_capacity
+Triples.short_capacity
+Triples.endpoint
+Triples.one_scale
+Interaction.cancellation
+Interaction.diff_sum
+Interaction.obstruction
+Interaction.sound
+Interaction.lower
+Interaction.free4_lower
+Interaction.free5_lower
+Interaction.restricted4_lower
+Interaction.restricted5_lower
+Seeds.boxPaths1
+Seeds.boxSlice1_0
+Seeds.boxSlice1_1
+Seeds.boxSlice1_2
+Seeds.boxPaths2
+Seeds.boxSlice2_0
+Seeds.boxSlice2_1
+Seeds.boxSlice2_2
+Seeds.boxSlice2_3
+Seeds.boxSlice2_4
+Seeds.boxSlice2_5
+Seeds.boxSlice2_6
+Seeds.boxSlice2_7
+Seeds.boxSlice2_8
+Seeds.boxPaths3
+Seeds.boxSlice3_0
+Seeds.boxSlice3_1
+Seeds.boxSlice3_2
+Seeds.boxSlice3_3
+Seeds.boxSlice3_4
+Seeds.boxSlice3_5
+Seeds.boxSlice3_6
+Seeds.boxSlice3_7
+Seeds.boxSlice3_8
+Seeds.boxSlice3_9
+Seeds.boxSlice3_10
+Seeds.boxSlice3_11
+Seeds.boxSlice3_12
+Seeds.boxSlice3_13
+Seeds.boxSlice3_14
+Seeds.boxSlice3_15
+Seeds.boxSlice3_16
+Seeds.boxSlice3_17
+Seeds.boxSlice3_18
+Seeds.boxSlice3_19
+Seeds.boxSlice3_20
+Seeds.boxSlice3_21
+Seeds.boxSlice3_22
+Seeds.boxSlice3_23
+Seeds.boxSlice3_24
+Seeds.boxSlice3_25
+Seeds.boxSlice3_26
+Seeds.lowerPaths1
+Seeds.lowerSlice1_0
+Seeds.lowerSlice1_1
+Seeds.lowerSlice1_2
+Seeds.lowerPaths2
+Seeds.lowerSlice2_0
+Seeds.lowerSlice2_1
+Seeds.lowerSlice2_2
+Seeds.lowerSlice2_3
+Seeds.lowerSlice2_4
+Seeds.lowerSlice2_5
+Seeds.lowerSlice2_6
+Seeds.lowerSlice2_7
+Seeds.lowerSlice2_8
+Seeds.lowerPaths3
+Seeds.lowerSlice3_0
+Seeds.lowerSlice3_1
+Seeds.lowerSlice3_2
+Seeds.lowerSlice3_3
+Seeds.lowerSlice3_4
+Seeds.lowerSlice3_5
+Seeds.lowerSlice3_6
+Seeds.lowerSlice3_7
+Seeds.lowerSlice3_8
+Seeds.lowerSlice3_9
+Seeds.lowerSlice3_10
+Seeds.lowerSlice3_11
+Seeds.lowerSlice3_12
+Seeds.lowerSlice3_13
+Seeds.lowerSlice3_14
+Seeds.lowerSlice3_15
+Seeds.lowerSlice3_16
+Seeds.lowerSlice3_17
+Seeds.lowerSlice3_18
+Seeds.lowerSlice3_19
+Seeds.lowerSlice3_20
+Seeds.lowerSlice3_21
+Seeds.lowerSlice3_22
+Seeds.lowerSlice3_23
+Seeds.lowerSlice3_24
+Seeds.lowerSlice3_25
+Seeds.lowerSlice3_26
+Seeds.middlePaths1
+Seeds.middleSlice1_0
+Seeds.middleSlice1_1
+Seeds.middleSlice1_2
+Seeds.middlePaths2
+Seeds.middleSlice2_0
+Seeds.middleSlice2_1
+Seeds.middleSlice2_2
+Seeds.middleSlice2_3
+Seeds.middleSlice2_4
+Seeds.middleSlice2_5
+Seeds.middleSlice2_6
+Seeds.middleSlice2_7
+Seeds.middleSlice2_8
+Seeds.middlePaths3
+Seeds.middleSlice3_0
+Seeds.middleSlice3_1
+Seeds.middleSlice3_2
+Seeds.middleSlice3_3
+Seeds.middleSlice3_4
+Seeds.middleSlice3_5
+Seeds.middleSlice3_6
+Seeds.middleSlice3_7
+Seeds.middleSlice3_8
+Seeds.middleSlice3_9
+Seeds.middleSlice3_10
+Seeds.middleSlice3_11
+Seeds.middleSlice3_12
+Seeds.middleSlice3_13
+Seeds.middleSlice3_14
+Seeds.middleSlice3_15
+Seeds.middleSlice3_16
+Seeds.middleSlice3_17
+Seeds.middleSlice3_18
+Seeds.middleSlice3_19
+Seeds.middleSlice3_20
+Seeds.middleSlice3_21
+Seeds.middleSlice3_22
+Seeds.middleSlice3_23
+Seeds.middleSlice3_24
+Seeds.middleSlice3_25
+Seeds.middleSlice3_26
+Interaction.free4_ratio
+Interaction.free5_ratio
+Interaction.restricted4_ratio
+Interaction.restricted5_ratio
 """.split()
 
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
@@ -87,6 +245,25 @@ lines = [
     "import WeaklyModularCurvature.RunExact",
     "import WeaklyModularCurvature.Sharp",
     "import WeaklyModularCurvature.Orbit",
+    "import WeaklyModularCurvature.Prefix",
+    "import WeaklyModularCurvature.Suffix",
+    "import WeaklyModularCurvature.Lottery",
+    "import WeaklyModularCurvature.Lift",
+    "import WeaklyModularCurvature.Local",
+    "import WeaklyModularCurvature.Interaction",
+    "import WeaklyModularCurvature.Order4",
+    "import WeaklyModularCurvature.Order5",
+    "import WeaklyModularCurvature.Seeds",
+    "import WeaklyModularCurvature.SeedBox1",
+    "import WeaklyModularCurvature.SeedBox2",
+    "import WeaklyModularCurvature.SeedBox3",
+    "import WeaklyModularCurvature.SeedLower1",
+    "import WeaklyModularCurvature.SeedLower2",
+    "import WeaklyModularCurvature.SeedLower3",
+    "import WeaklyModularCurvature.SeedMiddle1",
+    "import WeaklyModularCurvature.SeedMiddle2",
+    "import WeaklyModularCurvature.SeedMiddle3",
+    "import WeaklyModularCurvature.Separation",
     "",
     "/-!",
     "# Axiom guard",

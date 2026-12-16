@@ -1,0 +1,226 @@
+import WeaklyModularCurvature.Seeds
+
+namespace WeaklyModularCurvature.Seeds
+
+set_option maxRecDepth 8000
+
+set_option maxHeartbeats 3000000
+
+set_option linter.style.longLine false
+
+def middle3_0 : Seed :=
+  ⟨2, 3, 4117521796553088000, 34278368956304457600, 840, 420, 651, 560,
+    [0, 3335873276476887300, 5182657279660771680, 2975257244743955820, 6135630802128632420, 7894604210007668780, 5393907039816117900, 8729780316293005200, 10626739707453660540, 4117521796553088000, 7020610607129547120, 8867394610313431500, 7428695574614529600, 10173710105649921600, 12495369302921674620, 10149010607234475900, 13484883883711363200, 16123343995529917740, 6382158784657286400, 9285247595233745520, 11824404389557626570, 10499680581210374400, 13484883883711363200, 15892324785077972220, 12764317569314572800, 16881839365867660800, 19146476353971859200],
+    [0, 1359226870124872980, 1359226870124872980, 1487628622371977910, 2492508408459199460, 2583545178099792170, 1931092662013150680, 3599029300251594330, 3828052053173806020, 2058760898276544000, 2985203302500988800, 2985203302500988800, 3714347787307264800, 4303868547045201750, 4733730127256236920, 4291518797837478900, 5959455436075922550, 6547717473560358480, 2264636988104198400, 3191079392328643200, 3883452183468639870, 4323397886380742400, 5290897536567452040, 5771202328976675085, 4529273976208396800, 6588034874484940800, 6793910964312595200]⟩
+
+def middle3_1 : Seed :=
+  ⟨2, 3, 4117521796553088000, 34587183091045939200, 840, 420, 672, 560,
+    [0, 3094799254044960000, 4951678806471936000, 3304670087850700800, 6049684618886092800, 7696693337507328000, 5775183165782553600, 8866653466512441600, 10721535646950374400, 4117521796553088000, 6862536327588480000, 8509545046209715200, 7547986571984812800, 10482820920962174400, 12352565389659264000, 10018499649916665600, 13587821928625190400, 16058335006557043200, 6588034874484940800, 9470300132072102400, 11940813210003955200, 10705556671038028800, 13587821928625190400, 16058335006557043200, 13176069748969881600, 17293591545522969600, 19764104623454822400],
+    [0, 1044027843724588800, 1253898677530329600, 1652335043925350400, 2247777327855998400, 2346578164640371200, 1855024644589300800, 3399095318296708800, 3705769616897779200, 2058760898276544000, 2753004018991564800, 2753004018991564800, 3773993285992406400, 4464345478894039200, 4674514190716339200, 3905114298877545600, 5689775438231808000, 6374169296701113600, 2470513077931852800, 3302006925198643200, 4125511284509260800, 4529273976208396800, 5352778335519014400, 5764530515174323200, 4941026155863705600, 6999787054140249600, 7411539233795558400]⟩
+
+def middle3_2 : Seed :=
+  ⟨2, 3, 4117521796553088000, 33660740686821494400, 840, 462, 651, 560,
+    [0, 3351205239972374400, 5411369838861379680, 3511331087616105600, 6256345618651497600, 8099508500636303520, 6109372965635644320, 8944172346956985600, 11325758391643837680, 4117521796553088000, 6862536327588480000, 8705699209573285920, 7342913870519673600, 10087928401555065600, 12352565389659264000, 9940955748539212320, 13484883883711363200, 16249628206688572080, 6382158784657286400, 9127173315692678400, 11717312879153175840, 10499680581210374400, 13484883883711363200, 15749520871815561600, 12764317569314572800, 16881839365867660800, 19146476353971859200],
+    [0, 1508042357987568480, 1567777617384531840, 1580098989427247520, 1859175466749179040, 1859175466749179040, 1624133597529273600, 2615770096865808960, 3154193259567855120, 1852884808448889600, 2597469999992239680, 2597469999992239680, 3147044784226617120, 3426121261548548640, 3616256408674796964, 3147044784226617120, 4659090288405278880, 5369934676337985600, 1852884808448889600, 2597469999992239680, 3344446681467931200, 3705769616897779200, 4558439755600647840, 4674030601868466300, 3705769616897779200, 5558654425346668800, 5558654425346668800]⟩
+
+def middle3_3 : Seed :=
+  ⟨2, 3, 4117521796553088000, 33969554821562976000, 840, 462, 672, 560,
+    [0, 3038353822644940800, 4861366116231905280, 3038353822644940800, 5783368353680332800, 7456476972890668800, 5508866900576793600, 8550882571868313600, 10400665668414855680, 4117521796553088000, 6862536327588480000, 8655276474087738880, 7143296150439926400, 9888310681475318400, 12385761588300826880, 10047661252082361600, 13587821928625190400, 16091531205198606080, 6588034874484940800, 9476558501820009600, 12165668721568897920, 10705556671038028800, 13594080298373097600, 16058335006557043200, 13176069748969881600, 17293591545522969600, 19764104623454822400],
+    [0, 773716834540742400, 923620508917370880, 1319324194251127680, 1799701737182321280, 1799701737182321280, 1528022555648783040, 2896121352915584640, 3072795830251790720, 1852884808448889600, 2333262351380083200, 2333262351380083200, 3159629533941914880, 3412284356112176160, 3979682517723897600, 3485450192993630400, 5077064417329618560, 5633685321804478400, 2058760898276544000, 2682647537507414400, 3421028223638625600, 3911645706725433600, 4535532345956304000, 4735150066036051200, 4117521796553088000, 5970406605001977600, 6176282694829632000]⟩
+
+theorem middlePaths3 :
+    (pathTest middle3_0 &&
+     pathTest middle3_1 &&
+     pathTest middle3_2 &&
+     pathTest middle3_3) = true := by decide +kernel
+
+theorem middleSlice3_0 :
+    (row middle3_0 0 &&
+     row middle3_1 0 &&
+     row middle3_2 0 &&
+     row middle3_3 0 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 0) = true := by decide +kernel
+
+theorem middleSlice3_1 :
+    (row middle3_0 1 &&
+     row middle3_1 1 &&
+     row middle3_2 1 &&
+     row middle3_3 1 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 1) = true := by decide +kernel
+
+theorem middleSlice3_2 :
+    (row middle3_0 2 &&
+     row middle3_1 2 &&
+     row middle3_2 2 &&
+     row middle3_3 2 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 2) = true := by decide +kernel
+
+theorem middleSlice3_3 :
+    (row middle3_0 3 &&
+     row middle3_1 3 &&
+     row middle3_2 3 &&
+     row middle3_3 3 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 3) = true := by decide +kernel
+
+theorem middleSlice3_4 :
+    (row middle3_0 4 &&
+     row middle3_1 4 &&
+     row middle3_2 4 &&
+     row middle3_3 4 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 4) = true := by decide +kernel
+
+theorem middleSlice3_5 :
+    (row middle3_0 5 &&
+     row middle3_1 5 &&
+     row middle3_2 5 &&
+     row middle3_3 5 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 5) = true := by decide +kernel
+
+theorem middleSlice3_6 :
+    (row middle3_0 6 &&
+     row middle3_1 6 &&
+     row middle3_2 6 &&
+     row middle3_3 6 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 6) = true := by decide +kernel
+
+theorem middleSlice3_7 :
+    (row middle3_0 7 &&
+     row middle3_1 7 &&
+     row middle3_2 7 &&
+     row middle3_3 7 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 7) = true := by decide +kernel
+
+theorem middleSlice3_8 :
+    (row middle3_0 8 &&
+     row middle3_1 8 &&
+     row middle3_2 8 &&
+     row middle3_3 8 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 8) = true := by decide +kernel
+
+theorem middleSlice3_9 :
+    (row middle3_0 9 &&
+     row middle3_1 9 &&
+     row middle3_2 9 &&
+     row middle3_3 9 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 9) = true := by decide +kernel
+
+theorem middleSlice3_10 :
+    (row middle3_0 10 &&
+     row middle3_1 10 &&
+     row middle3_2 10 &&
+     row middle3_3 10 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 10) = true := by decide +kernel
+
+theorem middleSlice3_11 :
+    (row middle3_0 11 &&
+     row middle3_1 11 &&
+     row middle3_2 11 &&
+     row middle3_3 11 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 11) = true := by decide +kernel
+
+theorem middleSlice3_12 :
+    (row middle3_0 12 &&
+     row middle3_1 12 &&
+     row middle3_2 12 &&
+     row middle3_3 12 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 12) = true := by decide +kernel
+
+theorem middleSlice3_13 :
+    (row middle3_0 13 &&
+     row middle3_1 13 &&
+     row middle3_2 13 &&
+     row middle3_3 13 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 13) = true := by decide +kernel
+
+theorem middleSlice3_14 :
+    (row middle3_0 14 &&
+     row middle3_1 14 &&
+     row middle3_2 14 &&
+     row middle3_3 14 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 14) = true := by decide +kernel
+
+theorem middleSlice3_15 :
+    (row middle3_0 15 &&
+     row middle3_1 15 &&
+     row middle3_2 15 &&
+     row middle3_3 15 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 15) = true := by decide +kernel
+
+theorem middleSlice3_16 :
+    (row middle3_0 16 &&
+     row middle3_1 16 &&
+     row middle3_2 16 &&
+     row middle3_3 16 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 16) = true := by decide +kernel
+
+theorem middleSlice3_17 :
+    (row middle3_0 17 &&
+     row middle3_1 17 &&
+     row middle3_2 17 &&
+     row middle3_3 17 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 17) = true := by decide +kernel
+
+theorem middleSlice3_18 :
+    (row middle3_0 18 &&
+     row middle3_1 18 &&
+     row middle3_2 18 &&
+     row middle3_3 18 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 18) = true := by decide +kernel
+
+theorem middleSlice3_19 :
+    (row middle3_0 19 &&
+     row middle3_1 19 &&
+     row middle3_2 19 &&
+     row middle3_3 19 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 19) = true := by decide +kernel
+
+theorem middleSlice3_20 :
+    (row middle3_0 20 &&
+     row middle3_1 20 &&
+     row middle3_2 20 &&
+     row middle3_3 20 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 20) = true := by decide +kernel
+
+theorem middleSlice3_21 :
+    (row middle3_0 21 &&
+     row middle3_1 21 &&
+     row middle3_2 21 &&
+     row middle3_3 21 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 21) = true := by decide +kernel
+
+theorem middleSlice3_22 :
+    (row middle3_0 22 &&
+     row middle3_1 22 &&
+     row middle3_2 22 &&
+     row middle3_3 22 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 22) = true := by decide +kernel
+
+theorem middleSlice3_23 :
+    (row middle3_0 23 &&
+     row middle3_1 23 &&
+     row middle3_2 23 &&
+     row middle3_3 23 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 23) = true := by decide +kernel
+
+theorem middleSlice3_24 :
+    (row middle3_0 24 &&
+     row middle3_1 24 &&
+     row middle3_2 24 &&
+     row middle3_3 24 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 24) = true := by decide +kernel
+
+theorem middleSlice3_25 :
+    (row middle3_0 25 &&
+     row middle3_1 25 &&
+     row middle3_2 25 &&
+     row middle3_3 25 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 25) = true := by decide +kernel
+
+theorem middleSlice3_26 :
+    (row middle3_0 26 &&
+     row middle3_1 26 &&
+     row middle3_2 26 &&
+     row middle3_3 26 &&
+     edges middle3_0 middle3_1 middle3_2 middle3_3 26) = true := by decide +kernel
+
+end WeaklyModularCurvature.Seeds
