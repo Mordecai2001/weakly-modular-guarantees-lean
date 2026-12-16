@@ -42,3 +42,7 @@ jobs:
       # only once the repository is public.
       - uses: leanprover-community/docgen-action@v1
         if: ${{ !github.event.repository.private }}
+        # Generating Mathlib documentation previously exhausted runner memory.
+        env:
+          LEAN_NUM_THREADS: "1"
+          MALLOC_ARENA_MAX: "2"
