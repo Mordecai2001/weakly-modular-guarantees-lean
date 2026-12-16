@@ -16,4 +16,8 @@ import WeaklyModularCurvature.CreditScalar
 import WeaklyModularCurvature.Credit
 import WeaklyModularCurvature.Joint
 import WeaklyModularCurvature.JointTight
+import WeaklyModularCurvature.First
+import WeaklyModularCurvature.Clipped
+import WeaklyModularCurvature.Sharp
+import WeaklyModularCurvature.Orbit
 import WeaklyModularCurvature.Axioms

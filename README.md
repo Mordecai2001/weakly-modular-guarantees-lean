@@ -10,22 +10,33 @@ start from the definitions of the paper and from no other assumption. No proof u
 `sorry`, `admit` or `native_decide`, and the sources declare no `axiom`. Every result
 depends only on the three standard axioms of Lean (`propext`, `Classical.choice` and
 `Quot.sound`), and the build enforces this. `WeaklyModularCurvature/Axioms.lean` checks the
-axiom report of 151 declarations with `#guard_msgs`, so `lake build` fails when any report
+axiom report of 173 declarations with `#guard_msgs`, so `lake build` fails when any report
 changes.
 
-## New results
+## Finite joint guarantee
 
-[JointTight.lean](WeaklyModularCurvature/JointTight.lean) constructs an instance attaining
-the joint bound for **every number of rounds** and every batch size q ≥ 2, for global
-parameters α = 1, β = 0, γ = 1 and 1/q ≤ η < 1. The theorem `joint_attained` proves
-monotonicity, diminishing returns, the sharp supermodularity ratio and curvature,
-optimality, greedy eligibility, and equality to the recursion at every prefix.
-Together with `joint_bound` this determines the worst case for these parameters.
-For η = 0.8 the exact fractions are 0.72 after two rounds and 0.68 after four.
+[First.lean](WeaklyModularCurvature/First.lean) proves the guarantee for arbitrary
+overlaps. Write x = γη, h = x/l, a = 1 − (1 − α)/η. Start with y₀ = 0 and y₁ = h.
+For 1 ≤ i < l use
 
-The three strengthened lower bounds are in [Credit.lean](WeaklyModularCurvature/Credit.lean)
-and [Joint.lean](WeaklyModularCurvature/Joint.lean). The older bounds are retained for
-comparison. The version used for the earlier manuscript remains at commit `4cecb5a`.
+    yᵢ₊₁ = yᵢ + h max(1 − a yᵢ, x − β l (yᵢ − h)/(l − 1)).
+
+The first batch receives its full singleton credit. The one-round case uses y₁ alone.
+The proof compares this recursion to the baseline in [Joint.lean](WeaklyModularCurvature/Joint.lean).
+At (α, β, γ, η) = (4/5, 1/5, 8/9, 9/10) with four rounds the new value is exactly
+838883/1265625, compared with 10212/15625 before the correction.
+
+[Clipped.lean](WeaklyModularCurvature/Clipped.lean) proves attainment for every
+positive number of rounds and q ≥ 2, with k = ql, η ≥ 1 − α + α/q and
+γ ≥ k(1 − β)/(k − β), if either β = 0 or (1 − ah)^(l−1) ≥ η.
+The existential theorem proves the inequalities for the specified constants,
+optimality, greedy eligibility and every prefix value. The special case
+[JointTight.lean](WeaklyModularCurvature/JointTight.lean) additionally witnesses
+sharp curvature and ratio for α = γ = 1, β = 0, 1/q ≤ η < 1.
+
+The separate finite bounds remain in [Credit.lean](WeaklyModularCurvature/Credit.lean).
+The previous version of the joint result is available at commit 0359948.
+
 
 ## Check it
 
@@ -61,8 +72,8 @@ Lean itself, and checks the export in nanoda. Only `propext`, `Classical.choice`
 with `leanchecker --from-export`. This covers the transitive dependencies of the exported
 declarations. The optional `--kernel` run above additionally checks the rest of Mathlib.
 
-For source digest `c955bf88a962`, the project replay passed. The export contains 422
-project declarations and their dependencies. Nanoda checked 16,324 declarations with
+For source digest `271a1278c915`, the project replay passed. The export contains 562
+project declarations and their dependencies. Nanoda checked 17,655 declarations with
 zero type-checking errors. Its pretty printer reported “Unable to print axioms”.
 Lean accepted the export on two machines. The script pins nanoda at `9d6964f` and
 lean4export at `df81913`. It needs Git and Cargo.
@@ -97,10 +108,11 @@ carry no marker. Some older modules retain the numbering of the earlier manuscri
 | Definition 5 | `Credit`, `SetFunction` | `RunSubmodRatio`, `RunSupermodRatio`, `RunCurvStart`, `RunInvCurvStart`, `RunSuperadd` |
 | Theorem 1 | `Credit` | `theorem1_credit`, `theorem1_credit_Phi`, `theorem1_credit_run`, `theorem1_credit_run_Phi` |
 | Theorem 2 | `Credit` | `theorem2_credit`, `theorem2_credit_Phi`, `theorem2_credit_run`, `theorem2_credit_run_Phi` |
-| Theorem 3 and finite comparisons | `Joint` | `joint_bound`, `joint_bound_run`, `joint_bound_ge_credit`, `jointY_ge_max_Phi` |
+| Theorem 3 and finite comparisons | `First`, Joint | first_bound, first_bound_run, first_dominates, first_strict, first_example, joint_bound_ge_credit, jointY_ge_max_Phi |
 | Batch ratio floor | `Credit` | `supermod_floor_run`, `theorem1_credit_max` |
-| Proposition 3 and Appendix G.4 | `JointTight` | `joint_attained`, `JT.Model.ratio`, `JT.Model.optimal`, `JT.Model.attained` |
-| Lemma 6 and Appendix B | `Credit`, `CreditScalar`, `Joint` | `gap_bound_credit_run`, `curvature_step_credit_run`, `superadd_step_credit_run`, `round_ineqs_credit_run`, `one_round_credit`, `suffix_credit`, `joint_step`, `joint_bound_run` |
+| Proposition 3 and Appendix G.4 | Clipped, JointTight | Clipped.clipped_attained, joint_attained |
+| Lemma 6 and Appendix B | Credit, CreditScalar, Joint, First | `gap_bound_credit_run`, `curvature_step_credit_run`, `superadd_step_credit_run`, `round_ineqs_credit_run`, `one_round_credit`, `suffix_credit`, `joint_step`, `first_bound_run` |
+| Appendix G.5 | First, Sharp, Orbit | first_facts, baseline_cut, inverse_floor, pair_backward, sharp_cuts, interior_infeasible, Orbit.counts_iff, Orbit.equal_counts_perm, Completion.extend, completion_optimal |
 
 The run versions require the parameter inequalities only at the bases used by the proof.
 For Theorem 1 the batch ratio suffices. Theorems 2 and 3 use a common ratio for the
@@ -122,9 +134,13 @@ The attaining example additionally proves that its comparison set is optimal.
 
 ## Scope
 
-The continuous joint comparison, the constructions for the three-parameter bound,
-the geometric interpretation of the new set function as weighted coverage and the
-numerical experiments remain outside Lean. Lean checks the algebraic set function and
-the greedy-choice inequalities, allowing ties. The original six results follow as
-special cases of the earlier inequalities. CI runs the build, axiom audit and project
-replay. Run the independent checker separately with the command above.
+The proofs cover the finite bounds, the construction for Proposition 3 and the
+equality conditions used in the sharpness test. The orbit theorem assumes
+invariance of the linear system and transitivity on each count class.
+The extension lemma assumes a lifted feasible prefix with unused final labels.
+Lean also checks the equal-count permutation lemma and the arithmetic contradiction
+for the three-round example. The translation of the specific optimization problem
+into matrix rows, the solver and numerical certificates, continuous limit, coverage
+interpretation and Proposition 2 attainment argument remain outside Lean.
+CI runs the build, axiom audit and project replay. Run the independent checker
+separately with the command above.

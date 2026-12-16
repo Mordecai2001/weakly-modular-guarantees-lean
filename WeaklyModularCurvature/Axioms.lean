@@ -5,6 +5,9 @@ import WeaklyModularCurvature.Known
 import WeaklyModularCurvature.OneEta
 import WeaklyModularCurvature.Joint
 import WeaklyModularCurvature.JointTight
+import WeaklyModularCurvature.Clipped
+import WeaklyModularCurvature.Sharp
+import WeaklyModularCurvature.Orbit
 
 /-!
 # Axiom guard
@@ -618,3 +621,91 @@ Every result marked in the paper has its axiom report checked here with `#guard_
 /-- info: 'WeaklyModularCurvature.joint_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms WeaklyModularCurvature.joint_attained
+
+/-- info: 'WeaklyModularCurvature.superadd_first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.superadd_first
+
+/-- info: 'WeaklyModularCurvature.first_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.first_rigidity
+
+/-- info: 'WeaklyModularCurvature.first_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.first_facts
+
+/-- info: 'WeaklyModularCurvature.first_bound_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.first_bound_run
+
+/-- info: 'WeaklyModularCurvature.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.first_bound
+
+/-- info: 'WeaklyModularCurvature.first_dominates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.first_dominates
+
+/-- info: 'WeaklyModularCurvature.first_strict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.first_strict
+
+/-- info: 'WeaklyModularCurvature.first_beta_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.first_beta_zero
+
+/-- info: 'WeaklyModularCurvature.first_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.first_example
+
+/-- info: 'WeaklyModularCurvature.first_cut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.first_cut
+
+/-- info: 'WeaklyModularCurvature.baseline_cut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.baseline_cut
+
+/-- info: 'WeaklyModularCurvature.Clipped.attained_of_steps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Clipped.attained_of_steps
+
+/-- info: 'WeaklyModularCurvature.Clipped.clipped_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Clipped.clipped_attained
+
+/-- info: 'WeaklyModularCurvature.inverse_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.inverse_floor
+
+/-- info: 'WeaklyModularCurvature.pair_backward' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.pair_backward
+
+/-- info: 'WeaklyModularCurvature.interior_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.interior_infeasible
+
+/-- info: 'WeaklyModularCurvature.sharp_cuts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.sharp_cuts
+
+/-- info: 'WeaklyModularCurvature.completion_optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.completion_optimal
+
+/-- info: 'WeaklyModularCurvature.Orbit.counts_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Orbit.counts_iff
+
+/-- info: 'WeaklyModularCurvature.Orbit.equal_counts_perm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Orbit.equal_counts_perm
+
+/-- info: 'WeaklyModularCurvature.Completion.last_block' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Completion.last_block
+
+/-- info: 'WeaklyModularCurvature.Completion.extend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Completion.extend

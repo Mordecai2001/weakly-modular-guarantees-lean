@@ -41,6 +41,10 @@ theorem2_credit_Phi credit_a_le_alpha theorem1_credit_ge_old theorem1_credit_Phi
 beta_le_old_c theorem2_credit_ge_old theorem2_credit_Phi_ge_old theorem1_credit_max_ge_old
 jointY_ge_max jointY_ge_max_Phi joint_step joint_scalar joint_bound_run joint_bound
 joint_bound_ge_credit joint_attained
+superadd_first first_rigidity first_facts first_bound_run first_bound first_dominates first_strict
+first_beta_zero first_example first_cut baseline_cut Clipped.attained_of_steps Clipped.clipped_attained
+inverse_floor pair_backward interior_infeasible sharp_cuts completion_optimal
+Orbit.counts_iff Orbit.equal_counts_perm Completion.last_block Completion.extend
 """.split()
 
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
@@ -78,6 +82,9 @@ lines = [
     "import WeaklyModularCurvature.OneEta",
     "import WeaklyModularCurvature.Joint",
     "import WeaklyModularCurvature.JointTight",
+    "import WeaklyModularCurvature.Clipped",
+    "import WeaklyModularCurvature.Sharp",
+    "import WeaklyModularCurvature.Orbit",
     "",
     "/-!",
     "# Axiom guard",

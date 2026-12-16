@@ -1,8 +1,8 @@
 date: 2026-12-15
 lean: v4.35.0-rc4
 mathlib: 1f414401f69059aa7eead47b53ee40bd38455eeb
-source sha256: c955bf88a962593fc14e3f45c5a2ea652c085efffc9c13a3e50ec328a148f748
-results with guarded axiom reports: 151
-lines (without the guard file): 5853
+source sha256: 271a1278c91531d38ed93b6d728ae7c4e26d09d40eb95ce535f2be6f15470f5a
+results with guarded axiom reports: 173
+lines (without the guard file): 7626
 project kernel replay (leanchecker): passed
 kernel replay (leanchecker --fresh): not run
