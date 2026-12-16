@@ -10,8 +10,17 @@ start from the definitions of the paper and from no other assumption. No proof u
 `sorry`, `admit` or `native_decide`, and the sources declare no `axiom`. Every result
 depends only on the three standard axioms of Lean (`propext`, `Classical.choice` and
 `Quot.sound`), and the build enforces this. `WeaklyModularCurvature/Axioms.lean` checks the
-axiom report of 173 declarations with `#guard_msgs`, so `lake build` fails when any report
+axiom report of 175 declarations with `#guard_msgs`, so `lake build` fails when any report
 changes.
+
+## Exact worst case for three run parameters
+
+[RunExact.lean](WeaklyModularCurvature/RunExact.lean) constructs an instance on exactly
+2k items for every feasible triple, with q ≥ 2, k = ql, 0 < γ ≤ 1, and
+1 − α + α/q ≤ η ≤ 1 for 0 ≤ α ≤ 1. The theorem uses c = 1 − α. It proves
+optimality, the greedy comparisons, every prefix value and that the three run
+constants are best possible. The batch ratio is required on the selected batches.
+The construction allows a lower global supermodularity ratio.
 
 ## Finite joint guarantee
 
@@ -72,8 +81,8 @@ Lean itself, and checks the export in nanoda. Only `propext`, `Classical.choice`
 with `leanchecker --from-export`. This covers the transitive dependencies of the exported
 declarations. The optional `--kernel` run above additionally checks the rest of Mathlib.
 
-For source digest `271a1278c915`, the project replay passed. The export contains 562
-project declarations and their dependencies. Nanoda checked 17,655 declarations with
+For source digest `543c1f11b4a7`, the project replay passed. The export contains 577
+project declarations and their dependencies. Nanoda checked 17,767 declarations with
 zero type-checking errors. Its pretty printer reported “Unable to print axioms”.
 Lean accepted the export on two machines. The script pins nanoda at `9d6964f` and
 lean4export at `df81913`. It needs Git and Cargo.
@@ -110,6 +119,7 @@ carry no marker. Some older modules retain the numbering of the earlier manuscri
 | Theorem 2 | `Credit` | `theorem2_credit`, `theorem2_credit_Phi`, `theorem2_credit_run`, `theorem2_credit_run_Phi` |
 | Theorem 3 and finite comparisons | `First`, Joint | first_bound, first_bound_run, first_dominates, first_strict, first_example, joint_bound_ge_credit, jointY_ge_max_Phi |
 | Batch ratio floor | `Credit` | `supermod_floor_run`, `theorem1_credit_max` |
+| Proposition 2 | RunExact, Credit | RunExact.attained, RunExact.best_constants, supermod_floor_run, theorem1_credit_run |
 | Proposition 3 and Appendix G.4 | Clipped, JointTight | Clipped.clipped_attained, joint_attained |
 | Lemma 6 and Appendix B | Credit, CreditScalar, Joint, First | `gap_bound_credit_run`, `curvature_step_credit_run`, `superadd_step_credit_run`, `round_ineqs_credit_run`, `one_round_credit`, `suffix_credit`, `joint_step`, `first_bound_run` |
 | Appendix G.5 | First, Sharp, Orbit | first_facts, baseline_cut, inverse_floor, pair_backward, sharp_cuts, interior_infeasible, Orbit.counts_iff, Orbit.equal_counts_perm, Completion.extend, completion_optimal |
@@ -134,13 +144,13 @@ The attaining example additionally proves that its comparison set is optimal.
 
 ## Scope
 
-The proofs cover the finite bounds, the construction for Proposition 3 and the
+The proofs cover the finite bounds, the constructions for Propositions 2 and 3 and the
 equality conditions used in the sharpness test. The orbit theorem assumes
 invariance of the linear system and transitivity on each count class.
 The extension lemma assumes a lifted feasible prefix with unused final labels.
 Lean also checks the equal-count permutation lemma and the arithmetic contradiction
 for the three-round example. The translation of the specific optimization problem
 into matrix rows, the solver and numerical certificates, continuous limit, coverage
-interpretation and Proposition 2 attainment argument remain outside Lean.
+interpretation, switching formulas and Appendix G.6 remain outside Lean.
 CI runs the build, axiom audit and project replay. Run the independent checker
 separately with the command above.

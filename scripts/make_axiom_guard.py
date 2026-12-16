@@ -44,6 +44,7 @@ joint_bound_ge_credit joint_attained
 superadd_first first_rigidity first_facts first_bound_run first_bound first_dominates first_strict
 first_beta_zero first_example first_cut baseline_cut Clipped.attained_of_steps Clipped.clipped_attained
 inverse_floor pair_backward interior_infeasible sharp_cuts completion_optimal
+RunExact.best_constants RunExact.attained
 Orbit.counts_iff Orbit.equal_counts_perm Completion.last_block Completion.extend
 """.split()
 
@@ -83,6 +84,7 @@ lines = [
     "import WeaklyModularCurvature.Joint",
     "import WeaklyModularCurvature.JointTight",
     "import WeaklyModularCurvature.Clipped",
+    "import WeaklyModularCurvature.RunExact",
     "import WeaklyModularCurvature.Sharp",
     "import WeaklyModularCurvature.Orbit",
     "",

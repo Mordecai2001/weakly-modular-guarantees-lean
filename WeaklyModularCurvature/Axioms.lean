@@ -6,6 +6,7 @@ import WeaklyModularCurvature.OneEta
 import WeaklyModularCurvature.Joint
 import WeaklyModularCurvature.JointTight
 import WeaklyModularCurvature.Clipped
+import WeaklyModularCurvature.RunExact
 import WeaklyModularCurvature.Sharp
 import WeaklyModularCurvature.Orbit
 
@@ -693,6 +694,14 @@ Every result marked in the paper has its axiom report checked here with `#guard_
 /-- info: 'WeaklyModularCurvature.completion_optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms WeaklyModularCurvature.completion_optimal
+
+/-- info: 'WeaklyModularCurvature.RunExact.best_constants' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.RunExact.best_constants
+
+/-- info: 'WeaklyModularCurvature.RunExact.attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.RunExact.attained
 
 /-- info: 'WeaklyModularCurvature.Orbit.counts_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

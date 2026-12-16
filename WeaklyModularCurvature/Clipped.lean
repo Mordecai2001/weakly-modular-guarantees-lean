@@ -39,7 +39,7 @@ structure Data (V : Type) [DecidableEq V] (q l : ℕ) (g r c β : ℝ) where
   sep : ∀ i < l, ∀ j < l, i ≠ j → Disjoint (Q i) (Q j)
   uw : ∀ i < l, 0 ≤ u i ∧ u i ≤ p * w i
   w0 : w 0 = 1
-  wl : r ≤ w l
+  wl : c ≤ w l
   diff : ∀ i < l, w i - w (i+1) = u i * (r*q-c*q)
 
 namespace Data
@@ -186,7 +186,7 @@ lemma Crun (i : ℕ) (hi : i ≤ l) : D.C (runA D.Q i) = 1-D.w i := by
     have h := D.future (le_of_not_gt (mt mem_range.mpr hn)) (mem_range.mp hj)
     simp [block,cnt_empty _ _ h,shape]
 
-lemma Cb (S : Finset V) : 0 ≤ D.C S ∧ D.C S ≤ 1-r := by
+lemma Cb (S : Finset V) : 0 ≤ D.C S ∧ D.C S ≤ 1-D.w l := by
   constructor
   · have h := D.Cmono (empty_subset S)
     simpa [C,cnt,block,shape] using h
@@ -276,13 +276,13 @@ lemma fixed_ratio {t : ℝ} (ht : 0 ≤ t) (ht1 : t ≤ 1) (S T : Finset V) (h :
 lemma ratios (S T : Finset V) (h : Disjoint S T) :
     0 ≤ D.f (S∪T)-D.f S ∧
     g*(D.f (S∪T)-D.f S) ≤ ∑ a ∈ T, gain D.f S a ∧
-    r*(∑ a ∈ T, gain D.f S a) ≤ D.f (S∪T)-D.f S := by
+    (r ≤ D.w l → r*(∑ a ∈ T, gain D.f S a) ≤ D.f (S∪T)-D.f S) := by
   obtain ⟨hm,hu,hv⟩ := D.row_ratio S T h
   obtain ⟨hm',hu',hv'⟩ := D.fixed_ratio (D.Hb S).1 (D.Hb S).2 S T h
   have h1 := D.Cmono (subset_union_left (s₁ := S) (s₂ := T))
   have h2 := (D.Cb (S∪T)).2
   have h3 := (D.Cb S).1
-  have hs : 0 ≤ 1-D.C (S∪T) := by linarith [D.hr]
+  have hs : 0 ≤ 1-D.C (S∪T) := by linarith [D.hc,D.wl]
   have er : D.f (S∪T)-D.f S = (1-D.C (S∪T))*(D.H (S∪T)-D.H S) +
       (D.fixed (D.H S) (S∪T)-D.fixed (D.H S) S) := by unfold f fixed; ring
   rw [er,sum_congr rfl (fun a ha => D.fg S (disjoint_right.mp h ha)),sum_add_distrib,← mul_sum]
@@ -291,7 +291,8 @@ lemma ratios (S T : Finset V) (h : Disjoint S T) :
   · linarith only [mul_le_mul_of_nonneg_left hu hs,
       mul_le_mul_of_nonneg_right (sub_le_sub_left h1 1) hm,
       mul_le_of_le_one_left hpos D.hg1,hv']
-  · have hw : r*(1-D.C S) ≤ 1-D.C (S∪T) := by nlinarith [D.hr]
+  · intro hlower
+    have hw : r*(1-D.C S) ≤ 1-D.C (S∪T) := by nlinarith [D.hr]
     linarith only [mul_le_mul_of_nonneg_right hw hm,mul_le_mul_of_nonneg_left hv hs,hu']
 
 lemma mono (S T : Finset V) (h : S ⊆ T) : D.f S ≤ D.f T := by
@@ -344,8 +345,8 @@ lemma curvs (S T : Finset V) (a : V) (h : S ⊆ T) (ha : a ∉ T) :
   have hs := D.Cmono h
   have h1 := (D.Cb S).1
   have h2 := (D.Cb T).2
-  have hp : 0 ≤ 1-D.C T := by linarith [D.hr]
-  have h3 : c * (1-D.C S) ≤ 1-D.C T := by nlinarith [D.hcb,D.hbr,D.hc]
+  have hp : 0 ≤ 1-D.C T := by linarith [D.hc,D.wl]
+  have h3 : c * (1-D.C S) ≤ 1-D.C T := by nlinarith [D.wl,D.hc]
   have h4 : (if cnt D.O S = 0 then D.p else D.d) ≤ (if cnt D.O T = 0 then D.p else D.d) := by
     have ht := cnt_mono D.O h
     have hh := cnt_nonneg D.O S
@@ -523,7 +524,7 @@ def make (hq : 2 ≤ q) (hl : 0 < l) (hg : 0 < g) (hg1 : g ≤ 1) (hr : 0 < r)
     sep := ?_
     uw := ?_
     w0 := by simp [w, rate,h0,max_eq_left hr1]
-    wl := le_max_right _ _
+    wl := hcr.trans (le_max_right _ _)
     diff := ?_ }
   · rw [← mul_div_assoc,div_le_iff₀ hk1]
     apply le_of_mul_le_mul_right _ hk0
@@ -582,7 +583,7 @@ theorem attained_of_steps (hq : 2 ≤ q) (hl : 0 < l) (hg : 0 < g) (hg1 : g ≤ 
   let D := make hq hl hg hg1 hr hr1 hc hf hb hb1 hfloor y h0 hy
   refine ⟨D.f,D.Q,D.O,⟨D.f_zero,D.mono⟩,fun S T a h ha => (D.curvs S T a h ha).2,
     fun S T a h ha => (D.curvs S T a h ha).1,fun S T h => (D.ratios S T h).2.1,
-    fun S T h => (D.ratios S T h).2.2,D.co,D.goal_value,D.optimal,D.cq,
+    fun S T h => (D.ratios S T h).2.2 (le_max_right _ _),D.co,D.goal_value,D.optimal,D.cq,
     fun i hi => (D.future le_rfl hi).symm,?_,D.attained y h0 hy⟩
   intro i hi a ha b hb _
   rw [D.hit_gain (le_refl i) hi ha]
