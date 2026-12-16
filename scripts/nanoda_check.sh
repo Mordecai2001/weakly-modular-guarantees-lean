@@ -46,3 +46,5 @@ cat > "$OUT/config.json" <<EOF
 }
 EOF
 "$OUT/nanoda_lib/target/release/nanoda_bin" "$OUT/config.json"
+# Replay the same dependency closure in Lean's kernel, starting from an empty environment.
+lake env leanchecker --from-export "$OUT/export.ndjson"

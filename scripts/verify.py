@@ -3,6 +3,7 @@
 Run from the lean/ folder:
 
     python scripts/verify.py            # build (includes the axiom guard), digest, report
+    python scripts/verify.py --project-kernel   # replay each project module from its imports
     python scripts/verify.py --kernel   # also replay everything in leanchecker (slow:
                                         # it rechecks all of Mathlib, 30 min or more)
 
@@ -48,6 +49,7 @@ def digest(files):
 
 def main():
     kernel = "--kernel" in sys.argv
+    project = "--project-kernel" in sys.argv
     text = "".join(f.read_text(encoding="utf-8") for f in source_files())
     for bad in ("sorry", "admit", "native_decide"):
         if re.search(rf"\b{bad}\b", text):
@@ -56,6 +58,8 @@ def main():
         sys.exit("source declares an axiom")
 
     run(["lake", "build"])  # WeaklyModularCurvature/Axioms.lean guards every axiom report
+    if project:
+        run(["lake", "env", "leanchecker", "WeaklyModularCurvature"])
     if kernel:
         run(["lake", "env", "leanchecker", "--fresh", "WeaklyModularCurvature"])
 
@@ -75,6 +79,7 @@ def main():
         f"date: {today}\nlean: {toolchain}\nmathlib: {mathlib['rev']}\n"
         f"source sha256: {sha}\nresults with guarded axiom reports: {n_guards}\n"
         f"lines (without the guard file): {n_lines}\n"
+        f"project kernel replay (leanchecker): {'passed' if project else 'not run'}\n"
         f"kernel replay (leanchecker --fresh): {'passed' if kernel else 'not run'}\n",
         encoding="utf-8")
     tex = [

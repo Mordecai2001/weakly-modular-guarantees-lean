@@ -40,7 +40,7 @@ theorem1_credit_floor_run theorem2_credit_run theorem2_credit_run_Phi theorem2_c
 theorem2_credit_Phi credit_a_le_alpha theorem1_credit_ge_old theorem1_credit_Phi_ge_old
 beta_le_old_c theorem2_credit_ge_old theorem2_credit_Phi_ge_old theorem1_credit_max_ge_old
 jointY_ge_max jointY_ge_max_Phi joint_step joint_scalar joint_bound_run joint_bound
-joint_bound_ge_credit
+joint_bound_ge_credit joint_attained
 """.split()
 
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
@@ -77,6 +77,7 @@ lines = [
     "import WeaklyModularCurvature.Known",
     "import WeaklyModularCurvature.OneEta",
     "import WeaklyModularCurvature.Joint",
+    "import WeaklyModularCurvature.JointTight",
     "",
     "/-!",
     "# Axiom guard",

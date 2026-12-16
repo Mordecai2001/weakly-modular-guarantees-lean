@@ -10,8 +10,22 @@ start from the definitions of the paper and from no other assumption. No proof u
 `sorry`, `admit` or `native_decide`, and the sources declare no `axiom`. Every result
 depends only on the three standard axioms of Lean (`propext`, `Classical.choice` and
 `Quot.sound`), and the build enforces this. `WeaklyModularCurvature/Axioms.lean` checks the
-axiom report of 107 declarations with `#guard_msgs`, so `lake build` fails when any report
+axiom report of 151 declarations with `#guard_msgs`, so `lake build` fails when any report
 changes.
+
+## New results
+
+[JointTight.lean](WeaklyModularCurvature/JointTight.lean) constructs an instance attaining
+the joint bound for **every number of rounds** and every batch size q ≥ 2, for global
+parameters α = 1, β = 0, γ = 1 and 1/q ≤ η < 1. The theorem `joint_attained` proves
+monotonicity, diminishing returns, the sharp supermodularity ratio and curvature,
+optimality, greedy eligibility, and equality to the recursion at every prefix.
+Together with `joint_bound` this determines the worst case for these parameters.
+For η = 0.8 the exact fractions are 0.72 after two rounds and 0.68 after four.
+
+The three strengthened lower bounds are in [Credit.lean](WeaklyModularCurvature/Credit.lean)
+and [Joint.lean](WeaklyModularCurvature/Joint.lean). The older bounds are retained for
+comparison. The version used for the earlier manuscript remains at commit `4cecb5a`.
 
 ## Check it
 
@@ -22,7 +36,7 @@ pinned in `lean-toolchain` (v4.35.0-rc4). Mathlib is pinned to a commit in
 ```bash
 lake exe cache get          # download the compiled Mathlib
 lake build                  # every proof and every axiom report
-python scripts/verify.py    # the same build, then the digest of the sources
+python scripts/verify.py --project-kernel  # replay project modules, print digest and report
 ```
 
 `python scripts/verify.py --kernel` also replays the whole environment in `leanchecker`.
@@ -39,23 +53,29 @@ The CI workflow (`.github/workflows/lean_action_ci.yml`) does more than the loca
 audits the axioms of every declaration in the namespace and replays the environment in the
 kernel of Lean with `leanchecker`.
 
-The proofs also pass [nanoda](https://github.com/ammkrn/nanoda_lib), a type checker for Lean
+The project also passes [nanoda](https://github.com/ammkrn/nanoda_lib), a type checker for Lean
 written independently of the Lean kernel. `scripts/nanoda_check.sh` exports every declaration
 of the namespace together with every declaration it depends on, down to the definitions of
 Lean itself, and checks the export in nanoda. Only `propext`, `Classical.choice` and
-`Quot.sound` are permitted, and any other axiom in the export is an error. On the sources with
-digest `785095b6a033` it checked 15,465 declarations with no error (2026-10-20, nanoda
-`9d6964f`, lean4export `df81913`, pinned in the script). It needs `git` and `cargo`:
+`Quot.sound` are permitted, and any other axiom in the export is an error. The same export is then replayed from an empty environment
+with `leanchecker --from-export`. This covers the transitive dependencies of the exported
+declarations. The optional `--kernel` run above additionally checks the rest of Mathlib.
+
+For source digest `c955bf88a962`, the project replay passed. The export contains 422
+project declarations and their dependencies. Nanoda checked 16,324 declarations with
+zero type-checking errors. Its pretty printer reported “Unable to print axioms”.
+Lean accepted the export on two machines. The script pins nanoda at `9d6964f` and
+lean4export at `df81913`. It needs Git and Cargo.
 
 ```bash
-bash scripts/nanoda_check.sh    # after lake build, about a minute
+bash scripts/nanoda_check.sh
 ```
 
 ## Paper statements and Lean declarations
 
 All names are in the namespace `WeaklyModularCurvature`. Table 2 of the paper lists the
 declarations behind each marked statement. The table below also covers the statements that
-carry no marker. The comments in the sources cite the statements by these same numbers.
+carry no marker. Some older modules retain the numbering of the earlier manuscript.
 
 | Paper | Lean file | Declarations |
 |---|---|---|
@@ -68,29 +88,24 @@ carry no marker. The comments in the sources cite the statements by these same n
 | `γ ≥ 1 - β` (Section 2.2) | `Corollaries`, `Theorem2` | `gamma_of_beta`, `set_inv_curv_gen` |
 | The two-item functions `F_1` and `F_2` of Section 2 | `Examples` | `Examples.complementary_pair`, `Examples.redundant_pair`, `Examples.redundant_superadd`, `Examples.redundant_total_curvature` |
 | The three-item function of Section 2 (`η = 1` and `α = 0` give no guarantee) | `Known` | `trapF`, `trap_greedy`, `trap_batch`, `trap_parameters` |
-| Lemma 1 (gap recursion) | `Steps` | `gap_recursion_gap` |
+| Lemma 1 (gap recursion) | `CreditScalar` | `gap_recursion_credit` |
 | Lemma 2 (averaging step) | `Steps` | `averaging_step` |
 | Lemma 3 (batch step) | `TwoBounds` | `batch_step_run`, `batch_step` |
-| Lemma 4 (curvature step) | `Steps` | `curvature_step` |
-| Lemma 5 (superadditivity step) | `Steps` | `superadd_step` |
+| Lemma 4 (curvature step) | `Credit` | `curvature_step_credit_disjoint_run` |
+| Lemma 5 (superadditivity step) | `Credit` | `superadd_step_credit_run` |
 | [K1] to [K6] | `Known`, `Steps`, `Corollaries` | `known_nwf`, `known_cc` with `total_curvature_dr`, `known_dk`, `known_bian` with `recover_bian`, `known_bogunovic`, `known_sakaue` with `known_sakaue_submodular` and `recover_jmm` |
-| Definition 5 (run inequalities (a) to (e)) | `SetFunction` | `RunSubmodRatio`, `RunSupermodRatio`, `RunCurvature`, `RunInvCurvature`, `RunSuperadd`, and the step from the whole function `runSubmodRatio_of`, `runSupermodRatio_of`, `runCurvature_of`, `runInvCurvature_of`, `runSuperadd_of` |
-| Theorem 1, finite and exponential forms | `OneEta`, `SetFunction`, `TwoBounds` | `theorem1_one_eta`, `theorem1_one_eta_exp`, `theorem1_run`, `theorem1_run_Phi`, and for the whole function `theorem1`, `theorem1_exp`, `theorem1_Phi` |
-| Theorem 2, finite and exponential forms | `OneEta`, `Corollaries`, `TwoBounds` | `theorem2_one_eta`, `theorem2_one_eta_Phi`, `theorem2_one_eta_run`, `theorem2_one_eta_run_Phi`, and with two ratios `theorem2_run`, `theorem2_run_Phi`, `theorem2`, `theorem2_Phi` |
-| Corollary 3 | `OneEta`, `TwoBounds` | `four_parameter_one_eta`, `four_parameter_one_eta_exp`, `four_parameter_one_eta_run`, `four_parameter_one_eta_run_exp`, and with two ratios `four_parameter`, `four_parameter_exp`, `four_parameter_run`, `four_parameter_run_exp` |
-| Theorems 1 and 2 for runs that choose no item of `O` (Section 4.4) | `TwoBounds` | `theorem1_no_overlap_run`, `theorem1_no_overlap`, `theorem2_no_overlap_run`, `theorem2_no_overlap` |
-| Lemma 6 and Lemma B.1 (every run) | `SetFunction`, `OneEta`, `Corollaries` | `theorem1_run`, `theorem2_one_eta_run`, `theorem2_run` |
-| Notation of Appendix B (credited gains, `Out` and `In`) | `SetFunction`, `TwoBounds` | `F_runA`, `Out_eq_of_disjoint`, `Kn_ge` |
-| Lemma B.2 | `SetFunction`, `Theorem2` | `curv_accum_run`, `superadd_bound_run` |
-| Lemma B.3 | `SetFunction`, `Theorem2` | `round_ineqs_run`, `round_ineq_aprime_run` |
-| Lemma B.4 | `Cardinality`, `Glue` | `one_round`, `one_round_g` |
-| Lemma B.5 | `Cardinality` | `phi_succ`, `phi_bounds`, `phi_key` |
-| Lemma B.6 | `Cardinality`, `Glue` | `step_abstract`, `suffix_step`, `theorem1_scalar` |
+| Definition 5 | `Credit`, `SetFunction` | `RunSubmodRatio`, `RunSupermodRatio`, `RunCurvStart`, `RunInvCurvStart`, `RunSuperadd` |
+| Theorem 1 | `Credit` | `theorem1_credit`, `theorem1_credit_Phi`, `theorem1_credit_run`, `theorem1_credit_run_Phi` |
+| Theorem 2 | `Credit` | `theorem2_credit`, `theorem2_credit_Phi`, `theorem2_credit_run`, `theorem2_credit_run_Phi` |
+| Theorem 3 and finite comparisons | `Joint` | `joint_bound`, `joint_bound_run`, `joint_bound_ge_credit`, `jointY_ge_max_Phi` |
+| Batch ratio floor | `Credit` | `supermod_floor_run`, `theorem1_credit_max` |
+| Proposition 3 and Appendix G.4 | `JointTight` | `joint_attained`, `JT.Model.ratio`, `JT.Model.optimal`, `JT.Model.attained` |
+| Lemma 6 and Appendix B | `Credit`, `CreditScalar`, `Joint` | `gap_bound_credit_run`, `curvature_step_credit_run`, `superadd_step_credit_run`, `round_ineqs_credit_run`, `one_round_credit`, `suffix_credit`, `joint_step`, `joint_bound_run` |
 
-The theorems whose names end in `_run` assume only the run inequalities of Definition 5. The
-versions with the parameters of the whole function follow from them in one step each. The
-declarations named `one_eta` state the results with the single ratio `η` of Definition 2,
-and the two-ratio theorems underneath take its two restrictions as separate hypotheses.
+The run versions require the parameter inequalities only at the bases used by the proof.
+For Theorem 1 the batch ratio suffices. Theorems 2 and 3 use a common ratio for the
+batch and empty-base inequalities. Theorem 3 dominates both separate bounds when the
+parameters match. Some runs admit a stronger batch ratio for Theorem 1.
 
 ## How the paper is modeled
 
@@ -102,23 +117,14 @@ paper, and `D 0` is the gap `D_1`. The ratio `η` of Definition 2 is the hypothe
 `hηall : SupermodRatioAll F η` in the `one_eta` theorems. The two-ratio theorems take its
 restrictions as `hηrat` (sets of at most `q` items, `η_{V,q}`) and `hηempty` (at `S = ∅`,
 `η_{∅,|V|}`). The total curvature of [K2] is the hypothesis `(1-α) ρ_j(∅) ≤ ρ_j(V \ {j})`
-for every `j`. The credited gains of Appendix B list the items of `O` in each batch first.
-In the formal statements `O` may be any set of `k` items, since the proofs never use its
-optimality.
+for every `j`. The lower bounds compare the run to any set of k items.
+The attaining example additionally proves that its comparison set is optimal.
 
-`Sanity.lean` applies every theorem, lemma and known result to concrete instances and
-discharges all hypotheses, so no statement holds only because its hypotheses contradict each
-other. The function there is `F(S) = |S|`. The runs are greedy with one item per round on
-`ℕ` (it never picks an item of its comparison set, so the no-overlap theorems apply), a
-single round of three items, and greedy on the ground set `Bool` for [K2]. The `_run`
-theorems are applied there too, with the run inequalities derived from those of the whole
-function.
+## Scope
 
-## What is not checked
-
-- The known results [K1] to [K6] are proved as special cases of Theorem 1 and its
-  exponential form, not by repeating the original proofs.
-- Algorithm 1 itself is not executed. Lean takes a run as given by its batches, with the
-  property that defines the greedy choice.
-- CI does not run nanoda. The `nanoda` option of lean-action builds an older branch of nanoda
-  that cannot read the current export format, so the check above is run by hand.
+The continuous joint comparison, the constructions for the three-parameter bound,
+the geometric interpretation of the new set function as weighted coverage and the
+numerical experiments remain outside Lean. Lean checks the algebraic set function and
+the greedy-choice inequalities, allowing ties. The original six results follow as
+special cases of the earlier inequalities. CI runs the build, axiom audit and project
+replay. Run the independent checker separately with the command above.

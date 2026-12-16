@@ -15,4 +15,5 @@ import WeaklyModularCurvature.Sanity
 import WeaklyModularCurvature.CreditScalar
 import WeaklyModularCurvature.Credit
 import WeaklyModularCurvature.Joint
+import WeaklyModularCurvature.JointTight
 import WeaklyModularCurvature.Axioms

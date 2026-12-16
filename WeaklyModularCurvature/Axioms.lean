@@ -4,6 +4,7 @@ import WeaklyModularCurvature.Examples
 import WeaklyModularCurvature.Known
 import WeaklyModularCurvature.OneEta
 import WeaklyModularCurvature.Joint
+import WeaklyModularCurvature.JointTight
 
 /-!
 # Axiom guard
@@ -613,3 +614,7 @@ Every result marked in the paper has its axiom report checked here with `#guard_
 /-- info: 'WeaklyModularCurvature.joint_bound_ge_credit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms WeaklyModularCurvature.joint_bound_ge_credit
+
+/-- info: 'WeaklyModularCurvature.joint_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.joint_attained
