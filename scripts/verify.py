@@ -10,6 +10,7 @@ Run from the lean/ folder:
 It writes verification/report.txt and verification/lean_verification.tex. The paper
 inputs the .tex file, so the PDF always shows the digest of the sources it describes.
 """
+from concurrent.futures import ThreadPoolExecutor
 import datetime
 import hashlib
 import json
@@ -58,10 +59,14 @@ def main():
         sys.exit("source declares an axiom")
 
     run(["lake", "build"])  # WeaklyModularCurvature/Axioms.lean guards every axiom report
-    if project:
-        run(["lake", "env", "leanchecker", "WeaklyModularCurvature"])
+    jobs = []
     if kernel:
-        run(["lake", "env", "leanchecker", "--fresh", "WeaklyModularCurvature"])
+        jobs.append(["lake", "env", "leanchecker", "--fresh", "WeaklyModularCurvature"])
+    if project:
+        jobs.append(["lake", "env", "leanchecker", "WeaklyModularCurvature"])
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        for output in pool.map(run, jobs):
+            print(output, flush=True)
 
     files = source_files()
     sha = digest(files)

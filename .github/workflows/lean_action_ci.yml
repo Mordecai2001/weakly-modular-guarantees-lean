@@ -38,11 +38,24 @@ jobs:
           leanchecker: true
         env:
           LEAN_NUM_THREADS: "1"
-      # GitHub Pages needs a public repository on the free plan, so the documentation is built
-      # only once the repository is public.
+      # Only generate the full API site when Pages accepts Actions deployments.
+      # The proof checks above always run, including on pull requests.
+      - name: Check Pages deployment target
+        id: pages
+        if: ${{ github.event_name == 'push' && !github.event.repository.private }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>"$RUNNER_TEMP/pages-error"); then
+            echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          elif grep -q 'HTTP 404' "$RUNNER_TEMP/pages-error"; then
+            echo "No Pages site configured. Skipping API site deployment."
+          else
+            cat "$RUNNER_TEMP/pages-error" >&2
+            exit 1
+          fi
       - uses: leanprover-community/docgen-action@v1
-        if: ${{ !github.event.repository.private }}
-        # Generating Mathlib documentation previously exhausted runner memory.
+        if: steps.pages.outputs.mode == 'workflow'
         env:
           LEAN_NUM_THREADS: "1"
           MALLOC_ARENA_MAX: "2"

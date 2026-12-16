@@ -204,6 +204,380 @@ Interaction.free4_ratio
 Interaction.free5_ratio
 Interaction.restricted4_ratio
 Interaction.restricted5_ratio
+Triples.prefix_witness
+Triples.weaker
+Triples.from_tiles
+Prefix.reserve
+Prefix.bounds_iff
+Prefix.price_at_minimum
+Triples.crude
+Triples.two_capacity
+Triples.one_capacity
+Triples.tileBox1_row0
+Triples.tileBox1_row1
+Triples.tileBox1_row2
+Triples.tileBox1_checked
+Triples.tileBox2_row0
+Triples.tileBox2_row1
+Triples.tileBox2_row2
+Triples.tileBox2_row3
+Triples.tileBox2_row4
+Triples.tileBox2_row5
+Triples.tileBox2_row6
+Triples.tileBox2_row7
+Triples.tileBox2_row8
+Triples.tileBox2_checked
+Triples.tileBox3_row0
+Triples.tileBox3_row1
+Triples.tileBox3_row2
+Triples.tileBox3_row3
+Triples.tileBox3_row4
+Triples.tileBox3_row5
+Triples.tileBox3_row6
+Triples.tileBox3_row7
+Triples.tileBox3_row8
+Triples.tileBox3_row9
+Triples.tileBox3_row10
+Triples.tileBox3_row11
+Triples.tileBox3_row12
+Triples.tileBox3_row13
+Triples.tileBox3_row14
+Triples.tileBox3_row15
+Triples.tileBox3_row16
+Triples.tileBox3_row17
+Triples.tileBox3_row18
+Triples.tileBox3_row19
+Triples.tileBox3_row20
+Triples.tileBox3_row21
+Triples.tileBox3_row22
+Triples.tileBox3_row23
+Triples.tileBox3_row24
+Triples.tileBox3_row25
+Triples.tileBox3_row26
+Triples.tileBox3_checked
+Triples.tileLower1_row0
+Triples.tileLower1_row1
+Triples.tileLower1_row2
+Triples.tileLower1_checked
+Triples.tileLower2_row0
+Triples.tileLower2_row1
+Triples.tileLower2_row2
+Triples.tileLower2_row3
+Triples.tileLower2_row4
+Triples.tileLower2_row5
+Triples.tileLower2_row6
+Triples.tileLower2_row7
+Triples.tileLower2_row8
+Triples.tileLower2_checked
+Triples.tileLower3_row0
+Triples.tileLower3_row1
+Triples.tileLower3_row2
+Triples.tileLower3_row3
+Triples.tileLower3_row4
+Triples.tileLower3_row5
+Triples.tileLower3_row6
+Triples.tileLower3_row7
+Triples.tileLower3_row8
+Triples.tileLower3_row9
+Triples.tileLower3_row10
+Triples.tileLower3_row11
+Triples.tileLower3_row12
+Triples.tileLower3_row13
+Triples.tileLower3_row14
+Triples.tileLower3_row15
+Triples.tileLower3_row16
+Triples.tileLower3_row17
+Triples.tileLower3_row18
+Triples.tileLower3_row19
+Triples.tileLower3_row20
+Triples.tileLower3_row21
+Triples.tileLower3_row22
+Triples.tileLower3_row23
+Triples.tileLower3_row24
+Triples.tileLower3_row25
+Triples.tileLower3_row26
+Triples.tileLower3_checked
+Triples.tileMiddle1_row0
+Triples.tileMiddle1_row1
+Triples.tileMiddle1_row2
+Triples.tileMiddle1_checked
+Triples.tileMiddle2_row0
+Triples.tileMiddle2_row1
+Triples.tileMiddle2_row2
+Triples.tileMiddle2_row3
+Triples.tileMiddle2_row4
+Triples.tileMiddle2_row5
+Triples.tileMiddle2_row6
+Triples.tileMiddle2_row7
+Triples.tileMiddle2_row8
+Triples.tileMiddle2_checked
+Triples.tileMiddle3_row0
+Triples.tileMiddle3_row1
+Triples.tileMiddle3_row2
+Triples.tileMiddle3_row3
+Triples.tileMiddle3_row4
+Triples.tileMiddle3_row5
+Triples.tileMiddle3_row6
+Triples.tileMiddle3_row7
+Triples.tileMiddle3_row8
+Triples.tileMiddle3_row9
+Triples.tileMiddle3_row10
+Triples.tileMiddle3_row11
+Triples.tileMiddle3_row12
+Triples.tileMiddle3_row13
+Triples.tileMiddle3_row14
+Triples.tileMiddle3_row15
+Triples.tileMiddle3_row16
+Triples.tileMiddle3_row17
+Triples.tileMiddle3_row18
+Triples.tileMiddle3_row19
+Triples.tileMiddle3_row20
+Triples.tileMiddle3_row21
+Triples.tileMiddle3_row22
+Triples.tileMiddle3_row23
+Triples.tileMiddle3_row24
+Triples.tileMiddle3_row25
+Triples.tileMiddle3_row26
+Triples.tileMiddle3_checked
+Triples.tileOne1_row0
+Triples.tileOne1_row1
+Triples.tileOne1_checked
+Triples.tileOne2_row0
+Triples.tileOne2_row1
+Triples.tileOne2_row2
+Triples.tileOne2_row3
+Triples.tileOne2_checked
+Triples.tileOne3_row0
+Triples.tileOne3_row1
+Triples.tileOne3_row2
+Triples.tileOne3_row3
+Triples.tileOne3_row4
+Triples.tileOne3_row5
+Triples.tileOne3_row6
+Triples.tileOne3_row7
+Triples.tileOne3_checked
+Triples.tileOne3B_row0
+Triples.tileOne3B_row1
+Triples.tileOne3B_row2
+Triples.tileOne3B_row3
+Triples.tileOne3B_row4
+Triples.tileOne3B_row5
+Triples.tileOne3B_row6
+Triples.tileOne3B_row7
+Triples.tileOne3B_checked
+Triples.select_two
+Triples.select_one
+Triples.ns
+Triples.fund_two
+Triples.fund_one
+Triples.Base.hd
+Triples.Base.hO
+Triples.Base.Hb
+Triples.Base.row_gain
+Triples.Base.row_ratio
+Triples.Base.valid
+Interaction.Fibers.unit_gain
+Interaction.Fibers.mass
+Interaction.Fibers.pair_sound
+Interaction.referenced
+Interaction.primal
+Prefix.remaining
+Prefix.batch
+Prefix.charged
+Prefix.project
+Prefix.cut
+Interaction.eval_compact
+Interaction.alt_formula
+Interaction.diff_congr
+Interaction.add_differences
+Triples.force
+Triples.sharp_endpoint
+Interaction.optimum4
+Interaction.minimum4
+Interaction.optimum5
+Interaction.minimum5
+Interaction.apart
+Interaction.mk_fibers
+Interaction.empty_point
+Interaction.goal_point
+Interaction.prefix_point
+Interaction.layout4
+Interaction.layout5
+Interaction.chain
+Interaction.Fibers.cap
+Interaction.Fibers.onAxis
+Interaction.Fibers.free
+Interaction.Fibers.inc
+Interaction.Fibers.next
+Triples.geo_clip
+Triples.geo_pos
+Interaction.eval_steps
+Interaction.local_rows
+Interaction.count_mono
+Interaction.count_curvature
+Interaction.count_ratios
+Interaction.grid4
+Interaction.grid5
+Triples.Box.Point.vm
+Triples.Box.Point.twoline
+Triples.Box.Point.linear
+Triples.Box.Point.quadle
+Triples.Box.Point.c_le
+Triples.Box.Point.h_le
+Triples.Box.Point.compare
+Triples.Box.Point.ratio
+Triples.Box.Point.msum
+Interaction.pop_insert
+Interaction.available
+Interaction.decoding
+Interaction.is_nested
+Interaction.coded_gain
+Interaction.coded_sum
+Interaction.labeled
+Triples.Box.Point.valid_row
+Triples.Box.Point.read4
+Triples.Box.Point.each
+Triples.Box.Point.realize
+Interaction.separation4
+Interaction.no_overlap4
+Interaction.separation5
+Interaction.no_overlap5
+Interaction.extract
+Interaction.exhaustive
+Interaction.induction_bound
+Interaction.overlap_bound
+Interaction.overlap4
+Interaction.overlap5
+Triples.Panel.marginal
+Triples.Panel.low
+Triples.Panel.bot
+Triples.Panel.valid
+Prefix.inside_cost
+Prefix.fixed_pattern
+Prefix.minimum_iff
+Prefix.grows
+Prefix.past_mem
+Prefix.slope
+Prefix.complete
+Triples.position
+Triples.sample_of_tile
+Triples.power_floor
+Triples.region_cases
+Triples.consumption
+Triples.four_load
+Triples.single_limit
+Prefix.restrict
+Prefix.relabel
+Prefix.weighted
+Prefix.average
+Triples.lower_k
+Triples.rescale
+Triples.uniform
+Triples.sample_copy
+Triples.lab_inj
+Triples.O_card
+Triples.Q_card
+Triples.Q_mem
+Triples.trace
+Triples.noO
+Triples.future
+Triples.prior_dis
+Triples.pos_mono
+Triples.pos_succ
+Triples.pos_small
+Triples.pos_lt
+Triples.room_key
+Triples.run_number
+Interaction.free4_rows
+Interaction.free4_bound
+Interaction.restricted4_rows
+Interaction.restricted4_bound
+Interaction.group4_0
+Interaction.group4_1
+Interaction.group4_2
+Interaction.group4_3
+Interaction.group4_4
+Interaction.group4_5
+Interaction.group4_6
+Interaction.group4_7
+Interaction.group4_8
+Interaction.group4_9
+Interaction.group4_10
+Interaction.group4_11
+Interaction.valid4
+Interaction.attained4
+Interaction.free5_rows
+Interaction.free5_bound
+Interaction.restricted5_rows
+Interaction.restricted5_bound
+Interaction.group5_0
+Interaction.group5_1
+Interaction.group5_2
+Interaction.group5_3
+Interaction.group5_4
+Interaction.group5_5
+Interaction.group5_6
+Interaction.group5_7
+Interaction.group5_8
+Interaction.group5_9
+Interaction.group5_10
+Interaction.group5_11
+Interaction.group5_12
+Interaction.group5_13
+Interaction.group5_14
+Interaction.group5_15
+Interaction.group5_16
+Interaction.group5_17
+Interaction.group5_18
+Interaction.group5_19
+Interaction.group5_20
+Interaction.group5_21
+Interaction.group5_22
+Interaction.group5_23
+Interaction.group5_24
+Interaction.group5_25
+Interaction.group5_26
+Interaction.group5_27
+Interaction.valid5
+Interaction.attained5
+Triples.digits
+Triples.decode
+Triples.nested
+Triples.space
+Triples.gain_number
+Triples.sum_number
+Interaction.spend_of_run
+Triples.transfer
+Triples.uniform_witness
+Triples.uniform_minimum
+Triples.usetileBox1
+Triples.usetileBox2
+Triples.usetileBox3
+Triples.usetileLower1
+Triples.usetileLower2
+Triples.usetileLower3
+Triples.usetileMiddle1
+Triples.usetileMiddle2
+Triples.usetileMiddle3
+Triples.usetileOne1
+Triples.usetileOne2
+Triples.usetileOne3
+Triples.usetileOne3B
+Triples.capG
+Triples.effective
+Triples.geom_phi
+Triples.geometric_lower
+Triples.attain_samples
+Interaction.goal_card
+Interaction.coloring
+Interaction.position
+Interaction.prior
+Interaction.at_round
+Interaction.goal_index
+Interaction.prefix_path
+Interaction.realize
+Interaction.witness4_run
+Interaction.witness5_run
 """.split()
 
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
@@ -264,6 +638,63 @@ lines = [
     "import WeaklyModularCurvature.SeedMiddle2",
     "import WeaklyModularCurvature.SeedMiddle3",
     "import WeaklyModularCurvature.Separation",
+    "import WeaklyModularCurvature.Assemble",
+    "import WeaklyModularCurvature.Attainment",
+    "import WeaklyModularCurvature.Bounds",
+    "import WeaklyModularCurvature.Capacity",
+    "import WeaklyModularCurvature.CheckBox1",
+    "import WeaklyModularCurvature.CheckBox2",
+    "import WeaklyModularCurvature.CheckBox3",
+    "import WeaklyModularCurvature.CheckLower1",
+    "import WeaklyModularCurvature.CheckLower2",
+    "import WeaklyModularCurvature.CheckLower3",
+    "import WeaklyModularCurvature.CheckMiddle1",
+    "import WeaklyModularCurvature.CheckMiddle2",
+    "import WeaklyModularCurvature.CheckMiddle3",
+    "import WeaklyModularCurvature.CheckOne1",
+    "import WeaklyModularCurvature.CheckOne2",
+    "import WeaklyModularCurvature.CheckOne3",
+    "import WeaklyModularCurvature.Choose",
+    "import WeaklyModularCurvature.Comparator",
+    "import WeaklyModularCurvature.Converse",
+    "import WeaklyModularCurvature.Count",
+    "import WeaklyModularCurvature.Cut",
+    "import WeaklyModularCurvature.Differences",
+    "import WeaklyModularCurvature.Endpoint",
+    "import WeaklyModularCurvature.ExactOrders",
+    "import WeaklyModularCurvature.Extract",
+    "import WeaklyModularCurvature.Fibers",
+    "import WeaklyModularCurvature.Geometric",
+    "import WeaklyModularCurvature.Grid",
+    "import WeaklyModularCurvature.Interpolate",
+    "import WeaklyModularCurvature.Labeled",
+    "import WeaklyModularCurvature.Materialize",
+    "import WeaklyModularCurvature.Necessary",
+    "import WeaklyModularCurvature.Orders",
+    "import WeaklyModularCurvature.Overlaps",
+    "import WeaklyModularCurvature.Panel",
+    "import WeaklyModularCurvature.Pattern",
+    "import WeaklyModularCurvature.PrefixMinimum",
+    "import WeaklyModularCurvature.Projection",
+    "import WeaklyModularCurvature.RealizeTile",
+    "import WeaklyModularCurvature.Region",
+    "import WeaklyModularCurvature.Relabel",
+    "import WeaklyModularCurvature.Rescale",
+    "import WeaklyModularCurvature.Sample",
+    "import WeaklyModularCurvature.Slots",
+    "import WeaklyModularCurvature.Stencil",
+    "import WeaklyModularCurvature.Table4",
+    "import WeaklyModularCurvature.Table5",
+    "import WeaklyModularCurvature.Tile",
+    "import WeaklyModularCurvature.Trace",
+    "import WeaklyModularCurvature.Transfer",
+    "import WeaklyModularCurvature.UniformRegion",
+    "import WeaklyModularCurvature.UseBox",
+    "import WeaklyModularCurvature.UseLower",
+    "import WeaklyModularCurvature.UseMiddle",
+    "import WeaklyModularCurvature.UseOne",
+    "import WeaklyModularCurvature.Value",
+    "import WeaklyModularCurvature.Witness",
     "",
     "/-!",
     "# Axiom guard",
