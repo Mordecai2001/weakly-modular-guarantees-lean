@@ -1,8 +1,7 @@
 import WeaklyModularCurvature.Joint
 
-/-! # Elimination of the terminal batch
-Index suffixes backwards. Index zero is the single projected final payment.
-Prices and costs are in units of q times the batch ratio. -/
+/-! # Price adjustments for the prefix minimum. -/
+
 noncomputable section
 open Finset
 namespace WeaklyModularCurvature.Prefix
@@ -73,24 +72,5 @@ theorem repair (n : ℕ) (hn : n ≤ N) :
       exact hleg i hji (by omega)
     · push_cast
       linarith [P.covers n lt]
-
-/-- Abstract only the count-table lift at a legal price. The minimum over
-all projections equals the full value, and *every* minimizer extends at zero. -/
-theorem exact_projection {I : Type} (tables : I → Prices N) (V : ℝ)
-    (best : I) (attain : (tables best).total N ≤ V)
-    (complete : ∀ t j, j ≤ N → legal (tables t) j N →
-      V ≤ (tables t).total N - saving (tables t) j) :
-    (∀ t, V ≤ (tables t).total N) ∧ (tables best).total N = V ∧
-    ∀ t, (tables t).total N ≤ V → legal (tables t) 0 N := by
-  have all : ∀ t, V ≤ (tables t).total N ∧
-      ((tables t).total N ≤ V → legal (tables t) 0 N) := by
-    intro t
-    obtain ⟨j,hj,hleg,_,hs⟩ := repair (tables t) N le_rfl
-    have bound := complete t j hj hleg
-    rcases hs with rfl|hs
-    · simp [saving,(tables t).terminal] at bound
-      exact ⟨bound,fun _ => hleg⟩
-    · exact ⟨by linarith,fun h => by exfalso; linarith⟩
-  exact ⟨fun t => (all t).1,le_antisymm attain (all best).1,fun t => (all t).2⟩
 
 end WeaklyModularCurvature.Prefix

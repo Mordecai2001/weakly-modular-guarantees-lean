@@ -1,6 +1,7 @@
 import Mathlib
 
-/-! # Deterministic local rows, interpolation, and the uniform capacities -/
+/-! # Local interpolation inequalities. -/
+
 noncomputable section
 open Finset
 namespace WeaklyModularCurvature.Triples
@@ -39,25 +40,6 @@ theorem triangle (s t a b c d : ℝ) (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ 
   unfold blend
   linarith only [mul_le_mul_of_nonneg_left ac (sub_nonneg.mpr ht),
     mul_le_mul_of_nonneg_left ad (sub_nonneg.mpr hst),mul_le_mul_of_nonneg_left bd hs]
-
-/-- Nine groups of products of four bilinear corner weights.
-The off-diagonal pairs are added before testing sign. -/
-theorem corners (s t : ℝ) (hs : 0 ≤ s) (hs' : s ≤ 1) (ht : 0 ≤ t) (ht' : t ≤ 1)
-    (v : Fin 4 → Fin 4 → ℝ)
-    (a : 0 ≤ v 0 0) (b : 0 ≤ v 0 1+v 1 0) (c : 0 ≤ v 1 1)
-    (d : 0 ≤ v 0 2+v 2 0) (e : 0 ≤ v 0 3+v 3 0+v 1 2+v 2 1)
-    (f : 0 ≤ v 1 3+v 3 1) (g : 0 ≤ v 2 2) (h : 0 ≤ v 2 3+v 3 2)
-    (i : 0 ≤ v 3 3) :
-    let w : Fin 4 → ℝ := fun j => if j = 0 then (1-s)*(1-t) else if j = 1 then (1-s)*t else if j = 2 then s*(1-t) else s*t
-    0 ≤ ∑ j, ∑ k, w j * w k * v j k := by
-  norm_num [Fin.sum_univ_four]
-  have sn := sub_nonneg.mpr hs'
-  have tn := sub_nonneg.mpr ht'
-  have u : 0 ≤ (1-s)^2 * ((1-t)^2*v 0 0+(1-t)*t*(v 0 1+v 1 0)+t^2*v 1 1) +
-      (1-s)*s*((1-t)^2*(v 0 2+v 2 0)+(1-t)*t*(v 0 3+v 3 0+v 1 2+v 2 1)+t^2*(v 1 3+v 3 1)) +
-      s^2*((1-t)^2*v 2 2+(1-t)*t*(v 2 3+v 3 2)+t^2*v 3 3) := by positivity
-  convert u using 1
-  ring
 
 /-- Reflecting the finite sum in its middle gives the required capacity
 without using the exponential comparison. -/

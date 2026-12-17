@@ -33,34 +33,4 @@ def one1 : Seed :=
     [0, 10],
     [0, 6]⟩
 
-theorem boxPaths1 :
-    (pathTest box1_0 &&
-     pathTest box1_1 &&
-     pathTest box1_2 &&
-     pathTest box1_3 &&
-     pathTest one1) = true := by decide +kernel
-
-theorem boxSlice1_0 :
-    (row box1_0 0 &&
-     row box1_1 0 &&
-     row box1_2 0 &&
-     row box1_3 0 &&
-     row one1 0 &&
-     edges box1_0 box1_1 box1_2 box1_3 0) = true := by decide +kernel
-
-theorem boxSlice1_1 :
-    (row box1_0 1 &&
-     row box1_1 1 &&
-     row box1_2 1 &&
-     row box1_3 1 &&
-     row one1 1 &&
-     edges box1_0 box1_1 box1_2 box1_3 1) = true := by decide +kernel
-
-theorem boxSlice1_2 :
-    (row box1_0 2 &&
-     row box1_1 2 &&
-     row box1_2 2 &&
-     row box1_3 2 &&
-     edges box1_0 box1_1 box1_2 box1_3 2) = true := by decide +kernel
-
 end WeaklyModularCurvature.Seeds

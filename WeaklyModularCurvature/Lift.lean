@@ -1,7 +1,8 @@
 import WeaklyModularCurvature.Lottery
 import WeaklyModularCurvature.Orbit
 
-/-! # Lifting deterministic small block constructions to all rounds -/
+/-! # Lifting from finite blocks to labeled sets. -/
+
 noncomputable section
 open Finset
 namespace WeaklyModularCurvature.Triples
@@ -81,49 +82,5 @@ lemma telescope (d p : ℝ) (i : ℕ) :
   | succ i ih =>
     rw [sum_range_succ,pow_succ]
     linarith
-
-/-- Given deterministic copies for subsets of at most n rounds, the two
-capacity inequalities yield an actual legal run at the geometric value.
-The underlying ground set and the number of rounds are arbitrary. -/
-theorem attain {n : ℕ} (hp : 0 ≤ p) (hw : 0 < w) (pw : p ≤ w)
-    (hz : 0 ≤ 1-q*(r-c)*p) (hz1 : 1-q*(r-c)*p ≤ 1)
-    (cap : ∑ i : Fin N, p*(1-q*(r-c)*p)^i.val ≤ n*w)
-    (parts : ∀ i ≤ N, ∀ b, b ∉ runA Q i → b ∈ O ∨ ∃ j, i ≤ j ∧ j ≤ N ∧ b ∈ Q j)
-    (small : ∀ S : Finset (Fin N), S.card ≤ n →
-      ∃ F, Copy Q O g h c β p w (p*(1-q*(r-c)*p)^N) q r
-        (fun i => if i ∈ S then 1 else 0) F) :
-    ∃ F, Valid F g h c β ∧ F O = 1 ∧
-      F (runA Q (N+1)) = q*r*∑ i ∈ range (N+1), p*(1-q*(r-c)*p)^i ∧
-      (∀ i ≤ N, ∀ a ∈ Q i, ∀ b, b ∉ runA Q i →
-        gain F (runA Q i) b ≤ gain F (runA Q i) a) := by
-  let z := 1-q*(r-c)*p
-  let x := fun i : Fin N => p*z^i.val/w
-  have lot : Lottery n x := by
-    apply lottery
-    · intro i
-      exact ⟨div_nonneg (mul_nonneg hp (pow_nonneg hz _)) hw.le,
-        (div_le_one hw).mpr ((mul_le_of_le_one_right hp
-          (pow_le_one₀ hz hz1)).trans pw)⟩
-    · unfold x
-      rw [← sum_div,div_le_iff₀ hw]
-      exact cap
-  obtain ⟨F,f⟩ := combine small x lot
-  have pr (i : ℕ) (hi : i ≤ N) : price w (p*z^N) x i = p*z^i := by
-    unfold price x
-    split
-    · field_simp
-    · rw [show i = N by omega]
-  have ps (i : ℕ) (hi : i ≤ N+1) :
-      ∑ j ∈ range i, price w (p*z^N) x j = ∑ j ∈ range i, p*z^j := by
-    exact sum_congr rfl (fun j hj => pr j (by have := mem_range.mp hj; omega))
-  refine ⟨F,f.valid,f.goal, f.cost.trans (congrArg (fun u => q*r*u) (ps _ le_rfl)),?_⟩
-  intro i hi a ha b hb
-  rw [f.hit i hi a ha,pr i hi]
-  rcases parts i hi b hb with hO|⟨j,ij,hj,bj⟩
-  · have u := f.comp i hi b hO
-    rw [ps i (by omega)] at u
-    exact u.trans_eq (congrArg (fun v => p*v) (telescope (q*(r-c)) p i))
-  · exact (f.later i j ij hj b bj).trans ((pr j hj).le.trans
-      (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hz hz1 ij) hp))
 
 end WeaklyModularCurvature.Triples

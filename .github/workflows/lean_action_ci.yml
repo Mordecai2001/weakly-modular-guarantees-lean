@@ -38,6 +38,8 @@ jobs:
           leanchecker: true
         env:
           LEAN_NUM_THREADS: "1"
+      - name: Check proof dependencies against the paper
+        run: python3 scripts/check_scope.py
       # Only generate the full API site when Pages accepts Actions deployments.
       # The proof checks above always run, including on pull requests.
       - name: Check Pages deployment target

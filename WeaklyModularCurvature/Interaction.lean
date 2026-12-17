@@ -1,11 +1,7 @@
 import Mathlib
 
-/-! # Obstruction by mixed differences
+/-! # Finite differences of a permutation average. -/
 
-The last-batch reduction leaves one binary coordinate for each earlier
-singleton choice. Dependence on the comparator count is unrestricted.
-The integer checker treats row weights as part of the rows.
--/
 open Finset
 namespace WeaklyModularCurvature.Interaction
 
@@ -40,26 +36,6 @@ lemma diff_sum {J : Type} (A : Finset J) (f : J → Finset I → ℝ)
   induction l generalizing s with
   | nil => simp [diff]
   | cons i l ih => simp only [diff,ih,sum_sub_distrib]
-
-/-- Arbitrary sums of lower-order terms, even with a different missing
-coordinate in each summand and on each comparator slice. -/
-theorem obstruction {J : Type} (l : List I) (A : Finset J) (T : Finset ℕ)
-    (f : ℕ → Finset I → ℝ) (c : ℕ → ℝ) (v b : ℝ) (gap : v < b)
-    (dual : (∑ t ∈ T, c t * diff l (f t) ∅) ≤ v-b) :
-    ¬ ∃ g : ℕ → J → Finset I → ℝ,
-      (∀ t ∈ T, ∀ s, f t s = ∑ j ∈ A, g t j s) ∧
-      (∀ t ∈ T, ∀ j ∈ A, ∃ i ∈ l, ∀ s, g t j (insert i s) = g t j s) := by
-  rintro ⟨g,rep,miss⟩
-  have zero : ∀ t ∈ T, c t * diff l (f t) ∅ = 0 := by
-    intro t ht
-    rw [funext (rep t ht),diff_sum]
-    apply mul_eq_zero_of_right
-    apply sum_eq_zero
-    intro j hj
-    obtain ⟨i,hm,h⟩ := miss t ht j hj
-    exact cancellation l _ i hm h _
-  rw [sum_eq_zero zero] at dual
-  linarith
 
 end
 

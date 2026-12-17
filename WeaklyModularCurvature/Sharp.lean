@@ -1,6 +1,7 @@
 import WeaklyModularCurvature.Joint
 
-/-! # Necessary parameter tests and certificates of sharpness -/
+/-! # Parameter floors and optimality of the comparison set. -/
+
 noncomputable section
 open Finset
 namespace WeaklyModularCurvature
@@ -36,38 +37,6 @@ theorem inverse_floor (F : Finset V → ℝ) (β : ℝ)
   rw [sum_add_distrib,sum_const,sum_const,nsmul_eq_mul,nsmul_eq_mul,← mul_sum] at hs
   unfold p at hs
   linarith
-
-/-- Recover lower bounds on earlier singleton values from the ratio on pairs. -/
-theorem pair_backward (F : Finset V → ℝ) (g : ℝ)
-    (hr : ∀ S T, Disjoint S T → g*(F (S∪T)-F S) ≤ ∑ a ∈ T, gain F S a)
-    (S : Finset V) (a b : V) (hn : a ≠ b) (ha : a ∉ S) (hb : b ∉ S) :
-    g*gain F (insert b S) a - (1-g)*gain F S b ≤ gain F S a := by
-  have h := hr S {a,b} (by simp [ha,hb])
-  rw [sum_pair hn,show S ∪ {a,b} = insert a (insert b S) by ext j; simp] at h
-  unfold gain at *
-  linarith
-
-/-- Dual certificate for the 63-variable three-round problem. Variables A,B,C
-are count-table entries f(0,0,1), f(0,1,1) and f(6,2,2). -/
-theorem interior_infeasible (A B C : ℝ)
-    (pair0 : 19/20*B ≤ 19/120 + A)
-    (pair1 : 19/20*(323/1200 + 6517/48000) + 21/20*(19/120) ≤ 323/1200 + B)
-    (emptyBase : 17/20*(6*(19/120)+2*(19/120)+2*A) ≤ C)
-    (eq : C = 74117/60000) : False := by
-  linarith
-
-/-- Auxiliary inequalities from adding the optimum or a single optimal
-item to an exact prefix. All sums are in units F(O)=1. -/
-theorem sharp_cuts (g r k y w D s : ℝ) (hg : 0 < g) (_hr : 0 < r)
-    (hk : 0 < k) (hs : y-D ≤ r*s)
-    (hO : r*(s+g) ≤ y+w)
-    (ho : r*(s+g/k) ≤ y+w*g/k) :
-    g*r-D ≤ w ∧ r-k*D/g ≤ w := by
-  constructor
-  · linarith
-  · have e := mul_le_mul_of_nonneg_right ho hk.le
-    field_simp at e ⊢
-    linarith [mul_le_mul_of_nonneg_left hs hk.le]
 
 /-- The following is the final step in completing a feasible prefix.
 The candidate attains y and has value one at O. The lower bound against

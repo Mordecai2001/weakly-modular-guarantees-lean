@@ -1,6 +1,8 @@
 import WeaklyModularCurvature.Sample
 import WeaklyModularCurvature.Sharp
 
+/-! # Lower bound on the uniform region. -/
+
 namespace WeaklyModularCurvature.Triples
 open Finset Prefix Completion
 noncomputable section
@@ -77,25 +79,5 @@ theorem geometric_lower (hf : Valid F g h c β) (path : Path F Q q L)
     path.size path.dis path.greedy size
   rwa [sub_sub_cancel,geom_phi _ _ _ _ rp] at a
 
-/-- One common uniform d-subset of positions can be used across all
-selected batches. Its average gives the exact price of every item. -/
-theorem attain_samples {N n d : ℕ} (idx : V → Fin q) (p w : ℝ)
-    (hd : 0 < d) (dq : d ≤ q) (hc : 0 ≤ c) (hb : β ≤ 1)
-    (hp : 0 ≤ p) (hw : 0 < w) (pw : p ≤ w)
-    (hz : 0 ≤ 1-q*(r-c)*p) (hz1 : 1-q*(r-c)*p ≤ 1)
-    (cap : ∑ i : Fin N, p*(1-q*(r-c)*p)^i.val ≤ n*w)
-    (parts : ∀ i ≤ N, ∀ b, b ∉ runA Q i → b ∈ O ∨ ∃ j, i ≤ j ∧ j ≤ N ∧ b ∈ Q j)
-    (localData : ∀ S : Finset (Fin N), S.card ≤ n → ∀ T ∈ samples q d,
-      ∃ B D H, Sample Q O idx g h c β p w (p*(1-q*(r-c)*p)^N) r
-        (fun i => if i ∈ S then 1 else 0) T B D H) :
-    ∃ F, Valid F g h c β ∧ F O = 1 ∧
-      F (runA Q (N+1)) = q*r*∑ i ∈ range (N+1), p*(1-q*(r-c)*p)^i ∧
-      (∀ i ≤ N, ∀ a ∈ Q i, ∀ b, b ∉ runA Q i →
-        gain F (runA Q i) b ≤ gain F (runA Q i) a) := by
-  classical
-  apply attain hp hw pw hz hz1 cap parts
-  intro S hs
-  choose! B D H good using localData S hs
-  exact sample_copy hd dq hc hb B D H good
 end
 end WeaklyModularCurvature.Triples

@@ -1,42 +1,13 @@
 import WeaklyModularCurvature.Cardinality
 import WeaklyModularCurvature.Phi
 
-/-!
-# Round-start credit: the scalar part
-
-The improved Theorems 1 and 2 credit each chosen item outside `O` with its gain at the start
-of its round, `P^out_i`, instead of its gain along the listing. The gap is
-`D_i = τ F(O) - F(A_{i-1}) + λ Σ_{j<i} P^out_j` with `(τ, λ) = (1, 1-α)` or `(γη, η(1-β))`,
-and it moves as `D_{i+1} = D_i - R_i + λ P^out_i`. With `c = 1 - λ/η` the bound is
-`(τ/c)[1 - (1 - cqγη/k)^l] F(O)`.
-
-* `gap_recursion_credit` is Lemma 1 (the gap recursion with round-start credit).
-* `phi_step_facts` collects Lemma B.5 (i) to (iii) in the form the one-round lemma uses.
-* `one_round_credit` is Lemma B.4 and `suffix_credit` is Lemma B.6.
-* `gap_credit_scalar` is the scalar form of Lemma B.1.
-* `phi_anti_c`, `phi_mono_x` and `Phi_anti_c` compare the bounds for different `c` and `x`.
-
-Rounds are indexed from `0` here, so `D 0` is the gap `D_1` of the paper.
--/
+/-! # Scalar credit inequalities and the suffix induction. -/
 
 noncomputable section
 
 open Finset
 
 namespace WeaklyModularCurvature
-
-/-! ### Facts about `φ` -/
-
-/-- `c φ_r ≤ 1` while `c x ≤ 1`. -/
-lemma mul_phi_le_one (c x : ℝ) (r : ℕ) (hcx : c * x ≤ 1) :
-    c * phi c x r ≤ 1 := by
-  unfold phi
-  split_ifs with h
-  · subst h; simp
-  · have e : c * ((1 - (1 - c * x) ^ r) / c) = 1 - (1 - c * x) ^ r := by field_simp
-    rw [e]
-    have : 0 ≤ (1 - c * x) ^ r := pow_nonneg (by linarith) r
-    linarith
 
 /-- Lemma B.5 (i) to (iii) in the form that the one-round lemma uses, with `x₁ = qx/K`,
 `φ = φ_{n+1}(K)`, `φ' = φ_n(K)` and `ψ = φ_n(K - s)`. -/
@@ -82,60 +53,6 @@ lemma phi_step_facts (c x q K s : ℝ) (n : ℕ) (hc0 : 0 ≤ c) (hc1 : c ≤ 1)
       exact phi_key c x1 x2 s K n hc0 hc1 hx10 hx12 hcx2 (by linarith) hK hs0
         (by rw [hx1K, hx2K])
   exact ⟨hK, hx1K, hx1x, hφ0, le_trans hφle hrx1, hψfacts⟩
-
-/-! ### Lemma 1 -/
-
-/-- **Lemma 1, the gap recursion with round-start credit.** Let `θ ≥ 0` with `lθ ≤ 1`,
-`η > 0`, `λ ∈ [0, η]` and `c = 1 - λ/η`. If `D_{i+1} = D_i - R_i + λ P_i`, `R_i ≥ η P_i` and
-`η P_i ≥ θ D_i` in every round, then `Σ_i R_i ≥ ψ_l D_1` with
-`ψ_l = (1/c)[1 - (1 - cθ)^l]` (`lθ` when `c = 0`). No sign condition on `D_i` is needed. The
-rounds are numbered from `0`, so `D 0` is `D_1`. -/
-theorem gap_recursion_credit (θ η lam : ℝ) (l : ℕ) (D R P : ℕ → ℝ)
-    (hθ : 0 ≤ θ) (hlθ : (l : ℝ) * θ ≤ 1) (hη : 0 < η) (hlam0 : 0 ≤ lam) (hlamη : lam ≤ η)
-    (hD : ∀ i < l, D (i + 1) = D i - R i + lam * P i)
-    (hR : ∀ i < l, η * P i ≤ R i) (hP : ∀ i < l, θ * D i ≤ η * P i) :
-    phi (1 - lam / η) θ l * D 0 ≤ ∑ i ∈ Finset.range l, R i := by
-  set c := 1 - lam / η with hc
-  have hc0 : 0 ≤ c := by rw [hc, sub_nonneg, div_le_one hη]; exact hlamη
-  have hc1 : c ≤ 1 := by rw [hc]; linarith [div_nonneg hlam0 hη.le]
-  have hlamc : lam = η * (1 - c) := by rw [hc]; field_simp; ring
-  rcases Nat.eq_zero_or_pos l with hl | hl
-  · subst hl; simp [phi_zero]
-  have hθ1 : θ ≤ 1 := by
-    have : (1 : ℝ) ≤ l := by exact_mod_cast hl
-    nlinarith
-  have hcθ : c * θ ≤ 1 := by nlinarith
-  have claim : ∀ n, n ≤ l → phi c θ n * D (l - n) ≤ ∑ j ∈ Finset.Ico (l - n) l, R j := by
-    intro n
-    induction n with
-    | zero => intro _; simp [phi_zero]
-    | succ n ih =>
-      intro hn
-      set j := l - (n + 1) with hj
-      have hjl : j < l := by omega
-      have hidx : j + 1 = l - n := by omega
-      have hsum : ∑ i ∈ Finset.Ico j l, R i = R j + ∑ i ∈ Finset.Ico (j + 1) l, R i :=
-        Finset.sum_eq_sum_Ico_succ_bot hjl _
-      rw [hsum]
-      have hS := ih (by omega)
-      rw [← hidx, hD j hjl] at hS
-      obtain ⟨hψ0, hψle⟩ := phi_bounds c θ n hc0 hθ hcθ
-      have hnθ : (n : ℝ) * θ ≤ 1 := by
-        have : (n : ℝ) + 1 ≤ l := by exact_mod_cast hn
-        nlinarith
-      have hψ1 : phi c θ n ≤ 1 := le_trans hψle hnθ
-      have hcψ : c * phi c θ n ≤ 1 := by nlinarith
-      rw [phi_succ]
-      have e1 : (1 - phi c θ n) * (η * P j) ≤ (1 - phi c θ n) * R j :=
-        mul_le_mul_of_nonneg_left (hR j hjl) (by linarith)
-      have e2 : (1 - c * phi c θ n) * (θ * D j) ≤ (1 - c * phi c θ n) * (η * P j) :=
-        mul_le_mul_of_nonneg_left (hP j hjl) (by linarith)
-      rw [hlamc] at hS
-      nlinarith
-  have := claim l le_rfl
-  simpa using this
-
-/-! ### Lemma B.4, one round -/
 
 /-- **Lemma B.4, one round.** Let `φ = φ_{n+1}(K)` and `ψ = φ_n(K - s)` (Lemma B.5 with `c` and
 `x = γη`), `0 ≤ D ≤ X/γ` with `X = P^in + (K - s) m`, `R ≥ η(P^in + P^out)`,
@@ -222,8 +139,6 @@ theorem one_round_credit (c x lam γ η q K s R P Po m D : ℝ) (n : ℕ)
     have e6 : φ * D = ψ * D + (φ - ψ) * D := by ring
     linarith
 
-/-! ### Lemma B.6, backward induction -/
-
 /-- **Lemma B.6, backward induction.** Under the round inequalities of Lemma B.3 in every round
 and `D_{i+1} = D_i - R_i + λ P^out_i`, every suffix of the run gains
 `Σ_{j ≥ i} R_j ≥ max(0, D_i) φ_{l-i}(K_i)`, with `φ` of Lemma B.5 for `c` and `x = γη`. -/
@@ -302,79 +217,5 @@ theorem gap_credit_scalar (c lam γ η q : ℝ) (l : ℕ) (D Kc s R P Po m : ℕ
     rw [hK0, mul_div_mul_left _ _ hq.ne']
   rw [hx, Nat.sub_zero, ← Finset.range_eq_Ico] at h
   exact h
-
-/-! ### Comparing bounds -/
-
-/-- `φ_n` is antitone in `c`: `φ_n(c') ≤ φ_n(c)` for `0 ≤ c ≤ c'` and `c' x ≤ 1`. -/
-lemma phi_anti_c (c c' x : ℝ) (n : ℕ) (hc0 : 0 ≤ c) (hcc : c ≤ c') (hx0 : 0 ≤ x)
-    (hc'x : c' * x ≤ 1) : phi c' x n ≤ phi c x n := by
-  induction n with
-  | zero => simp [phi_zero]
-  | succ n ih =>
-    rw [phi_succ, phi_succ]
-    have hc'0 : 0 ≤ c' := le_trans hc0 hcc
-    obtain ⟨h0, -⟩ := phi_bounds c' x n hc'0 hx0 hc'x
-    have hcx : c * x ≤ 1 := le_trans (mul_le_mul_of_nonneg_right hcc hx0) hc'x
-    have e1 : (1 - c' * x) * phi c' x n ≤ (1 - c * x) * phi c' x n :=
-      mul_le_mul_of_nonneg_right (by nlinarith) h0
-    have e2 : (1 - c * x) * phi c' x n ≤ (1 - c * x) * phi c x n :=
-      mul_le_mul_of_nonneg_left ih (by linarith)
-    linarith
-
-/-- `φ_n` is monotone in the step `x` while `c x ≤ 1`. -/
-lemma phi_mono_x (c x x' : ℝ) (n : ℕ) (hc0 : 0 ≤ c) (hx0 : 0 ≤ x) (hxx : x ≤ x')
-    (hcx' : c * x' ≤ 1) : phi c x n ≤ phi c x' n := by
-  induction n with
-  | zero => simp [phi_zero]
-  | succ n ih =>
-    rw [phi_succ, phi_succ]
-    have hx'0 : 0 ≤ x' := le_trans hx0 hxx
-    have hcx : c * x ≤ 1 := le_trans (mul_le_mul_of_nonneg_left hxx hc0) hcx'
-    have hφ' := mul_phi_le_one c x' n hcx'
-    have e1 : 0 ≤ (x' - x) * (1 - c * phi c x' n) := mul_nonneg (by linarith) (by linarith)
-    have e2 : 0 ≤ (1 - c * x) * (phi c x' n - phi c x n) :=
-      mul_nonneg (by linarith) (by linarith)
-    nlinarith
-
-/-- `(1 - e^{-u})` grows at most linearly: `u (1 - e^{-v}) ≤ v (1 - e^{-u})` for
-`0 ≤ u ≤ v`, by the convexity of `exp`. -/
-lemma one_sub_exp_ratio (u v : ℝ) (hu : 0 ≤ u) (huv : u ≤ v) :
-    u * (1 - Real.exp (-v)) ≤ v * (1 - Real.exp (-u)) := by
-  rcases eq_or_lt_of_le (le_trans hu huv) with hv | hv
-  · rw [← hv] at huv ⊢
-    have : u = 0 := le_antisymm huv hu
-    subst this; simp
-  · have hw0 : 0 ≤ u / v := div_nonneg hu hv.le
-    have hw1 : u / v ≤ 1 := (div_le_one hv).mpr huv
-    have hc := convexOn_exp.2 (Set.mem_univ (0 : ℝ)) (Set.mem_univ (-v))
-      (show 0 ≤ 1 - u / v by linarith) hw0 (by ring)
-    simp only [smul_eq_mul, mul_zero, zero_add, Real.exp_zero, mul_one] at hc
-    have e : u / v * -v = -u := by field_simp
-    rw [e] at hc
-    have hmul := mul_le_mul_of_nonneg_left hc hv.le
-    have e2 : v * (1 - u / v + u / v * Real.exp (-v)) = v - u + u * Real.exp (-v) := by
-      field_simp
-    rw [e2] at hmul
-    nlinarith
-
-/-- `Φ_c(t) = (1 - e^{-ct})/c` is antitone in `c ≥ 0` for `t ≥ 0`. -/
-lemma Phi_anti_c (c c' t : ℝ) (hc0 : 0 ≤ c) (hcc : c ≤ c') (ht : 0 ≤ t) :
-    Phi c' t ≤ Phi c t := by
-  rcases eq_or_lt_of_le hc0 with h0 | hcpos
-  · rw [← h0]
-    have : Phi 0 t = t := by unfold Phi; simp
-    rw [this]
-    exact Phi_le c' t (le_trans hc0 hcc)
-  · have hc'pos : 0 < c' := lt_of_lt_of_le hcpos hcc
-    unfold Phi
-    simp only [hc'pos.ne', hcpos.ne', ↓reduceIte]
-    rw [div_le_div_iff₀ hc'pos hcpos]
-    rcases eq_or_lt_of_le ht with ht0 | htpos
-    · rw [← ht0]; simp
-    · have h := one_sub_exp_ratio (c * t) (c' * t) (mul_nonneg hc0 ht)
-        (mul_le_mul_of_nonneg_right hcc ht)
-      have : t * ((1 - Real.exp (-(c' * t))) * c) ≤ t * ((1 - Real.exp (-(c * t))) * c') := by
-        nlinarith
-      exact le_of_mul_le_mul_left this htpos
 
 end WeaklyModularCurvature

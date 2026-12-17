@@ -1,27 +1,7 @@
 import WeaklyModularCurvature.CreditScalar
 import WeaklyModularCurvature.OneEta
 
-/-!
-# Theorems 1 and 2 with round-start credit
-
-The improved Theorems 1 and 2 hold for every run of batch greedy, overlap with `O` included.
-
-* `RunCurvStart` and `RunInvCurvStart` are the run inequalities (c) and (d) of Definition 5 in
-  their new form: both compare with the gain at the start of the round, and (c) allows sets `U`
-  with up to `k + q - 1` items beyond `A_{i-1}`. Inequalities (a), (b) and (e) are
-  `RunSubmodRatio`, `RunSupermodRatio` and `RunSuperadd` of `SetFunction.lean`.
-* `curvature_step_credit_run` is Lemma 4 and `superadd_step_credit_run` is Lemma 5 (together
-  Lemma B.2): `F(A_{i-1} ∪ O) ≥ τ F(O) + λ Σ_{j<i} P^out_j`.
-* `round_ineqs_credit_run` is Lemma B.3 and `gap_bound_credit_run` is Lemma B.1.
-* `theorem1_credit_run` and `theorem2_credit_run` are Theorems 1 and 2, with exponential forms
-  `theorem1_credit_run_Phi` and `theorem2_credit_run_Phi`; the versions without `_run` take the
-  parameters of the whole function (Definitions 1 to 4 over all disjoint sets).
-* `supermod_floor_run` shows that (c) implies (b) with `η₀ = 1 - α + α/q`, and
-  `theorem1_credit_max_run` and `theorem1_credit_floor_run` use it.
-* `theorem1_credit_ge_old` and `theorem2_credit_ge_old` compare with the earlier bounds.
-
-Rounds are indexed from `0`: round `i` starts at `A_i = runA Q i` (the paper's `A_{i-1}`).
--/
+/-! # Theorems 1 and 2 from round-start gains, including the run versions. -/
 
 noncomputable section
 
@@ -30,8 +10,6 @@ open Finset
 namespace WeaklyModularCurvature
 
 variable {V : Type*} [DecidableEq V]
-
-/-! ### The new run inequalities (c) and (d) -/
 
 /-- Run inequality (c), new form: `ρ_t(U) ≥ (1-α) ρ_t(A_i)` for `t ∈ Q_i` and every
 `U ⊇ A_i` with `t ∉ U` and at most `cap` items beyond `A_i`. The theorems use
@@ -55,13 +33,6 @@ lemma runInvCurvStart_of (F : Finset V → ℝ) (Q : ℕ → Finset V) (l : ℕ)
   fun i hi t ht => hinv ∅ (runA Q i) t (Finset.empty_subset _)
     (Finset.disjoint_left.mp (hQdisj i hi) ht)
 
-/-- The old run inequality (d) implies the new one. -/
-lemma runInvCurvStart_of_run (F : Finset V → ℝ) (Q : ℕ → Finset V) (l : ℕ) (β : ℝ)
-    (hinv : RunInvCurvature F Q l β) (hQdisj : ∀ i < l, Disjoint (Q i) (runA Q i)) :
-    RunInvCurvStart F Q l β :=
-  fun i hi t ht => hinv i hi t ht (runA Q i) le_rfl Finset.subset_union_left
-    (Finset.disjoint_left.mp (hQdisj i hi) ht)
-
 /-- `Σ_{j<i} P^out_j`, the round-start gains of the chosen items outside `O` before round `i`. -/
 def PoutSum (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (i : ℕ) : ℝ :=
   ∑ j ∈ range i, Pout F Q O j
@@ -69,8 +40,6 @@ def PoutSum (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (i : �
 lemma PoutSum_succ (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (i : ℕ) :
     PoutSum F Q O (i + 1) = PoutSum F Q O i + Pout F Q O i := by
   simp [PoutSum, Finset.sum_range_succ]
-
-/-! ### Lemmas 4 and 5 (Lemma B.2) -/
 
 /-- Adding the items of `T` to `U` one at a time: if each `t ∈ T` gains at least `w t` on top of
 `U ∪ T'` for every `T' ⊆ T` without `t`, then `F(U ∪ T) - F(U) ≥ Σ_{t ∈ T} w t`. -/
@@ -140,19 +109,6 @@ theorem curvature_step_credit_run (F : Finset V → ℝ) (Q : ℕ → Finset V) 
         = (1 - α) * PoutSum F Q O i + (1 - α) * ∑ a ∈ Q i \ O, gain F (runA Q i) a := by ring
     linarith
 
-/-- Lemma 4 for runs that choose no item of `O`: then `P^out_j = P_j`. -/
-theorem curvature_step_credit_disjoint_run (F : Finset V → ℝ) (Q : ℕ → Finset V)
-    (O : Finset V) (q l : ℕ) (α : ℝ) (hcurv : RunCurvStart F Q (q * l + q - 1) l α)
-    (hQcard : ∀ i < l, (Q i).card = q) (hQdisj : ∀ i < l, Disjoint (Q i) (runA Q i))
-    (hO : O.card ≤ q * l) (hno : ∀ i < l, Disjoint (Q i) O) (i : ℕ) (hi : i ≤ l) :
-    F O + (1 - α) * ∑ j ∈ range i, ∑ a ∈ Q j, gain F (runA Q j) a ≤ F (runA Q i ∪ O) := by
-  have h := curvature_step_credit_run F Q O q l α hcurv hQcard hQdisj hO i hi
-  have e : PoutSum F Q O i = ∑ j ∈ range i, ∑ a ∈ Q j, gain F (runA Q j) a := by
-    unfold PoutSum Pout
-    refine Finset.sum_congr rfl (fun j hj => ?_)
-    rw [(hno j (by have := Finset.mem_range.mp hj; omega)).sdiff_eq_left]
-  rwa [e] at h
-
 /-- `(1-β) Σ_{j<i} P^out_j ≤ Σ_{a ∈ A_i \ O} F({a})`, from (d). -/
 lemma inv_accum_start (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (β : ℝ) (l : ℕ)
     (hinv : RunInvCurvStart F Q l β) (hQdisj : ∀ i < l, Disjoint (Q i) (runA Q i)) :
@@ -204,8 +160,6 @@ theorem superadd_step_credit_run (F : Finset V → ℝ) (Q : ℕ → Finset V) (
   have h2 : η * ((1 - β) * PoutSum F Q O i) ≤ η * ∑ j ∈ runA Q i \ O, gain F ∅ j :=
     mul_le_mul_of_nonneg_left hinvA hη
   nlinarith
-
-/-! ### Lemma B.3, the round inequalities -/
 
 /-- (b) and (d) of Lemma B.3: `R_i ≥ η(P^in_i + P^out_i)`, `P^out_i ≥ (q - s_i) m_i` and
 `P^in_i ≥ s_i m_i`. -/
@@ -277,8 +231,6 @@ theorem round_ineqs_credit_run (F : Finset V → ℝ) (Q : ℕ → Finset V) (O 
     mul_le_mul_of_nonneg_left (by linarith) hγ.le
   linarith
 
-/-! ### Lemma B.1 -/
-
 /-- `0 ≤ γη/l ≤ 1`. -/
 lemma step_bounds (γ η : ℝ) (l : ℕ) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 1) (hη : 0 ≤ η) (hη1 : η ≤ 1) :
     0 ≤ γ * η / l ∧ γ * η / l ≤ 1 := by
@@ -346,8 +298,6 @@ theorem gap_bound_credit_run (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : 
   have hφ0 : 0 ≤ phi c (γ * η / l) l := (phi_bounds c _ l hc0 hx0 (by nlinarith)).1
   have := mul_le_mul_of_nonneg_left (le_max_right 0 (τ * F O)) hφ0
   linarith
-
-/-! ### Theorem 1 -/
 
 /-- With `1 - α ≤ η ≤ 1`... the constant `a = 1 - (1-α)/η` lies in `[0, 1]` and
 `η(1 - a) = 1 - α`. In Lean `x/0 = 0`, so `η = 0` forces `α = 1` and `a = 1`. -/
@@ -443,15 +393,6 @@ theorem theorem1_credit_Phi (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : F
     (fun i hi => hηall (runA Q i) (Q i) (hQdisj i hi).symm)
     (runCurvStart_of F Q _ l α hcurv) hQcard hQdisj hgreedy hO
 
-/-- With `c = 0` the finite bound `φ_l` reads `γη`: `φ_l(0, t/l) = t` for `l > 0`. -/
-lemma phi_zero_c (t : ℝ) (l : ℕ) (hl : 0 < l) : phi 0 (t / l) l = t := by
-  unfold phi
-  have hl' : (l : ℝ) ≠ 0 := by exact_mod_cast hl.ne'
-  simp only [↓reduceIte]
-  field_simp
-
-/-! ### The floor `η₀ = 1 - α + α/q` -/
-
 /-- **(c) implies (b) with `η₀ = 1 - α + α/q`.** List the batch with its largest round-start
 gain `t₁` first. Every later item `t` is added to `U = A_i ∪ {t₁, …}` with `t ∉ U` and at most
 `q - 1` items beyond `A_i`, so it gains at least `(1-α) ρ_t(A_i)`, and `ρ_{t₁}(A_i) ≥ P/q`. -/
@@ -516,89 +457,6 @@ theorem supermod_floor_run (F : Finset V → ℝ) (Q : ℕ → Finset V) (q l ca
       = (1 - α) * gain F (runA Q i) t1
         + (1 - α) * ∑ j ∈ (Q i).erase t1, gain F (runA Q i) j := by rw [← hsplit]; ring
   linarith
-
-/-- (b) holds with the larger of two valid constants. -/
-lemma runSupermodRatio_max (F : Finset V → ℝ) (Q : ℕ → Finset V) (l : ℕ) (η η' : ℝ)
-    (h : RunSupermodRatio F Q l η) (h' : RunSupermodRatio F Q l η') :
-    RunSupermodRatio F Q l (max η η') := by
-  intro i hi
-  rcases le_total η η' with hle | hle
-  · rw [max_eq_right hle]; exact h' i hi
-  · rw [max_eq_left hle]; exact h i hi
-
-/-- `η₀ = 1 - α + α/q` lies in `[1 - α, 1]` and is at least `1/q`. -/
-lemma eta_floor_bounds (α : ℝ) (q : ℕ) (hα0 : 0 ≤ α) (hα1 : α ≤ 1) (hq : 0 < q) :
-    1 - α ≤ 1 - α + α / q ∧ 1 - α + α / q ≤ 1 ∧ 1 / (q : ℝ) ≤ 1 - α + α / q := by
-  have hqR : (1 : ℝ) ≤ q := by exact_mod_cast hq
-  have h0 : 0 ≤ α / q := div_nonneg hα0 (by linarith)
-  have h01 : α / q ≤ α := div_le_self hα0 hqR
-  refine ⟨by linarith, by linarith, ?_⟩
-  have e : 1 - α + α / q - 1 / q = (1 - α) * (1 - 1 / q) := by ring
-  have : 0 ≤ (1 - α) * (1 - 1 / q) :=
-    mul_nonneg (by linarith) (by rw [sub_nonneg, div_le_one (by linarith)]; exact hqR)
-  linarith
-
-/-- **Theorem 1 with `η' = max(η, η₀)`, along the run.** No assumption `η ≥ 1 - α` is needed,
-because (c) gives (b) with `η₀ = 1 - α + α/q ≥ 1 - α`. With `a' = 1 - (1-α)/η'`:
-`F(A_l) ≥ (1/a')[1 - (1 - a'γη'/l)^l] F(O)`. -/
-theorem theorem1_credit_max_run (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V)
-    (q l : ℕ) (γ η α : ℝ) (hq : 0 < q) (hγ : 0 < γ) (hγ1 : γ ≤ 1) (hη1 : η ≤ 1)
-    (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
-    (hF0 : F ∅ = 0) (hmono : ∀ S T, S ⊆ T → F S ≤ F T)
-    (hγrat : RunSubmodRatio F Q (q * l) l γ) (hηrat : RunSupermodRatio F Q l η)
-    (hcurv : RunCurvStart F Q (q * l + q - 1) l α)
-    (hQcard : ∀ i < l, (Q i).card = q) (hQdisj : ∀ i < l, Disjoint (Q i) (runA Q i))
-    (hgreedy : ∀ i < l, ∀ a ∈ Q i, ∀ b, b ∉ runA Q i → b ∉ Q i →
-      gain F (runA Q i) b ≤ gain F (runA Q i) a)
-    (hO : O.card = q * l) :
-    phi (1 - (1 - α) / max η (1 - α + α / q)) (γ * max η (1 - α + α / q) / l) l * F O
-      ≤ F (runA Q l) := by
-  obtain ⟨hf1, hf2, -⟩ := eta_floor_bounds α q hα0 hα1 hq
-  exact theorem1_credit_run F Q O q l γ _ α hq hγ hγ1 (max_le hη1 hf2) hα1
-    (le_trans hf1 (le_max_right _ _)) hF0 hmono hγrat
-    (runSupermodRatio_max F Q l η _ hηrat
-      (supermod_floor_run F Q q l (q * l + q - 1) α hα0 hq (by omega) hcurv hQcard hQdisj))
-    hcurv hQcard hQdisj hgreedy hO
-
-/-- **Theorem 1 from (a) and (c) alone, along the run**, with `η₀ = 1 - α + α/q` in place of
-`η`. -/
-theorem theorem1_credit_floor_run (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V)
-    (q l : ℕ) (γ α : ℝ) (hq : 0 < q) (hγ : 0 < γ) (hγ1 : γ ≤ 1)
-    (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
-    (hF0 : F ∅ = 0) (hmono : ∀ S T, S ⊆ T → F S ≤ F T)
-    (hγrat : RunSubmodRatio F Q (q * l) l γ)
-    (hcurv : RunCurvStart F Q (q * l + q - 1) l α)
-    (hQcard : ∀ i < l, (Q i).card = q) (hQdisj : ∀ i < l, Disjoint (Q i) (runA Q i))
-    (hgreedy : ∀ i < l, ∀ a ∈ Q i, ∀ b, b ∉ runA Q i → b ∉ Q i →
-      gain F (runA Q i) b ≤ gain F (runA Q i) a)
-    (hO : O.card = q * l) :
-    phi (1 - (1 - α) / (1 - α + α / q)) (γ * (1 - α + α / q) / l) l * F O
-      ≤ F (runA Q l) := by
-  obtain ⟨hf1, hf2, -⟩ := eta_floor_bounds α q hα0 hα1 hq
-  exact theorem1_credit_run F Q O q l γ _ α hq hγ hγ1 hf2 hα1 hf1 hF0 hmono hγrat
-    (supermod_floor_run F Q q l (q * l + q - 1) α hα0 hq (by omega) hcurv hQcard hQdisj)
-    hcurv hQcard hQdisj hgreedy hO
-
-/-- **Theorem 1 with `η' = max(η, η₀)`**, from the parameters of the whole function. -/
-theorem theorem1_credit_max (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : Finset V) (q l : ℕ)
-    (γ η α : ℝ) (hq : 0 < q) (hγ : 0 < γ) (hγ1 : γ ≤ 1) (hη1 : η ≤ 1)
-    (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
-    (hF0 : F ∅ = 0) (hmono : ∀ S T, S ⊆ T → F S ≤ F T)
-    (hγall : ∀ S T, Disjoint S T → γ * (F (S ∪ T) - F S) ≤ ∑ j ∈ T, gain F S j)
-    (hηall : SupermodRatioAll F η)
-    (hcurv : ∀ S U j, S ⊆ U → j ∉ U → (1 - α) * gain F S j ≤ gain F U j)
-    (hQcard : ∀ i < l, (Q i).card = q) (hQdisj : ∀ i < l, Disjoint (Q i) (runA Q i))
-    (hgreedy : ∀ i < l, ∀ a ∈ Q i, ∀ b, b ∉ runA Q i → b ∉ Q i →
-      gain F (runA Q i) b ≤ gain F (runA Q i) a)
-    (hO : O.card = q * l) :
-    phi (1 - (1 - α) / max η (1 - α + α / q)) (γ * max η (1 - α + α / q) / l) l * F O
-      ≤ F (runA Q l) :=
-  theorem1_credit_max_run F Q O q l γ η α hq hγ hγ1 hη1 hα0 hα1 hF0 hmono
-    (runSubmodRatio_of F Q (q * l) l γ (fun S T h _ => hγall S T h))
-    (fun i hi => hηall (runA Q i) (Q i) (hQdisj i hi).symm)
-    (runCurvStart_of F Q _ l α hcurv) hQcard hQdisj hgreedy hO
-
-/-! ### Theorem 2 -/
 
 /-- **Theorem 2, along the run.** Let `0 < γ ≤ 1`, `0 ≤ η ≤ 1` and `0 ≤ β ≤ 1`, and put
 `x = γη`. Under the run inequalities (a), (b), (d) and (e), every run of batch greedy secures
@@ -681,86 +539,5 @@ theorem theorem2_credit_Phi (F : Finset V → ℝ) (Q : ℕ → Finset V) (O : F
     (fun i hi => hηall (runA Q i) (Q i) (hQdisj i hi).symm)
     (runSuperadd_of F Q (q * l) l η (fun T => hηall ∅ T (Finset.disjoint_empty_left T)))
     (runInvCurvStart_of F Q l β hinv hQdisj) hQcard hQdisj hgreedy hO
-
-/-! ### Comparison with the earlier bounds -/
-
-/-- `a ≤ α`: `α - a = (1-α)(1-η)/η` for `η ≠ 0`. -/
-lemma alpha_sub_credit_a (α η : ℝ) (hη : η ≠ 0) :
-    α - (1 - (1 - α) / η) = (1 - α) * (1 - η) / η := by
-  field_simp; ring
-
-/-- `a = 1 - (1-α)/η ≤ α` whenever `1 - α ≤ η ≤ 1`. -/
-lemma credit_a_le_alpha (α η : ℝ) (hα1 : α ≤ 1) (hη1 : η ≤ 1) (hαη : 1 - α ≤ η) :
-    1 - (1 - α) / η ≤ α := by
-  rcases eq_or_lt_of_le (show 0 ≤ η by linarith) with h | h
-  · rw [← h] at hαη ⊢
-    have : α = 1 := by linarith
-    subst this; simp
-  · have e := alpha_sub_credit_a α η h.ne'
-    have : 0 ≤ (1 - α) * (1 - η) / η := div_nonneg (mul_nonneg (by linarith) (by linarith)) h.le
-    linarith
-
-/-- **The new Theorem 1 is never below the earlier one**: `φ_l(α) ≤ φ_l(a)`. -/
-theorem theorem1_credit_ge_old (γ η α : ℝ) (l : ℕ) (hγ : 0 < γ) (hγ1 : γ ≤ 1) (hη1 : η ≤ 1)
-    (hα1 : α ≤ 1) (hαη : 1 - α ≤ η) :
-    phi α (γ * η / l) l ≤ phi (1 - (1 - α) / η) (γ * η / l) l := by
-  obtain ⟨ha0, -, -⟩ := credit_a_facts α η hα1 hαη
-  obtain ⟨hx0, hx1⟩ := step_bounds γ η l hγ.le hγ1 (by linarith) hη1
-  exact phi_anti_c _ α _ l ha0 (credit_a_le_alpha α η hα1 hη1 hαη) hx0 (by nlinarith)
-
-/-- **The new Theorem 1 is never below the earlier one**, exponential form:
-`Φ_α(γη) ≤ Φ_a(γη)`. -/
-theorem theorem1_credit_Phi_ge_old (γ η α : ℝ) (hγ : 0 < γ) (hη1 : η ≤ 1)
-    (hα1 : α ≤ 1) (hαη : 1 - α ≤ η) :
-    Phi α (γ * η) ≤ Phi (1 - (1 - α) / η) (γ * η) := by
-  obtain ⟨ha0, -, -⟩ := credit_a_facts α η hα1 hαη
-  exact Phi_anti_c _ α _ ha0 (credit_a_le_alpha α η hα1 hη1 hαη)
-    (mul_nonneg hγ.le (by linarith))
-
-/-- `β ≤ 1 - η(1-β)`: the difference is `(1-η)(1-β)`. -/
-lemma beta_le_old_c (η β : ℝ) (hη1 : η ≤ 1) (hβ1 : β ≤ 1) : β ≤ 1 - η * (1 - β) := by
-  have : 0 ≤ (1 - η) * (1 - β) := mul_nonneg (by linarith) (by linarith)
-  nlinarith
-
-/-- **The new Theorem 2 is never below the earlier one** (with one `η`):
-`γη φ_l(1 - η(1-β)) ≤ γη φ_l(β)`. -/
-theorem theorem2_credit_ge_old (γ η β : ℝ) (l : ℕ) (hγ : 0 < γ) (hγ1 : γ ≤ 1) (hη : 0 ≤ η)
-    (hη1 : η ≤ 1) (hβ0 : 0 ≤ β) (hβ1 : β ≤ 1) :
-    γ * η * phi (1 - η * (1 - β)) (γ * η / l) l ≤ γ * η * phi β (γ * η / l) l := by
-  obtain ⟨hx0, hx1⟩ := step_bounds γ η l hγ.le hγ1 hη hη1
-  have hc1 : 1 - η * (1 - β) ≤ 1 := by
-    have : 0 ≤ η * (1 - β) := mul_nonneg hη (by linarith); linarith
-  have hc0 : 0 ≤ 1 - η * (1 - β) := le_trans hβ0 (beta_le_old_c η β hη1 hβ1)
-  apply mul_le_mul_of_nonneg_left _ (mul_nonneg hγ.le hη)
-  exact phi_anti_c β _ _ l hβ0 (beta_le_old_c η β hη1 hβ1) hx0 (by nlinarith)
-
-/-- **The new Theorem 2 is never below the earlier one**, exponential form. -/
-theorem theorem2_credit_Phi_ge_old (γ η β : ℝ) (hγ : 0 < γ) (hη : 0 ≤ η) (hη1 : η ≤ 1)
-    (hβ0 : 0 ≤ β) (hβ1 : β ≤ 1) :
-    γ * η * Phi (1 - η * (1 - β)) (γ * η) ≤ γ * η * Phi β (γ * η) :=
-  mul_le_mul_of_nonneg_left
-    (Phi_anti_c β _ _ hβ0 (beta_le_old_c η β hη1 hβ1) (mul_nonneg hγ.le hη))
-    (mul_nonneg hγ.le hη)
-
-/-- **Theorem 1 with `η' = max(η, η₀)` is never below the earlier Theorem 1 with `η`.** -/
-theorem theorem1_credit_max_ge_old (γ η α : ℝ) (q l : ℕ) (hq : 0 < q) (hγ : 0 < γ)
-    (hγ1 : γ ≤ 1) (hη : 0 ≤ η) (hη1 : η ≤ 1) (hα0 : 0 ≤ α) (hα1 : α ≤ 1) :
-    phi α (γ * η / l) l
-      ≤ phi (1 - (1 - α) / max η (1 - α + α / q)) (γ * max η (1 - α + α / q) / l) l := by
-  obtain ⟨hf1, hf2, -⟩ := eta_floor_bounds α q hα0 hα1 hq
-  set η' := max η (1 - α + α / q) with hη'
-  have hη'1 : η' ≤ 1 := max_le hη1 hf2
-  have hη'α : 1 - α ≤ η' := le_trans hf1 (le_max_right _ _)
-  have hηη' : η ≤ η' := le_max_left _ _
-  obtain ⟨ha0, -, -⟩ := credit_a_facts α η' hα1 hη'α
-  obtain ⟨hx0, hx1⟩ := step_bounds γ η l hγ.le hγ1 hη hη1
-  obtain ⟨hx0', hx1'⟩ := step_bounds γ η' l hγ.le hγ1 (le_trans hη hηη') hη'1
-  have ha : 1 - (1 - α) / η' ≤ α := credit_a_le_alpha α η' hα1 hη'1 hη'α
-  have hxx : γ * η / l ≤ γ * η' / l :=
-    div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hηη' hγ.le) (Nat.cast_nonneg l)
-  calc phi α (γ * η / l) l ≤ phi (1 - (1 - α) / η') (γ * η / l) l :=
-        phi_anti_c _ α _ l ha0 ha hx0 (by nlinarith)
-    _ ≤ phi (1 - (1 - α) / η') (γ * η' / l) l :=
-        phi_mono_x _ _ _ l ha0 hx0 hxx (by nlinarith)
 
 end WeaklyModularCurvature

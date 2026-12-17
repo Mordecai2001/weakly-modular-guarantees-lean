@@ -1,17 +1,11 @@
 import WeaklyModularCurvature.Phi
 import WeaklyModularCurvature.Cardinality
-import WeaklyModularCurvature.Glue
 import WeaklyModularCurvature.SetFunction
 import WeaklyModularCurvature.Theorem2
 import WeaklyModularCurvature.Corollaries
 import WeaklyModularCurvature.TwoBounds
 import WeaklyModularCurvature.OneEta
-import WeaklyModularCurvature.Steps
-import WeaklyModularCurvature.Facts
 import WeaklyModularCurvature.Classes
-import WeaklyModularCurvature.Examples
-import WeaklyModularCurvature.Known
-import WeaklyModularCurvature.Sanity
 import WeaklyModularCurvature.CreditScalar
 import WeaklyModularCurvature.Credit
 import WeaklyModularCurvature.Joint
@@ -99,6 +93,4 @@ import WeaklyModularCurvature.Value
 import WeaklyModularCurvature.Witness
 import WeaklyModularCurvature.Blocks
 import WeaklyModularCurvature.Oracle
-import WeaklyModularCurvature.Ratio
-import WeaklyModularCurvature.Spectral
 import WeaklyModularCurvature.Axioms
