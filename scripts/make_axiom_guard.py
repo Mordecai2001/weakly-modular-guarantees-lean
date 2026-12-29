@@ -246,6 +246,67 @@ RunExact.rows_card
 RunExact.sharp_drop
 RunExact.sum_opt
 RunExact.sum_round
+Schedule.G_eq
+Schedule.G_equal_sizes
+Schedule.G_front
+Schedule.G_le_front
+Schedule.attain_A
+Schedule.attain_B
+Schedule.attain_le_one
+Schedule.attain_mono
+Schedule.backward
+Schedule.base_bounds
+Schedule.best_schedule
+Schedule.batch_gain
+Schedule.bracket_facts
+Schedule.card_label
+Schedule.card_run
+Schedule.cover_bounds
+Schedule.cover_mono
+Schedule.cover_runA
+Schedule.decay_bounds
+Schedule.first_bounds
+Schedule.front_pos
+Schedule.front_sum
+Schedule.gain_block
+Schedule.gain_runA
+Schedule.gain_top
+Schedule.gam_bounds
+Schedule.height_bounds
+Schedule.height_mono
+Schedule.height_step
+Schedule.height_step_facts
+Schedule.height_zero
+Schedule.len_le_tail
+Schedule.mem_block
+Schedule.mem_runA_block
+Schedule.num_block
+Schedule.num_insert
+Schedule.num_mono
+Schedule.num_runA
+Schedule.occ_bounds
+Schedule.occ_mono
+Schedule.pot_last
+Schedule.pot_le_one
+Schedule.pot_mul_le
+Schedule.pot_nonneg
+Schedule.pot_shift
+Schedule.pot_succ
+Schedule.pot_zero
+Schedule.power_shift
+Schedule.ratio_of_inverse_curvature
+Schedule.run_mono
+Schedule.schedule_attained
+Schedule.schedule_bound
+Schedule.schedule_bound_local
+Schedule.schedule_bound_of_ratio
+Schedule.step_real
+Schedule.sum_split
+Schedule.tail_succ
+Schedule.union_gain
+Schedule.weight_anti
+Schedule.weight_bounds
+Schedule.weight_sum
 Triples.Base.Hb
 Triples.Base.hO
 Triples.Base.hd
@@ -693,6 +754,7 @@ lines = [
     "import WeaklyModularCurvature.Witness",
     "import WeaklyModularCurvature.Blocks",
     "import WeaklyModularCurvature.Oracle",
+    "import WeaklyModularCurvature.Schedule",
     "",
     "/-!",
     "# Axiom guard",

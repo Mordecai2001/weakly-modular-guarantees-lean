@@ -63,8 +63,12 @@ def main():
     if kernel:
         jobs.append(["lake", "env", "leanchecker", "--fresh", "WeaklyModularCurvature"])
     if project:
-        jobs.append(["lake", "env", "leanchecker", "WeaklyModularCurvature"])
-    with ThreadPoolExecutor(max_workers=2) as pool:
+        # Ten modules at a time: one call for the whole project loads Mathlib once per module
+        # and needs more than 500 GB of memory. The root module only has imports.
+        mods = [f"WeaklyModularCurvature.{f.stem}"
+                for f in sorted((ROOT / "WeaklyModularCurvature").glob("*.lean"))]
+        jobs += [["lake", "env", "leanchecker", *mods[i:i + 10]] for i in range(0, len(mods), 10)]
+    with ThreadPoolExecutor(max_workers=3) as pool:
         for output in pool.map(run, jobs):
             print(output, flush=True)
 

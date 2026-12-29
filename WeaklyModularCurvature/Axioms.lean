@@ -93,6 +93,7 @@ import WeaklyModularCurvature.Value
 import WeaklyModularCurvature.Witness
 import WeaklyModularCurvature.Blocks
 import WeaklyModularCurvature.Oracle
+import WeaklyModularCurvature.Schedule
 
 /-!
 # Axiom guard
@@ -1050,6 +1051,250 @@ Every result marked in the paper has its axiom report checked here with `#guard_
 /-- info: 'WeaklyModularCurvature.RunExact.sum_round' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms WeaklyModularCurvature.RunExact.sum_round
+
+/-- info: 'WeaklyModularCurvature.Schedule.G_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.G_eq
+
+/-- info: 'WeaklyModularCurvature.Schedule.G_equal_sizes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.G_equal_sizes
+
+/-- info: 'WeaklyModularCurvature.Schedule.G_front' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.G_front
+
+/-- info: 'WeaklyModularCurvature.Schedule.G_le_front' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.G_le_front
+
+/-- info: 'WeaklyModularCurvature.Schedule.attain_A' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.attain_A
+
+/-- info: 'WeaklyModularCurvature.Schedule.attain_B' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.attain_B
+
+/-- info: 'WeaklyModularCurvature.Schedule.attain_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.attain_le_one
+
+/-- info: 'WeaklyModularCurvature.Schedule.attain_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.attain_mono
+
+/-- info: 'WeaklyModularCurvature.Schedule.backward' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.backward
+
+/-- info: 'WeaklyModularCurvature.Schedule.base_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.base_bounds
+
+/-- info: 'WeaklyModularCurvature.Schedule.best_schedule' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.best_schedule
+
+/-- info: 'WeaklyModularCurvature.Schedule.batch_gain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.batch_gain
+
+/-- info: 'WeaklyModularCurvature.Schedule.bracket_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.bracket_facts
+
+/-- info: 'WeaklyModularCurvature.Schedule.card_label' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.card_label
+
+/-- info: 'WeaklyModularCurvature.Schedule.card_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.card_run
+
+/-- info: 'WeaklyModularCurvature.Schedule.cover_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.cover_bounds
+
+/-- info: 'WeaklyModularCurvature.Schedule.cover_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.cover_mono
+
+/-- info: 'WeaklyModularCurvature.Schedule.cover_runA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.cover_runA
+
+/-- info: 'WeaklyModularCurvature.Schedule.decay_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.decay_bounds
+
+/-- info: 'WeaklyModularCurvature.Schedule.first_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.first_bounds
+
+/-- info: 'WeaklyModularCurvature.Schedule.front_pos' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.front_pos
+
+/-- info: 'WeaklyModularCurvature.Schedule.front_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.front_sum
+
+/-- info: 'WeaklyModularCurvature.Schedule.gain_block' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.gain_block
+
+/-- info: 'WeaklyModularCurvature.Schedule.gain_runA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.gain_runA
+
+/-- info: 'WeaklyModularCurvature.Schedule.gain_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.gain_top
+
+/-- info: 'WeaklyModularCurvature.Schedule.gam_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.gam_bounds
+
+/-- info: 'WeaklyModularCurvature.Schedule.height_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.height_bounds
+
+/-- info: 'WeaklyModularCurvature.Schedule.height_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.height_mono
+
+/-- info: 'WeaklyModularCurvature.Schedule.height_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.height_step
+
+/-- info: 'WeaklyModularCurvature.Schedule.height_step_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.height_step_facts
+
+/-- info: 'WeaklyModularCurvature.Schedule.height_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.height_zero
+
+/-- info: 'WeaklyModularCurvature.Schedule.len_le_tail' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.len_le_tail
+
+/-- info: 'WeaklyModularCurvature.Schedule.mem_block' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.mem_block
+
+/-- info: 'WeaklyModularCurvature.Schedule.mem_runA_block' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.mem_runA_block
+
+/-- info: 'WeaklyModularCurvature.Schedule.num_block' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.num_block
+
+/-- info: 'WeaklyModularCurvature.Schedule.num_insert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.num_insert
+
+/-- info: 'WeaklyModularCurvature.Schedule.num_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.num_mono
+
+/-- info: 'WeaklyModularCurvature.Schedule.num_runA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.num_runA
+
+/-- info: 'WeaklyModularCurvature.Schedule.occ_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.occ_bounds
+
+/-- info: 'WeaklyModularCurvature.Schedule.occ_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.occ_mono
+
+/-- info: 'WeaklyModularCurvature.Schedule.pot_last' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.pot_last
+
+/-- info: 'WeaklyModularCurvature.Schedule.pot_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.pot_le_one
+
+/-- info: 'WeaklyModularCurvature.Schedule.pot_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.pot_mul_le
+
+/-- info: 'WeaklyModularCurvature.Schedule.pot_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.pot_nonneg
+
+/-- info: 'WeaklyModularCurvature.Schedule.pot_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.pot_shift
+
+/-- info: 'WeaklyModularCurvature.Schedule.pot_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.pot_succ
+
+/-- info: 'WeaklyModularCurvature.Schedule.pot_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.pot_zero
+
+/-- info: 'WeaklyModularCurvature.Schedule.power_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.power_shift
+
+/-- info: 'WeaklyModularCurvature.Schedule.ratio_of_inverse_curvature' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.ratio_of_inverse_curvature
+
+/-- info: 'WeaklyModularCurvature.Schedule.run_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.run_mono
+
+/-- info: 'WeaklyModularCurvature.Schedule.schedule_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.schedule_attained
+
+/-- info: 'WeaklyModularCurvature.Schedule.schedule_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.schedule_bound
+
+/-- info: 'WeaklyModularCurvature.Schedule.schedule_bound_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.schedule_bound_local
+
+/-- info: 'WeaklyModularCurvature.Schedule.schedule_bound_of_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.schedule_bound_of_ratio
+
+/-- info: 'WeaklyModularCurvature.Schedule.step_real' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.step_real
+
+/-- info: 'WeaklyModularCurvature.Schedule.sum_split' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.sum_split
+
+/-- info: 'WeaklyModularCurvature.Schedule.tail_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.tail_succ
+
+/-- info: 'WeaklyModularCurvature.Schedule.union_gain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.union_gain
+
+/-- info: 'WeaklyModularCurvature.Schedule.weight_anti' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.weight_anti
+
+/-- info: 'WeaklyModularCurvature.Schedule.weight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.weight_bounds
+
+/-- info: 'WeaklyModularCurvature.Schedule.weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms WeaklyModularCurvature.Schedule.weight_sum
 
 /-- info: 'WeaklyModularCurvature.Triples.Base.Hb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

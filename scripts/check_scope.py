@@ -24,6 +24,11 @@ Prefix.fixed_pattern
 Prefix.minimum_iff
 Prefix.price_at_minimum
 RunExact.attained
+Schedule.G_equal_sizes
+Schedule.G_front
+Schedule.best_schedule
+Schedule.schedule_attained
+Schedule.schedule_bound
 Triples.geometric_lower
 Triples.sharp_endpoint
 Triples.uniform_minimum
